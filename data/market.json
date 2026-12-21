@@ -386,7 +386,395 @@
    ]
   },
   "Flutlicht-Mast": {
-   "snapshots": [],
+   "snapshots": [
+    {
+     "date": "2026-12-20",
+     "budget": -36937656,
+     "players": [
+      {
+       "name": "Karius",
+       "team": "S04",
+       "pos": "TW",
+       "mv": 16601335,
+       "delta": 17000,
+       "avg": 114,
+       "points": 1590,
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Brown",
+       "team": "FCB",
+       "pos": "ABW",
+       "mv": 25492668,
+       "delta": 56000,
+       "avg": 113,
+       "points": 1575,
+       "status": "fit",
+       "start": "unsicher",
+       "own": true
+      },
+      {
+       "name": "Machida",
+       "team": "TSG",
+       "pos": "ABW",
+       "mv": 16463917,
+       "delta": 44000,
+       "avg": 107,
+       "points": 1286,
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Mittelstädt",
+       "team": "VfB",
+       "pos": "ABW",
+       "mv": 33633270,
+       "delta": 47000,
+       "avg": 175,
+       "points": 2099,
+       "status": "fit",
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Posch",
+       "team": "M05",
+       "pos": "ABW",
+       "mv": 10882437,
+       "delta": 126000,
+       "points": 1230,
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Sosa",
+       "team": "KOE",
+       "pos": "ABW",
+       "mv": 15405714,
+       "delta": 90000,
+       "avg": 107,
+       "points": 1173,
+       "status": "fit",
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Zagadou",
+       "team": "VfB",
+       "pos": "ABW",
+       "mv": 3740556,
+       "delta": 248000,
+       "avg": 69,
+       "points": 138,
+       "status": "fit",
+       "start": "unsicher",
+       "own": true
+      },
+      {
+       "name": "Chaïbi",
+       "team": "SGE",
+       "pos": "MF",
+       "mv": 17520716,
+       "delta": 81000,
+       "points": 1335,
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Fellhauer",
+       "team": "FCA",
+       "pos": "MF",
+       "mv": 11395571,
+       "delta": 56000,
+       "avg": 76,
+       "points": 1061,
+       "status": "fit",
+       "start": "unsicher",
+       "own": true
+      },
+      {
+       "name": "García",
+       "team": "B04",
+       "pos": "MF",
+       "mv": 42413141,
+       "delta": 63000,
+       "avg": 163,
+       "points": 2277,
+       "status": "fit",
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Gruda",
+       "team": "RBL",
+       "pos": "MF",
+       "mv": 26736952,
+       "delta": 86000,
+       "avg": 123,
+       "points": 1471,
+       "status": "fit",
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Pavlović",
+       "team": "FCB",
+       "pos": "MF",
+       "mv": 40125763,
+       "delta": 25000,
+       "points": 2004,
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Zimmerschied",
+       "team": "SVE",
+       "pos": "MF",
+       "mv": 3249418,
+       "delta": 186000,
+       "avg": 43,
+       "points": 217,
+       "status": "fit",
+       "start": "wahrscheinlich",
+       "own": true
+      },
+      {
+       "name": "Asllani",
+       "team": "TSG",
+       "pos": "ANG",
+       "mv": 18016071,
+       "delta": 150000,
+       "avg": 105,
+       "points": 1259,
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Füllkrug",
+       "team": "SVW",
+       "pos": "ANG",
+       "mv": 28083705,
+       "delta": 69000,
+       "avg": 134,
+       "points": 1880,
+       "status": "fit",
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Schick",
+       "team": "B04",
+       "pos": "ANG",
+       "mv": 36086609,
+       "delta": 86000,
+       "avg": 174,
+       "points": 2259,
+       "status": "fit",
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Uno",
+       "team": "BMG",
+       "pos": "MF",
+       "mv": 4412137,
+       "avg": 41,
+       "points": 410,
+       "own": false
+      },
+      {
+       "name": "Kosugi",
+       "team": "SGE",
+       "pos": "ABW",
+       "mv": 2654869,
+       "avg": 57,
+       "points": 510,
+       "own": false
+      },
+      {
+       "name": "Hofmann",
+       "team": "B04",
+       "pos": "MF",
+       "mv": 2171673,
+       "avg": 36,
+       "points": 285,
+       "own": false
+      },
+      {
+       "name": "Regeer",
+       "team": "SVW",
+       "pos": "MF",
+       "mv": 9738382,
+       "avg": 83,
+       "points": 993,
+       "own": false
+      },
+      {
+       "name": "Vagnoman",
+       "team": "VfB",
+       "pos": "ABW",
+       "mv": 8548817,
+       "avg": 106,
+       "points": 741,
+       "own": false
+      },
+      {
+       "name": "Schmied",
+       "team": "KOE",
+       "pos": "ABW",
+       "mv": 2925836,
+       "avg": 67,
+       "points": 535,
+       "own": false
+      },
+      {
+       "name": "Müller",
+       "team": "SCF",
+       "pos": "TW",
+       "mv": 500000,
+       "avg": 0,
+       "points": 0,
+       "own": false
+      },
+      {
+       "name": "Bornauw",
+       "team": "HSV",
+       "pos": "ABW",
+       "mv": 12042446,
+       "avg": 92,
+       "points": 1015,
+       "own": false
+      },
+      {
+       "name": "El-Faouzi",
+       "team": "S04",
+       "pos": "MF",
+       "mv": 6646477,
+       "avg": 61,
+       "points": 792,
+       "own": false
+      },
+      {
+       "name": "Duric",
+       "team": "SCP",
+       "pos": "MF",
+       "mv": 500000,
+       "avg": -16,
+       "points": -16,
+       "own": false
+      },
+      {
+       "name": "Ndiaye",
+       "team": "FCB",
+       "pos": "MF",
+       "mv": 2078368,
+       "avg": 25,
+       "points": 75,
+       "own": false
+      },
+      {
+       "name": "Omari",
+       "team": "HSV",
+       "pos": "ABW",
+       "mv": 3854758,
+       "avg": 70,
+       "points": 702,
+       "own": false
+      },
+      {
+       "name": "Makengo",
+       "team": "SCF",
+       "pos": "ABW",
+       "mv": 21365604,
+       "avg": 115,
+       "points": 1264,
+       "own": false
+      },
+      {
+       "name": "Møller Wolfe",
+       "team": "HSV",
+       "pos": "ABW",
+       "mv": 7165844,
+       "avg": 54,
+       "points": 707,
+       "own": false
+      },
+      {
+       "name": "Rohr",
+       "team": "SVE",
+       "pos": "ABW",
+       "mv": 16372360,
+       "avg": 100,
+       "points": 1395,
+       "own": false
+      },
+      {
+       "name": "Bredlow",
+       "team": "VfB",
+       "pos": "TW",
+       "mv": 1011344,
+       "avg": 84,
+       "points": 418,
+       "own": false
+      },
+      {
+       "name": "Nebel",
+       "team": "M05",
+       "pos": "MF",
+       "mv": 2756796,
+       "avg": 7,
+       "points": 53,
+       "own": false
+      },
+      {
+       "name": "Rönnow",
+       "team": "FCU",
+       "pos": "TW",
+       "mv": 12162349,
+       "avg": 113,
+       "points": 1475,
+       "own": false
+      },
+      {
+       "name": "Latte Lath",
+       "team": "FCU",
+       "pos": "ANG",
+       "mv": 1055958,
+       "avg": 17,
+       "points": 157,
+       "own": false
+      },
+      {
+       "name": "Orban",
+       "team": "RBL",
+       "pos": "ABW",
+       "mv": 32622813,
+       "avg": 136,
+       "points": 1909,
+       "own": false
+      },
+      {
+       "name": "Grønbæk",
+       "team": "HSV",
+       "pos": "MF",
+       "mv": 14699936,
+       "avg": 92,
+       "points": 1191,
+       "own": false
+      },
+      {
+       "name": "Chuki",
+       "team": "SVW",
+       "pos": "MF",
+       "mv": 10093954,
+       "avg": 67,
+       "points": 932,
+       "own": false
+      }
+     ]
+    }
+   ],
    "bids": []
   }
  },
