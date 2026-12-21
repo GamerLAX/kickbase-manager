@@ -11,6 +11,11 @@ function phaseSignal(ph) {
   const name = { winterpause: "Winterpause", lsp: "Länderspielpause", sommerpause: "Sommerpause" }[ph.pause];
   if (ph.type === "vor_pause")
     return { label: `${name} naht`, pts: -12, why: "In Pausen gibt es keine Punkte, Marktwerte fallen meist. Eher verkaufen, nicht kaufen." };
+  // Winterpause ohne Abzug: Reset-Ligen kaufen jetzt neu ein und treiben die (ligaübergreifenden) Marktwerte gefragter Spieler.
+  // shortcut: Annahme aus Creator-Aussagen, nicht an Daten geprüft; nach ein paar Tagen Marktdaten nachjustieren
+  if (ph.type === "pause" && ph.pause === "winterpause" && ph.days_to_restart > 5)
+    return { label: `Winterpause, Neustart in ${ph.days_to_restart} T`, pts: 0, why: "Trading-Phase: Reset-Ligen kaufen neu ein, "
+      + "das treibt die Marktwerte gefragter Spieler. Creator-Kauftipps zählen deshalb stärker (+15 statt +10)." };
   if (ph.type === "pause" && ph.days_to_restart > 5)
     return { label: `${name}, Neustart in ${ph.days_to_restart} T`, pts: -6, why: "Werte stagnieren oder fallen. Geld halten, günstig einsteigen erst kurz vor Neustart." };
   if (ph.type === "pause")
@@ -38,6 +43,7 @@ function scorePlayers(market, signals, tips, now = Date.now()) {
   // Vergleichsstand: der jüngste Snapshot, der mindestens 3 Tage älter ist, sonst der älteste
   const base = [...snaps].reverse().find((s) => lastT - Date.parse(s.date) >= 3 * DAY) || snaps[0];
   const phase = phaseSignal(signals.phase);
+  const winter = signals.phase?.type === "pause" && signals.phase.pause === "winterpause";
   const freshTips = tips.filter((t) => now - Date.parse(t.date) <= 7 * DAY);
 
   return last.players.map((p) => {
@@ -55,8 +61,8 @@ function scorePlayers(market, signals, tips, now = Date.now()) {
 
     const s = (signals.players || {})[p.name] || {};
     sig.push(...grouped(s.news || [], { injury: -20, lineup: 8 }, { injury: "News: Ausfall", lineup: "News: Startelf" }, 30));
-    sig.push(...grouped(s.creators || [], { buy: 10, sell: -10, mention: 3 },
-      { buy: "Creator: Kauf", sell: "Creator: Verkauf", mention: "Creator: erwähnt" }, 30));
+    sig.push(...grouped(s.creators || [], { buy: winter ? 15 : 10, sell: -10, mention: 3 },
+      { buy: winter ? "Creator: Kauf, Winterpause" : "Creator: Kauf", sell: "Creator: Verkauf", mention: "Creator: erwähnt" }, 30));
     const myTips = freshTips.filter((t) => t.name === p.name);
     sig.push(...grouped(myTips.map((t) => ({ kind: t.kind, source: "Tipp", title: t.source, url: t.url || "" })),
       { buy: 15, sell: -15 }, { buy: "Tipp: Kauf", sell: "Tipp: Verkauf" }, 30));
