@@ -4,11 +4,17 @@
   python inbox.py add DATEI    ausgelesene Tagesstände (JSON, einer oder eine Liste) prüfen und der Liga zuordnen
   python inbox.py apply        Liga-Zuordnungen aus data/answers.json übernehmen (GitHub-Action nach Klick auf der Seite)
   python inbox.py clear HEAD   Eingang samt Verlauf leeren, außer es kam seit fetch etwas Neues dazu
+  python inbox.py faces-missing         eigene Spieler (alle Ligen) ohne Gesicht auflisten
+  python inbox.py faces-add DATEI       Gesichter ausschneiden: [{"name","team","image","box":[x,y,b,h]}]
+  python inbox.py faces-drop KEY ...    falsch ausgeschnittene Gesichter wieder entfernen
+
+Gesichter liegen nur im privaten Repo (faces.json), weil die Fotos Kickbase gehören; die Seite lädt sie mit dem Schlüssel.
 
 Daten liegen pro Liga getrennt: market.json = {"leagues": {name: {"snapshots": [...], "bids": [...]}}, "pending": [...]}.
 Ein Tagesstand landet nur in einer Liga, wenn sein gelesener Liga-Name genau einer bekannten Liga entspricht;
 sonst kommt er in "pending" und die Seite fragt nach.
 """
+import base64
 import json
 import re
 import shutil
@@ -27,6 +33,8 @@ POS = {"TW", "ABW", "MF", "ANG"}
 REPO = "https://github.com/GamerLAX/kickbase-uploads.git"
 WORK = Path(tempfile.gettempdir()) / "kb-uploads"
 FRAMES = Path(tempfile.gettempdir()) / "kb-frames"
+FACES = WORK / "faces.json"
+FACE_PX = 160
 VIDEO = {".mp4", ".mov", ".m4v", ".webm", ".mkv"}
 IMAGE = {".png", ".jpg", ".jpeg", ".webp", ".heic"}
 STATUS = {"fit", "angeschlagen", "fraglich", "aufbautraining", "verletzt", "gesperrt"}
@@ -116,7 +124,12 @@ def validate(snap):
 
 
 def norm(name):
-    return re.sub(r"[^0-9a-zäöüß]", "", name.casefold())
+    # lower() statt casefold(): muss genau wie norm() in index.html (toLowerCase) rechnen
+    return re.sub(r"[^0-9a-zäöüß]", "", name.lower())
+
+
+def face_key(name, team=None):
+    return f"{norm(name)}|{norm(team or '')}"
 
 
 def resolve(market, read):
@@ -180,7 +193,7 @@ def add_snaps(market, snaps, stamp):
 
 
 def add(path):
-    data = json.loads(Path(path).read_text("utf-8"))
+    data = json.loads(Path(path).read_text("utf-8-sig"))
     market = load_json(MARKET, {"leagues": {}, "pending": []})
     lines = add_snaps(market, data if isinstance(data, list) else [data], datetime.now().strftime("%Y%m%d%H%M%S"))
     save_json(MARKET, market)
@@ -208,10 +221,62 @@ def apply():
     save_json(ANSWERS, answers)
 
 
+def faces_missing():
+    market, faces = load_json(MARKET, {"leagues": {}}), load_json(FACES, {})
+    seen, out = set(), []
+    for lg in market["leagues"].values():
+        for p in (lg["snapshots"][-1]["players"] if lg["snapshots"] else []):
+            k = face_key(p["name"], p.get("team"))
+            if p.get("own") and k not in faces and k not in seen:
+                seen.add(k)
+                out.append({"name": p["name"], "team": p.get("team")})
+    print(json.dumps(out, ensure_ascii=False))
+
+
+def crop_face(image, box, out):
+    x, y, w, h = (int(v) for v in box)
+    size = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(image)],
+                          check=True, capture_output=True, text=True).stdout.strip().split(",")
+    iw, ih = int(size[0]), int(size[1])
+    # ffmpeg verschiebt eine Box außerhalb des Bildes stillschweigend; das wäre ein falsches Gesicht
+    assert w > 10 and h > 10 and x >= 0 and y >= 0 and x + w <= iw and y + h <= ih, f"Box {box} passt nicht ins Bild {iw}x{ih}"
+    # Box ausschneiden, dann quadratisch füllen und mittig zuschneiden
+    vf = f"crop={w}:{h}:{x}:{y},scale={FACE_PX}:{FACE_PX}:force_original_aspect_ratio=increase,crop={FACE_PX}:{FACE_PX}"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(image), "-vf", vf, "-q:v", "4", str(out)], check=True)
+
+
+def faces_add(path):
+    faces = load_json(FACES, {})
+    out_dir = FRAMES / "_faces"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for item in json.loads(Path(path).read_text("utf-8-sig")):
+        key = face_key(item["name"], item.get("team"))
+        out = out_dir / (re.sub(r"\W", "_", key) + ".jpg")
+        try:
+            crop_face(item["image"], item["box"], out)
+        except (AssertionError, subprocess.CalledProcessError, ValueError, KeyError) as e:
+            print(f"FEHLER {item.get('name')}: {e}")
+            continue
+        faces[key] = "data:image/jpeg;base64," + base64.b64encode(out.read_bytes()).decode()
+        print(f"{key}\t{out}")  # Pfad zum Nachprüfen
+    save_json(FACES, faces)
+
+
+def faces_drop(*keys):
+    faces = load_json(FACES, {})
+    for k in keys:
+        faces.pop(k, None)
+    save_json(FACES, faces)
+    print(f"{len(keys)} entfernt")
+
+
 def clear(head):
-    """Neuer Verlauf mit nur der README, damit Videos nicht im Verlauf liegen bleiben und das Repo wächst."""
+    """Neuer Verlauf nur mit README und Gesichtern, damit Videos nicht im Verlauf liegen bleiben und das Repo wächst."""
     # -z mit NUL-Ende: ein "\n" würde unter Windows zu "\r\n" und landet sonst im Dateinamen
-    tree = git("mktree", "-z", stdin=f"100644 blob {git('rev-parse', f'{head}:README.md')}\tREADME.md\0")
+    entries = f"100644 blob {git('rev-parse', f'{head}:README.md')}\tREADME.md\0"
+    if FACES.exists():
+        entries += f"100644 blob {git('hash-object', '-w', str(FACES))}\tfaces.json\0"
+    tree = git("mktree", "-z", stdin=entries)
     commit = git("commit-tree", tree, "-m", "Eingang geleert")
     try:
         # nur überschreiben, wenn main noch auf dem verarbeiteten Stand ist, sonst ginge ein neuer Upload verloren
@@ -224,4 +289,5 @@ def clear(head):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cmd, *args = sys.argv[1:]
-    {"fetch": fetch, "add": add, "apply": apply, "clear": clear}[cmd](*args)
+    {"fetch": fetch, "add": add, "apply": apply, "clear": clear,
+     "faces-missing": faces_missing, "faces-add": faces_add, "faces-drop": faces_drop}[cmd](*args)

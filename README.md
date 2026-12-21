@@ -5,9 +5,10 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt als Chips, welch
 | Signal | Woher | Wann |
 |---|---|---|
 | Marktwerttrend, Status, Kader, Budget | Dein Markt-Video bzw. Screenshots → Claude trägt sie in `data/market.json` ein | Wenn du sie schickst |
-| Winterpause / Länderspielpause | Spielplan von OpenLigaDB | Täglich 22:30 per GitHub Actions |
-| News, Ausfälle, Startelf | RSS von kicker und Sportschau (`config.json`) | Täglich 22:30 |
-| YouTube-Creator | RSS der Kanäle in `config.json` → `youtube` (`@handle`) | Täglich 22:30 |
+| Winterpause / Länderspielpause | Spielplan von OpenLigaDB | Alle 30 Minuten per GitHub Actions |
+| News, Ausfälle, Startelf | RSS von kicker und Sportschau (`config.json`) | Alle 30 Minuten |
+| YouTube-Creator | RSS der Kanäle in `config.json` → `youtube`, jedes Video einmal in `data/creator_videos.json` | Alle 30 Minuten |
+| Spielergesichter | aus deinen Aufnahmen ausgeschnitten, nur im privaten Repo (`faces.json`) | mit jeder Auswertung |
 | TikTok und andere Tipps | Eingabefeld auf der Seite (nur im Browser gespeichert) | Sofort |
 
 ## Tagesablauf

@@ -1,10 +1,15 @@
-"""Täglicher Datenjob: Spielplan (Pausen), News-RSS und YouTube-RSS -> data/signals.json.
+"""Datenjob (alle 30 Minuten auf GitHub Actions): Spielplan (Pausen), News-RSS und YouTube-RSS -> data/signals.json.
 
+YouTube-Videos werden einmal in data/creator_videos.json gespeichert (ID -> Titel, Beschreibung, Datum) und nie doppelt
+gezählt; die Bewertung nutzt die gespeicherten Videos der letzten CREATOR_DAYS Tage. Fällt eine Quelle aus, bleibt der
+gespeicherte Stand erhalten und der Fehler steht im Log und in signals.json.
 Die Marktdaten (data/market.json) kommen nicht von hier, sondern aus deinen Markt-Videos.
 Nur Standardbibliothek, damit der Job auf GitHub Actions ohne Installation läuft.
 """
 import json
 import re
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -16,7 +21,9 @@ ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 OPENLIGADB = "https://api.openligadb.de/getmatchdata/bl1/{}"
 BREAK_DAYS = 9  # so viele Tage ohne Spiel zwischen zwei Spieltagen = Pause
-NEWS_DAYS, CREATOR_DAYS = 3, 4
+NEWS_DAYS, CREATOR_DAYS, STORE_DAYS = 3, 4, 14
+STORE = DATA / "creator_videos.json"
+RETRIES = 3
 
 A, M = "{http://www.w3.org/2005/Atom}", "{http://search.yahoo.com/mrss/}"
 YT = "{http://www.youtube.com/xml/schemas/2015}"
@@ -32,10 +39,28 @@ CREATOR_RULES = [
 ]
 
 
-def get(url):
+def log(msg):
+    print(f"[{datetime.now(timezone.utc).strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+def transient(e):
+    """Lohnt ein neuer Versuch? Limits (429), Serverfehler (5xx) und Netzwerkprobleme ja, 404 & Co. nicht."""
+    if isinstance(e, urllib.error.HTTPError):
+        return e.code == 429 or e.code >= 500
+    return isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError))
+
+
+def get(url, sleep=time.sleep):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (kickbase-manager)"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return r.read()
+    for attempt in range(1, RETRIES + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.read()
+        except Exception as e:
+            if attempt == RETRIES or not transient(e):
+                raise
+            log(f"Versuch {attempt} für {url} fehlgeschlagen ({e}), neuer Versuch")
+            sleep(2 * attempt)
 
 
 # ---------- Spielplan / Pausen ----------
@@ -143,12 +168,42 @@ def collect(sources, since, errors):
             items += [it for it in fetch() if it["date"] >= since]
         except Exception as e:  # eine kaputte Quelle soll den Lauf nicht abbrechen
             errors.append(f"{label}: {e}")
+            log(f"FEHLER {label}: {e}")
     return items
+
+
+def update_store(store, items, now):
+    """Neue Videos genau einmal aufnehmen, alte (> STORE_DAYS) entfernen. Gibt die neuen IDs zurück."""
+    new = []
+    for it in items:
+        if it["id"] and it["id"] not in store:
+            store[it["id"]] = {"source": it["source"], "title": it["title"], "text": it["text"][:2000], "url": it["url"],
+                               "date": it["date"].isoformat(), "first_seen": now.isoformat(timespec="minutes")}
+            new.append(it["id"])
+    for vid in [v for v, s in store.items() if datetime.fromisoformat(s["date"]) < now - timedelta(days=STORE_DAYS)]:
+        del store[vid]
+    return new
+
+
+def stored_items(store, since):
+    return [{**s, "date": datetime.fromisoformat(s["date"])} for s in store.values()
+            if datetime.fromisoformat(s["date"]) >= since]
+
+
+def write_if_changed(path, data, ignore=()):
+    """Nur schreiben, wenn sich mehr als die ignorierten Felder ändern: so gibt es nicht alle 30 Minuten einen Commit."""
+    if path.exists():
+        old = json.loads(path.read_text("utf-8"))
+        if {k: v for k, v in old.items() if k not in ignore} == {k: v for k, v in data.items() if k not in ignore}:
+            return False
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
+    return True
 
 
 def main():
     cfg = json.loads((ROOT / "config.json").read_text("utf-8"))
     market = json.loads((DATA / "market.json").read_text("utf-8"))
+    store = json.loads(STORE.read_text("utf-8")) if STORE.exists() else {}
     names = sorted({p["name"] for lg in market["leagues"].values() for s in lg["snapshots"][-3:] for p in s["players"]})
     now = datetime.now(timezone.utc)
     out = {"generated": now.isoformat(timespec="minutes"), "phase": None, "players": {}, "errors": []}
@@ -157,18 +212,25 @@ def main():
         out["phase"] = phase(matchdays(json.loads(get(OPENLIGADB.format(season(now))))), now)
     except Exception as e:
         out["errors"].append(f"Spielplan: {e}")
+        log(f"FEHLER Spielplan: {e}")
 
     pats = name_patterns(names)
     news = collect([(u, lambda u=u: rss_items(u)) for u in cfg["news"]], now - timedelta(days=NEWS_DAYS), out["errors"])
-    vids = collect([(h, lambda h=h: youtube_items(h)) for h in cfg["youtube"]],
-                   now - timedelta(days=CREATOR_DAYS), out["errors"])
+    fetched = collect([(h, lambda h=h: youtube_items(h)) for h in cfg["youtube"]],
+                      now - timedelta(days=STORE_DAYS), out["errors"])
+    new = update_store(store, fetched, now)
+    for vid in new:
+        log(f"Neues Video: {store[vid]['source']} – {store[vid]['title']}")
+    vids = stored_items(store, now - timedelta(days=CREATOR_DAYS))
     for key, hits in (("news", match_items(news, pats, NEWS_RULES, "neutral")),
                       ("creators", match_items(vids, pats, CREATOR_RULES, "mention"))):
         for name, entries in hits.items():
             out["players"].setdefault(name, {})[key] = entries
 
-    (DATA / "signals.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), "utf-8")
-    print(f"{len(names)} Spieler, {len(news)} News, {len(vids)} Videos, Phase: {out['phase']}, Fehler: {out['errors']}")
+    write_if_changed(STORE, store)
+    changed = write_if_changed(DATA / "signals.json", out, ignore=("generated",))
+    log(f"{len(names)} Spieler, {len(news)} News, {len(new)} neue Videos ({len(vids)} zählen), "
+        f"Phase: {(out['phase'] or {}).get('type')}, Fehler: {len(out['errors'])}, signals.json {'geändert' if changed else 'unverändert'}")
 
 
 if __name__ == "__main__":

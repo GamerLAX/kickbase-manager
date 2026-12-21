@@ -49,6 +49,28 @@
   .neg { color:var(--sell); } .pos { color:var(--buy); }
   .muted { opacity:.5; }
   .btns { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; } .btns button { padding:6px 10px; }
+  /* Spielfeld wie in Kickbase */
+  .pitch { position:relative; background:#34c46a; border-radius:12px; padding:18px 8px; margin:10px 0;
+           display:flex; flex-direction:column; gap:18px; overflow:hidden;
+           background-image:linear-gradient(#ffffff55,#ffffff55), linear-gradient(#ffffff55,#ffffff55);
+           background-size:100% 2px, 0 0; background-position:center 50%; background-repeat:no-repeat; }
+  .pitch::before { content:""; position:absolute; inset:10px; border:2px solid #ffffff66; border-radius:4px; pointer-events:none; }
+  .pitch::after { content:""; position:absolute; left:50%; top:50%; width:90px; height:90px; margin:-45px 0 0 -45px;
+                  border:2px solid #ffffff55; border-radius:50%; pointer-events:none; }
+  .line { position:relative; z-index:1; display:flex; justify-content:space-evenly; }
+  .pl { display:flex; flex-direction:column; align-items:center; width:84px; text-align:center; }
+  .av { position:relative; width:58px; height:58px; border-radius:50%; overflow:visible; }
+  .av img, .av span { width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+                      object-fit:cover; background:#2a9d57; color:#fff; font-weight:700; font-size:18px; border:2px solid #ffffffaa; }
+  .av.empty { display:flex; align-items:center; justify-content:center; background:#ffffff33; border-radius:50%; color:#fff; font-weight:700; }
+  .av .st { position:absolute; right:-2px; top:-2px; width:18px; height:18px; border-radius:50%; background:#f59e0b; color:#111;
+            font:700 12px/18px system-ui; text-align:center; font-style:normal; }
+  .pl .nm { margin-top:4px; font-weight:650; font-size:13px; color:#0b1a10; max-width:84px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pl .xp { font-size:11.5px; color:#0b1a10cc; }
+  .bench { display:flex; gap:10px; overflow-x:auto; padding:4px 0 8px; }
+  .bench .pl .nm, .bench .pl .xp { color:var(--text); }
+  .bp { display:flex; flex-direction:column; align-items:center; opacity:.85; }
+  @media (max-width: 500px) { .pl { width:66px; } .av, .av img, .av span { width:46px; height:46px; font-size:15px; } }
   button.ghost { background:none; border:1px solid var(--line); color:var(--text); font-weight:400; }
   form.row { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; } form.row input { flex:1; min-width:200px; }
   button.link { background:none; color:var(--mute); font-weight:400; padding:0; text-decoration:underline; font-size:13px; }
@@ -189,12 +211,57 @@ function renderLineup(exp, lu) {
   const row = (p) => `<tr><td>${esc(p.pos || "?")}</td><td><b>${esc(p.name)}</b></td><td class="num">${dec(p.exp)} P</td>
     <td class="why">${esc([...p.why, ...(p.pos ? [] : ["Position unbekannt, kann nicht aufgestellt werden"])].join(" · "))}</td></tr>`;
   const head = (t) => `<tr><th>Pos</th><th>${t}</th><th class="num">erwartet</th><th>Begründung</th></tr>`;
+  // Spielfeld wie in Kickbase: Angriff oben, Torwart unten; leere Plätze als Lücke
+  const [d, m, f] = lu.formation.split("-").map(Number);
+  const line = (pos, n) => {
+    const ps = byPos(lu.start.filter((p) => p.pos === pos));
+    const slots = [...ps.map(token), ...Array(Math.max(0, n - ps.length)).fill('<div class="pl"><div class="av empty">?</div><div class="nm">frei</div></div>')];
+    return `<div class="line">${slots.join("")}</div>`;
+  };
   document.getElementById("lineup").innerHTML = `
     <p><b>Formation ${lu.formation}</b> · zusammen ${dec(lu.total)} erwartete Punkte${lu.missing ? ` · <span class="neg">${lu.missing} Platz/Plätze leer</span>` : ""}</p>
-    <table>${head("Startelf")}${byPos(lu.start).map(row).join("")}</table>
-    <table style="margin-top:10px">${head("Bank")}${byPos(lu.bench).map(row).join("") || '<tr><td colspan="4" class="why">niemand</td></tr>'}</table>
+    <div class="pitch">${line("ANG", f)}${line("MF", m)}${line("ABW", d)}${line("TW", 1)}</div>
+    <div class="bench">${byPos(lu.bench).map((p) => `<div class="bp">${token(p)}<div class="why">Ø ${p.avg ?? "–"} · ${esc(p.team || p.pos || "")}</div></div>`).join("")
+      || '<span class="why">Bank leer</span>'}</div>
+    ${Object.keys(faces).length || !localStorage.getItem("kb_gh_token") ? "" : '<p class="meta">Noch keine Gesichter: sie kommen mit den nächsten ausgewerteten Aufnahmen.</p>'}
+    <details><summary>Begründung je Spieler</summary>
+      <table>${head("Startelf")}${byPos(lu.start).map(row).join("")}</table>
+      <table style="margin-top:10px">${head("Bank")}${byPos(lu.bench).map(row).join("") || '<tr><td colspan="4" class="why">niemand</td></tr>'}</table>
+    </details>
     <p class="meta">Erwartete Punkte = Ø-Punkte × Status × Startelf-Chance × News. Aus den Formationen 3-4-3, 3-5-2, 4-2-4, 4-3-3,
       4-4-2, 4-5-1, 5-3-2 und 5-4-1 gewinnt die mit den meisten erwarteten Punkten.</p>`;
+}
+
+// ---------- Gesichter: nur aus dem privaten Repo (mit Schlüssel), sonst Initialen ----------
+let faces = {};
+const normKey = (s) => (s || "").toLowerCase().replace(/[^0-9a-zäöüß]/g, "");  // wie norm() in inbox.py
+function faceOf(p) {
+  const n = normKey(p.name), exact = faces[`${n}|${normKey(p.team)}`];
+  if (exact) return exact;
+  const keys = Object.keys(faces).filter((k) => k.startsWith(n + "|"));
+  return keys.length === 1 ? faces[keys[0]] : null;  // nur eindeutig, sonst lieber Initialen
+}
+function initials(name) {
+  const parts = String(name).split(/[\s.\-]+/).filter(Boolean);
+  return (parts.length > 1 ? parts[0][0] + parts.at(-1)[0] : String(name).slice(0, 2)).toUpperCase();
+}
+const hue = (s) => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+function token(p) {
+  const img = faceOf(p);
+  const av = img && img.startsWith("data:image/jpeg;base64,")
+    ? `<img src="${img}" alt="">`
+    : `<span style="background:hsl(${hue(p.name)} 45% 35%)">${esc(initials(p.name))}</span>`;
+  const warn = p.status && p.status !== "fit" ? `<i class="st" title="${esc(p.status)}">!</i>` : "";
+  return `<div class="pl" title="${esc(p.why.join(" · "))}"><div class="av">${av}${warn}</div>
+    <div class="nm">${esc(p.name)}</div><div class="xp">${dec(p.exp)} P</div></div>`;
+}
+async function loadFaces() {
+  const t = localStorage.getItem("kb_gh_token");
+  if (!t) return;
+  try {
+    const r = await fetch(UP + "/contents/faces.json", { headers: { Authorization: "Bearer " + t, Accept: "application/vnd.github.raw" } });
+    if (r.ok) { faces = await r.json(); render(); }
+  } catch { /* ohne Gesichter weiter, Initialen reichen */ }
 }
 
 function renderBids(name, league, players, now) {
@@ -381,7 +448,7 @@ function showUploadBox() {
 document.getElementById("tokenForm").addEventListener("submit", (e) => {
   e.preventDefault();
   localStorage.setItem("kb_gh_token", document.getElementById("token").value.trim());
-  e.target.reset(); showUploadBox();
+  e.target.reset(); showUploadBox(); loadFaces();
 });
 document.getElementById("forget").addEventListener("click", () => { localStorage.removeItem("kb_gh_token"); showUploadBox(); });
 document.getElementById("upForm").addEventListener("submit", async (e) => {
@@ -395,6 +462,7 @@ document.getElementById("upForm").addEventListener("submit", async (e) => {
   btn.disabled = false;
 });
 showUploadBox();
+loadFaces();
 
 Promise.all(["data/market.json", "data/signals.json"].map((u) => fetch(u, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))))
   .then(([m, s]) => { market = m || market; signals = s || {}; render(); })

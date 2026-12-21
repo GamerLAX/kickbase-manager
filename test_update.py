@@ -25,4 +25,44 @@ assert hits["Harry Kane"][0]["kind"] == "neutral", hits  # Verletzung im anderen
 assert "Thomas Müller" not in match_items([item("Müller verletzt")], pats, NEWS_RULES, "neutral")  # Nachname doppelt
 hits = match_items([item("Musiala jetzt verkaufen!"), item("Kane: Kauftipp der Woche")], pats, CREATOR_RULES, "mention")
 assert hits["Jamal Musiala"][0]["kind"] == "sell" and hits["Harry Kane"][0]["kind"] == "buy", hits
+# Videos werden genau einmal gespeichert, alte fliegen raus, gezählt wird nur das Fenster
+import urllib.error
+import update
+from update import stored_items, transient, update_store
+vid = lambda i, days_ago, title="Kane kaufen!": {"id": i, "source": "YT", "title": title, "text": "", "url": f"u{i}",
+                                                 "date": now - timedelta(days=days_ago)}
+store = {}
+assert update_store(store, [vid("a", 1), vid("b", 6)], now) == ["a", "b"]
+first = store["a"]["first_seen"]
+assert update_store(store, [vid("a", 1), vid("c", 0)], now) == ["c"]        # a nicht doppelt
+assert store["a"]["first_seen"] == first
+assert update_store(store, [], now + timedelta(days=9)) == [] and "b" not in store   # älter als 14 Tage
+assert [s["url"] for s in stored_items(store, now - timedelta(days=4))] == ["ua", "uc"]
+hits = match_items(stored_items(store, now - timedelta(days=4)), pats, CREATOR_RULES, "mention")
+assert len(hits["Harry Kane"]) == 2                                           # a und c, je einmal
+
+# Fehler: Limits/Netz werden wiederholt, 404 nicht; nach 3 Versuchen gibt get() auf
+assert transient(urllib.error.HTTPError("u", 429, "", {}, None)) and transient(urllib.error.HTTPError("u", 503, "", {}, None))
+assert not transient(urllib.error.HTTPError("u", 404, "", {}, None)) and transient(urllib.error.URLError("dns"))
+calls = []
+def flaky(req, timeout):
+    calls.append(1)
+    raise urllib.error.HTTPError("u", 429, "Too Many Requests", {}, None)
+update.urllib.request.urlopen, orig = flaky, update.urllib.request.urlopen
+try:
+    update.get("https://x", sleep=lambda s: None)
+    raise SystemExit("hätte aufgeben müssen")
+except urllib.error.HTTPError:
+    pass
+finally:
+    update.urllib.request.urlopen = orig
+assert len(calls) == 3
+
+# eine kaputte Quelle bricht den Lauf nicht ab, sondern landet in errors
+from update import collect
+errs = []
+def boom():
+    raise urllib.error.URLError("offline")
+assert collect([("kaputt", boom), ("gut", lambda: [vid("z", 0)])], now - timedelta(days=1), errs)[0]["id"] == "z"
+assert errs and errs[0].startswith("kaputt:")
 print("ok")
