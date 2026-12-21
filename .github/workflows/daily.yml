@@ -1,0 +1,19 @@
+name: Tägliches Daten-Update
+on:
+  schedule:
+    - cron: "30 21 * * *"   # 22:30 MEZ, nach dem Kickbase-Marktwert-Update
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 test_update.py && node test_score.js
+      - run: python3 update.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/signals.json
+          git diff --cached --quiet || (git commit -m "Daten-Update $(date -I)" && git push)

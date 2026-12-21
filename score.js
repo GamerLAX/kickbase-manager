@@ -1,0 +1,71 @@
+// Bewertung: Marktdaten + Signale + Tipps -> Score und Empfehlung pro Spieler.
+// Jedes Signal bleibt einzeln sichtbar (label, pts, links), damit die Empfehlung nachvollziehbar ist.
+const DAY = 864e5;
+const STATUS_PTS = { verletzt: -40, aufbautraining: -25, gesperrt: -30, angeschlagen: -15, fraglich: -15 };
+const BUY_AT = 10, SELL_AT = -10;
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+const pct = (x) => (x > 0 ? "+" : "") + x.toFixed(1).replace(".", ",") + " %";
+
+function phaseSignal(ph) {
+  if (!ph) return null;
+  const name = { winterpause: "Winterpause", lsp: "Länderspielpause", sommerpause: "Sommerpause" }[ph.pause];
+  if (ph.type === "vor_pause")
+    return { label: `${name} naht`, pts: -12, why: "In Pausen gibt es keine Punkte, Marktwerte fallen meist. Eher verkaufen, nicht kaufen." };
+  if (ph.type === "pause" && ph.days_to_restart > 5)
+    return { label: `${name}, Neustart in ${ph.days_to_restart} T`, pts: -6, why: "Werte stagnieren oder fallen. Geld halten, günstig einsteigen erst kurz vor Neustart." };
+  if (ph.type === "pause")
+    return { label: `Neustart in ${ph.days_to_restart} T`, pts: 10, why: "Vor dem ersten Spieltag kaufen viele Manager, Marktwerte ziehen an." };
+  return null;
+}
+
+// Summe pro Signal-Art, gedeckelt, mit Quellen als Links
+function grouped(entries, perKind, label, cap) {
+  const out = [];
+  for (const [kind, pts] of Object.entries(perKind)) {
+    const hits = entries.filter((e) => e.kind === kind);
+    if (hits.length)
+      out.push({ label: `${label[kind]} (${hits.length})`, pts: clamp(pts * hits.length, -cap, cap),
+                 links: hits.map((h) => ({ title: `${h.source}: ${h.title}`, url: h.url })) });
+  }
+  return out;
+}
+
+function scorePlayers(market, signals, tips, now = Date.now()) {
+  const snaps = market.snapshots;
+  if (!snaps.length) return [];
+  const last = snaps[snaps.length - 1];
+  const lastT = Date.parse(last.date);
+  // Vergleichsstand: der jüngste Snapshot, der mindestens 3 Tage älter ist, sonst der älteste
+  const base = [...snaps].reverse().find((s) => lastT - Date.parse(s.date) >= 3 * DAY) || snaps[0];
+  const phase = phaseSignal(signals.phase);
+  const freshTips = tips.filter((t) => now - Date.parse(t.date) <= 7 * DAY);
+
+  return last.players.map((p) => {
+    const sig = [];
+    const prev = base !== last && base.players.find((q) => q.name === p.name);
+    if (prev) {
+      const days = Math.round((lastT - Date.parse(base.date)) / DAY);
+      const ch = ((p.mv - prev.mv) / prev.mv) * 100;
+      sig.push({ label: `MW ${pct(ch)} (${days} T)`, pts: clamp(Math.round((ch / days) * 12), -30, 30) });
+    } else if (p.delta) {
+      const ch = (p.delta / (p.mv - p.delta)) * 100;
+      sig.push({ label: `MW heute ${pct(ch)}`, pts: clamp(Math.round(ch * 12), -30, 30) });
+    }
+    if (STATUS_PTS[p.status]) sig.push({ label: `Status: ${p.status}`, pts: STATUS_PTS[p.status] });
+
+    const s = (signals.players || {})[p.name] || {};
+    sig.push(...grouped(s.news || [], { injury: -20, lineup: 8 }, { injury: "News: Ausfall", lineup: "News: Startelf" }, 30));
+    sig.push(...grouped(s.creators || [], { buy: 10, sell: -10, mention: 3 },
+      { buy: "Creator: Kauf", sell: "Creator: Verkauf", mention: "Creator: erwähnt" }, 30));
+    const myTips = freshTips.filter((t) => t.name === p.name);
+    sig.push(...grouped(myTips.map((t) => ({ kind: t.kind, source: "Tipp", title: t.source, url: t.url || "" })),
+      { buy: 15, sell: -15 }, { buy: "Tipp: Kauf", sell: "Tipp: Verkauf" }, 30));
+    if (phase) sig.push(phase);
+
+    const score = sig.reduce((a, x) => a + x.pts, 0);
+    const rec = p.own ? (score <= SELL_AT ? "Verkaufen" : "Halten") : score >= BUY_AT ? "Kaufen" : null;
+    return { ...p, score, rec, signals: sig.filter((x) => x.pts !== 0) };
+  });
+}
+
+if (typeof module !== "undefined") module.exports = { scorePlayers, phaseSignal };

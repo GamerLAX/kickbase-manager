@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kickbase-Manager</title>
+<style>
+  :root { --bg:#0f1720; --card:#17222e; --line:#263445; --text:#e6edf3; --mute:#8b9bb0;
+          --buy:#22c55e; --sell:#ef4444; --hold:#64748b; --accent:#f59e0b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { margin:0; font-size:26px; } h1 span { color:var(--accent); }
+  h2 { font-size:18px; margin:0 0 12px; display:flex; align-items:center; gap:8px; }
+  .sub { color:var(--mute); margin:4px 0 18px; }
+  .banner { border-left:4px solid var(--accent); background:var(--card); padding:12px 14px; border-radius:8px; margin-bottom:12px; }
+  .warn { border-left-color:var(--sell); }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px; }
+  @media (max-width: 800px) { .cols { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+  .card.Kaufen { border-left:4px solid var(--buy); } .card.Verkaufen { border-left:4px solid var(--sell); }
+  .card.Halten { border-left:4px solid var(--hold); }
+  .top { display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+  .name { font-weight:650; } .meta { color:var(--mute); font-size:13px; }
+  .score { font-weight:700; font-variant-numeric:tabular-nums; }
+  .pill { font-size:12px; font-weight:700; padding:2px 8px; border-radius:99px; color:#08110a; }
+  .pill.Kaufen { background:var(--buy); } .pill.Verkaufen { background:var(--sell); color:#fff; } .pill.Halten { background:var(--hold); color:#fff; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { font-size:12.5px; padding:2px 8px; border-radius:6px; border:1px solid; cursor:default; }
+  .chip.pos { color:var(--buy); border-color:#22c55e55; background:#22c55e14; }
+  .chip.neg { color:var(--sell); border-color:#ef444455; background:#ef444414; }
+  details { margin-top:6px; font-size:13px; color:var(--mute); } details a { color:#93c5fd; }
+  details ul { margin:4px 0 0; padding-left:18px; }
+  .empty { color:var(--mute); font-style:italic; }
+  form { display:grid; grid-template-columns:2fr 1fr 2fr auto; gap:8px; }
+  @media (max-width: 800px) { form { grid-template-columns:1fr 1fr; } }
+  input, select, button { font:inherit; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:#0b121a; color:var(--text); }
+  button { background:var(--accent); color:#111; font-weight:700; border:0; cursor:pointer; }
+  .tip { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .tip button { background:none; color:var(--mute); padding:0 6px; }
+  footer { color:var(--mute); font-size:12.5px; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kickbase-<span>Manager</span></h1>
+  <p class="sub" id="sub">Lade Daten …</p>
+  <div id="banners"></div>
+
+  <div class="cols">
+    <section><h2>🟢 Kaufen</h2><div id="buy"></div></section>
+    <section><h2>🔴 Dein Kader</h2><div id="squad"></div></section>
+  </div>
+
+  <section class="card" style="margin-top:20px">
+    <h2>📱 Creator-Tipp eintragen (TikTok, YouTube, Insta …)</h2>
+    <form id="tipForm">
+      <input name="name" list="names" placeholder="Spieler (wie in Kickbase)" required>
+      <select name="kind"><option value="buy">Kaufen</option><option value="sell">Verkaufen</option></select>
+      <input name="source" placeholder="Quelle, z. B. TikTok @name" required>
+      <button>Speichern</button>
+    </form>
+    <datalist id="names"></datalist>
+    <div id="tips"></div>
+    <p class="meta">Tipps zählen 7 Tage und werden nur in diesem Browser gespeichert.</p>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+
+<script src="score.js"></script>
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const safeUrl = (u) => (/^https?:\/\//.test(u || "") ? u : null);
+const mio = (v) => (v / 1e6).toLocaleString("de-DE", { maximumFractionDigits: 2 }) + " Mio";
+const de = (d) => new Date(d).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+const loadTips = () => JSON.parse(localStorage.getItem("kb_tips") || "[]");
+const saveTips = (t) => localStorage.setItem("kb_tips", JSON.stringify(t));
+let market = { snapshots: [] }, signals = {};
+
+function card(p) {
+  const links = p.signals.flatMap((s) => s.links || []);
+  const whys = p.signals.filter((s) => s.why);
+  const chips = p.signals.map((s) =>
+    `<span class="chip ${s.pts > 0 ? "pos" : "neg"}" title="${esc(s.why || "")}">${esc(s.label)} ${s.pts > 0 ? "+" : ""}${s.pts}</span>`).join("");
+  const detail = links.length || whys.length ? `<details><summary>Warum?</summary><ul>
+      ${whys.map((s) => `<li>${esc(s.why)}</li>`).join("")}
+      ${links.map((l) => `<li>${safeUrl(l.url) ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>` : esc(l.title)}</li>`).join("")}
+    </ul></details>` : "";
+  return `<div class="card ${esc(p.rec)}">
+    <div class="top"><span class="name">${esc(p.name)}</span>${p.rec ? `<span class="pill ${esc(p.rec)}">${esc(p.rec)}</span>` : ""}</div>
+    <div class="top"><span class="meta">${esc([p.team, p.pos].filter(Boolean).join(" · "))} · MW ${mio(p.mv)}${p.price ? ` · Preis ${mio(p.price)}` : ""}</span>
+      <span class="score">Score ${p.score > 0 ? "+" : ""}${p.score}</span></div>
+    <div class="chips">${chips || '<span class="meta">keine Signale</span>'}</div>${detail}</div>`;
+}
+
+function render() {
+  const now = Date.now();
+  const players = scorePlayers(market, signals, loadTips(), now);
+  const last = market.snapshots.at(-1);
+  const buy = players.filter((p) => p.rec === "Kaufen").sort((a, b) => b.score - a.score).slice(0, 12);
+  const squad = players.filter((p) => p.own).sort((a, b) => a.score - b.score);
+
+  document.getElementById("sub").textContent = last
+    ? `Marktdaten vom ${de(last.date)}${last.budget != null ? ` · Budget ${mio(last.budget)}` : ""} · ${players.length} Spieler bewertet`
+    : "Noch keine Marktdaten";
+  const banners = [];
+  const ph = phaseSignal(signals.phase);
+  if (ph) banners.push(`<div class="banner"><b>${esc(ph.label)}</b> – ${esc(ph.why)}</div>`);
+  else if (signals.phase?.type === "spielbetrieb")
+    banners.push(`<div class="banner"><b>Spielbetrieb</b> – ${signals.phase.next_matchday}. Spieltag in ${signals.phase.days_to_matchday} T</div>`);
+  if (!last) banners.push(`<div class="banner warn"><b>Keine Marktdaten.</b> Schick Claude ein Video oder Screenshots von deinem Kickbase-Markt und Kader.</div>`);
+  else if (now - Date.parse(last.date) > 1.5 * 864e5)
+    banners.push(`<div class="banner warn"><b>Marktdaten sind veraltet</b> (${de(last.date)}). Schick Claude ein neues Markt-Video.</div>`);
+  document.getElementById("banners").innerHTML = banners.join("");
+
+  document.getElementById("buy").innerHTML = buy.map(card).join("") || '<p class="empty">Gerade keine klare Kaufempfehlung.</p>';
+  document.getElementById("squad").innerHTML = squad.map(card).join("") || '<p class="empty">Kader noch nicht erfasst.</p>';
+  document.getElementById("names").innerHTML = players.map((p) => `<option value="${esc(p.name)}">`).join("");
+  document.getElementById("tips").innerHTML = loadTips().map((t, i) =>
+    `<div class="tip"><span>${de(t.date)} · <b>${esc(t.name)}</b> · ${t.kind === "buy" ? "Kaufen" : "Verkaufen"} · ${esc(t.source)}</span>
+     <button data-del="${i}" title="Löschen">✕</button></div>`).join("");
+  document.getElementById("foot").innerHTML = `News und Creator zuletzt aktualisiert: ${signals.generated ? new Date(signals.generated).toLocaleString("de-DE") : "–"}`
+    + (signals.errors?.length ? `<br>Fehler beim letzten Lauf: ${signals.errors.map(esc).join(" · ")}` : "")
+    + "<br>Empfehlungen sind Heuristiken, keine Garantie.";
+}
+
+document.getElementById("tipForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  saveTips([...loadTips(), { name: f.get("name").trim(), kind: f.get("kind"), source: f.get("source").trim(), date: new Date().toISOString() }]);
+  e.target.reset();
+  render();
+});
+document.getElementById("tips").addEventListener("click", (e) => {
+  const i = e.target.dataset.del;
+  if (i !== undefined) { const t = loadTips(); t.splice(+i, 1); saveTips(t); render(); }
+});
+
+Promise.all(["data/market.json", "data/signals.json"].map((u) => fetch(u, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))))
+  .then(([m, s]) => { market = m || market; signals = s || {}; render(); })
+  .catch((err) => { document.getElementById("sub").textContent = "Daten konnten nicht geladen werden: " + err; });
+</script>
+</body>
+</html>
