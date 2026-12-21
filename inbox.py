@@ -5,6 +5,7 @@
   python inbox.py clear HEAD   Eingang samt Verlauf leeren, außer es kam seit fetch etwas Neues dazu
 """
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -40,6 +41,24 @@ def uploaded_at(name):
         return datetime.now()
 
 
+def assemble(files, out_dir):
+    """Setzt Stücke "x.mp4.part001", "x.mp4.part002" … wieder zu "x.mp4" zusammen; andere Dateien bleiben."""
+    parts, whole = {}, []
+    for f in files:
+        m = re.match(r"(.+)\.part(\d{3})$", f.name)
+        if m:
+            parts.setdefault(m.group(1), []).append(f)
+        else:
+            whole.append(f)
+    for name, pieces in parts.items():
+        with open(out_dir / name, "wb") as out:
+            for p in sorted(pieces, key=lambda p: p.name):
+                with open(p, "rb") as src:
+                    shutil.copyfileobj(src, out)
+        whole.append(out_dir / name)
+    return sorted(whole, key=lambda p: p.name)
+
+
 def fetch():
     if not (WORK / ".git").exists():
         subprocess.run(["git", "clone", "-q", REPO, str(WORK)], check=True)
@@ -48,15 +67,15 @@ def fetch():
     git("clean", "-fdq")
     files = sorted(p for p in (WORK / "inbox").glob("*") if p.is_file()) if (WORK / "inbox").exists() else []
     shutil.rmtree(FRAMES, ignore_errors=True)
-    FRAMES.mkdir()
+    (FRAMES / "_joined").mkdir(parents=True)
     images = []
-    for f in files:
+    for f in assemble(files, FRAMES / "_joined"):
         if f.suffix.lower() in VIDEO:
             out = FRAMES / f.stem
             out.mkdir()
-            # doppelte Bilder weg, dann 1 Bild pro Sekunde, höchstens 60 pro Video
+            # doppelte Bilder weg, dann 1 Bild pro Sekunde, höchstens 120 pro Video
             subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-vf", "mpdecimate,fps=1,scale=900:-2",
-                            "-frames:v", "60", str(out / "%03d.jpg")], check=True)
+                            "-frames:v", "120", str(out / "%03d.jpg")], check=True)
             images += sorted(str(p) for p in out.glob("*.jpg"))
         elif f.suffix.lower() in IMAGE:
             images.append(str(f))

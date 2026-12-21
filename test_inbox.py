@@ -21,4 +21,15 @@ for bad in ({"name": "X", "mv": "1,2 Mio"}, {"name": "X", "mv": 5, "status": "m�
         raise SystemExit(f"hätte abgelehnt werden müssen: {bad}")
     except AssertionError:
         pass
+# Stücke werden in der richtigen Reihenfolge zusammengesetzt, andere Dateien bleiben
+import tempfile
+from pathlib import Path
+from inbox import assemble
+d = Path(tempfile.mkdtemp())
+for name, data in [("v.mp4.part002", b"BB"), ("v.mp4.part001", b"AA"), ("v.mp4.part010", b"CC"), ("s.png", b"P")]:
+    (d / name).write_bytes(data)
+(d / "out").mkdir()
+got = assemble(sorted(p for p in d.iterdir() if p.is_file()), d / "out")
+assert [p.name for p in got] == ["s.png", "v.mp4"], got
+assert (d / "out" / "v.mp4").read_bytes() == b"AABBCC"
 print("ok")
