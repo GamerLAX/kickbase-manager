@@ -1,8 +1,389 @@
 {
  "leagues": {
   "Sunday League": {
-   "snapshots": [],
-   "bids": []
+   "snapshots": [
+    {
+     "date": "2026-12-20",
+     "budget": -17047974,
+     "players": [
+      {
+       "name": "Vandevoordt",
+       "team": "RBL",
+       "pos": "TW",
+       "mv": 22271270,
+       "delta": 16000,
+       "avg": 144,
+       "points": 1733,
+       "status": "fit",
+       "own": true
+      },
+      {
+       "name": "Ayhan",
+       "team": "S04",
+       "pos": "ABW",
+       "mv": 4930319,
+       "delta": 67000,
+       "avg": 44,
+       "points": 398,
+       "status": "fit",
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Gosens",
+       "team": "S04",
+       "pos": "ABW",
+       "mv": 6053688,
+       "delta": 102000,
+       "avg": 60,
+       "points": 658,
+       "status": "angeschlagen",
+       "own": true
+      },
+      {
+       "name": "Minjae",
+       "team": "FCB",
+       "pos": "ABW",
+       "mv": 15638205,
+       "delta": 50000,
+       "avg": 119,
+       "points": 1068,
+       "own": true
+      },
+      {
+       "name": "Raum",
+       "team": "RBL",
+       "pos": "ABW",
+       "mv": 33475406,
+       "delta": 52000,
+       "avg": 158,
+       "points": 1901,
+       "status": "fit",
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Schlotterbeck",
+       "team": "BVB",
+       "pos": "ABW",
+       "mv": 33794324,
+       "delta": 52000,
+       "avg": 140,
+       "points": 1676,
+       "status": "fit",
+       "own": true
+      },
+      {
+       "name": "Vušković",
+       "team": "HSV",
+       "pos": "ABW",
+       "mv": 11316436,
+       "delta": 97000,
+       "avg": 91,
+       "points": 362,
+       "status": "angeschlagen",
+       "own": true
+      },
+      {
+       "name": "Bischof",
+       "team": "FCB",
+       "pos": "MF",
+       "mv": 25654312,
+       "delta": 63000,
+       "avg": 118,
+       "points": 1528,
+       "status": "fit",
+       "own": true
+      },
+      {
+       "name": "Chaïbi",
+       "team": "SGE",
+       "pos": "MF",
+       "mv": 17520716,
+       "delta": 81000,
+       "avg": 111,
+       "points": 1335,
+       "status": "angeschlagen",
+       "own": true
+      },
+      {
+       "name": "Gruda",
+       "team": "RBL",
+       "pos": "MF",
+       "mv": 26736952,
+       "delta": 86000,
+       "avg": 123,
+       "points": 1471,
+       "status": "fit",
+       "own": true
+      },
+      {
+       "name": "Kimmich",
+       "team": "FCB",
+       "pos": "MF",
+       "mv": 53365330,
+       "delta": 21000,
+       "avg": 195,
+       "points": 1950,
+       "status": "fit",
+       "own": true
+      },
+      {
+       "name": "Pavlović",
+       "team": "FCB",
+       "pos": "MF",
+       "mv": 40125763,
+       "delta": 25000,
+       "points": 2004,
+       "status": "angeschlagen",
+       "own": true
+      },
+      {
+       "name": "Prass",
+       "team": "TSG",
+       "pos": "MF",
+       "mv": 15558974,
+       "delta": 22000,
+       "avg": 100,
+       "points": 903,
+       "own": true
+      },
+      {
+       "name": "Stiller",
+       "team": "VfB",
+       "pos": "MF",
+       "mv": 25042025,
+       "delta": 66000,
+       "points": 1065,
+       "status": "gesperrt",
+       "own": true
+      },
+      {
+       "name": "Futkeu",
+       "team": "SVE",
+       "pos": "ANG",
+       "mv": 7871207,
+       "delta": 207000,
+       "avg": 68,
+       "points": 746,
+       "status": "fit",
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Rômulo",
+       "team": "RBL",
+       "pos": "ANG",
+       "mv": 21834523,
+       "delta": 26000,
+       "avg": 105,
+       "points": 1264,
+       "status": "fit",
+       "own": true
+      },
+      {
+       "name": "Konoplia",
+       "team": "BMG",
+       "pos": "ABW",
+       "mv": 500000,
+       "avg": 19,
+       "points": 19,
+       "own": false
+      },
+      {
+       "name": "Wisbereit",
+       "team": "FCA",
+       "pos": "TW",
+       "mv": 500000,
+       "avg": 0,
+       "points": 0,
+       "own": false
+      },
+      {
+       "name": "Assignon",
+       "team": "VfB",
+       "pos": "ABW",
+       "mv": 1861116,
+       "avg": 45,
+       "own": false
+      },
+      {
+       "name": "Kofane",
+       "team": "B04",
+       "pos": "ANG",
+       "mv": 7230294,
+       "avg": 71,
+       "points": 641,
+       "own": false
+      },
+      {
+       "name": "Amaimouni",
+       "team": "SGE",
+       "pos": "MF",
+       "mv": 1072125,
+       "avg": 17,
+       "points": 137,
+       "own": false
+      },
+      {
+       "name": "Urbig",
+       "team": "FCB",
+       "pos": "TW",
+       "mv": 10295095,
+       "avg": 109,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Hwang",
+       "team": "S04",
+       "pos": "ANG",
+       "mv": 3870003,
+       "avg": 51,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Ndiaye",
+       "team": "FCB",
+       "pos": "MF",
+       "mv": 2078368,
+       "avg": 25,
+       "points": 75,
+       "own": false
+      },
+      {
+       "name": "Zimmerschied",
+       "team": "SVE",
+       "pos": "MF",
+       "mv": 3249418,
+       "avg": 43,
+       "points": 217,
+       "own": false
+      },
+      {
+       "name": "Maina",
+       "team": "KOE",
+       "pos": "ANG",
+       "mv": 7993218,
+       "avg": 65,
+       "points": 913,
+       "own": false
+      },
+      {
+       "name": "Dina Ebimbe",
+       "team": "S04",
+       "pos": "MF",
+       "mv": 1363803,
+       "avg": 47,
+       "points": 470,
+       "own": false
+      },
+      {
+       "name": "Wolf",
+       "team": "FCA",
+       "pos": "MF",
+       "mv": 10807560,
+       "avg": 98,
+       "points": 1181,
+       "own": false
+      },
+      {
+       "name": "Kinzig",
+       "team": "M05",
+       "pos": "TW",
+       "mv": 500000,
+       "avg": 0,
+       "points": 0,
+       "own": false
+      },
+      {
+       "name": "Lenz",
+       "team": "TSG",
+       "pos": "MF",
+       "mv": 500000,
+       "avg": -7,
+       "points": -21,
+       "own": false
+      },
+      {
+       "name": "Boey",
+       "team": "FCB",
+       "pos": "ABW",
+       "mv": 6799559,
+       "avg": 68,
+       "points": 409,
+       "own": false
+      },
+      {
+       "name": "Sano",
+       "team": "M05",
+       "pos": "MF",
+       "mv": 17175389,
+       "avg": 89,
+       "points": 1157,
+       "status": "angeschlagen",
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Sebulonsen",
+       "team": "KOE",
+       "pos": "ABW",
+       "mv": 6538021,
+       "avg": 68,
+       "points": 750,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Lemperle",
+       "team": "TSG",
+       "pos": "ANG",
+       "mv": 5485878,
+       "avg": 48,
+       "points": 578,
+       "own": false
+      },
+      {
+       "name": "Zingerle",
+       "team": "RBL",
+       "pos": "TW",
+       "mv": 500000,
+       "avg": 0,
+       "points": 0,
+       "own": false
+      },
+      {
+       "name": "Seimen",
+       "team": "VfB",
+       "pos": "TW",
+       "mv": 10751517,
+       "avg": 95,
+       "points": 857,
+       "start": "sicher",
+       "own": false
+      }
+     ]
+    }
+   ],
+   "bids": [
+    {
+     "name": "Assignon",
+     "amount": 1710006,
+     "expires_at": "2026-12-21T19:28:00"
+    },
+    {
+     "name": "Urbig",
+     "amount": 10295095,
+     "expires_at": "2026-12-21T21:14:00"
+    },
+    {
+     "name": "Hwang",
+     "amount": 3870003,
+     "expires_at": "2026-12-21T21:24:00"
+    }
+   ]
   },
   "Flutlicht-Mast": {
    "snapshots": [],
