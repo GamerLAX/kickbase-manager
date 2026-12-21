@@ -20,14 +20,29 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt als Chips, welch
    4. `inbox.py clear` leert den Eingang samt Verlauf.
 3. Die Seite zeigt die neuen Empfehlungen.
 
-## Format eines Tagesstands in `data/market.json`
+## Daten pro Liga (`data/market.json`)
 ```json
-{"date": "2026-12-21", "budget": 3500000, "players": [
-  {"name": "Harry Kane", "team": "FCB", "pos": "ST", "mv": 45000000, "delta": -120000, "status": "fit", "own": true},
-  {"name": "Jamal Musiala", "team": "FCB", "pos": "MF", "mv": 38000000, "delta": 350000, "price": 38500000, "status": "angeschlagen"}
-]}
+{"leagues": {"Sunday League": {
+   "snapshots": [{"date": "2026-12-21", "budget": -17047974, "players": [
+     {"name": "Kane", "team": "FCB", "pos": "ANG", "mv": 45000000, "delta": -120000, "avg": 130, "points": 1820,
+      "status": "fit", "start": "sicher", "own": true}]}],
+   "bids": [{"name": "Assignon", "amount": 1710006, "expires_at": "2026-12-21T19:28:00"}]}},
+ "pending": [{"id": "…", "league_read": "Sunday Leag", "snapshot": {…}}]}
 ```
-`own: true` = dein Kader, sonst Transfermarkt. `status`: fit, angeschlagen, fraglich, aufbautraining, verletzt, gesperrt.
+- `own: true` bedeutet dein Kader, sonst Transfermarkt.
+- `pos`: TW, ABW, MF oder ANG.
+- `status`: fit, angeschlagen, fraglich, aufbautraining, verletzt oder gesperrt.
+- `start`: sicher, wahrscheinlich, unsicher, unwahrscheinlich oder ausgeschlossen.
+- Ein Upload landet nur dann in einer Liga, wenn der gelesene Liga-Name genau zu einer bekannten Liga passt. Sonst kommt er in `pending`, und die Seite fragt nach.
+- Die Antwort schreibt die Seite in `data/answers.json`. Die Action `apply.yml` ordnet den Upload dann mit `inbox.py apply` zu.
+
+## Aufstellung und Budget-Rechner (`kader.js`)
+- **Erwartete Punkte** = Ø-Punkte × Status × Startelf-Chance × News.
+- **Aufstellung:** Aus 3-4-3, 3-5-2, 4-2-4, 4-3-3, 4-4-2, 4-5-1, 5-3-2 und 5-4-1 gewinnt die Formation mit den meisten erwarteten Punkten.
+- **Budget-Rechner:**
+  - Saldo = Kontostand − angehakte Gebote.
+  - Ist der Saldo negativ, sucht der Rechner bis zu 4 Verkäufe zum Marktwert.
+  - Gewählt wird die Kombination mit dem kleinsten Verlust an Startelf-Punkten, bei Gleichstand die mit dem kleinsten Überschuss.
 
 ## Kanal-Wächter (neue YouTube-Videos)
 - Kanäle stehen in `channels.txt`, ein Link pro Zeile. Ein neuer Kanal wird beim ersten Lauf nur eingelesen, seine alten Videos werden nicht gemeldet.

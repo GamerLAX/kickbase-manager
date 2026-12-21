@@ -149,7 +149,7 @@ def collect(sources, since, errors):
 def main():
     cfg = json.loads((ROOT / "config.json").read_text("utf-8"))
     market = json.loads((DATA / "market.json").read_text("utf-8"))
-    names = sorted({p["name"] for s in market["snapshots"][-3:] for p in s["players"]})
+    names = sorted({p["name"] for lg in market["leagues"].values() for s in lg["snapshots"][-3:] for p in s["players"]})
     now = datetime.now(timezone.utc)
     out = {"generated": now.isoformat(timespec="minutes"), "phase": None, "players": {}, "errors": []}
 

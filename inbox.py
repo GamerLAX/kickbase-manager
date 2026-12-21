@@ -1,8 +1,13 @@
 """Eingang für Markt-Aufnahmen aus dem privaten Repo GamerLAX/kickbase-uploads (genutzt von der Claude-Aufgabe).
 
   python inbox.py fetch        Eingang holen, aus Videos Standbilder ziehen -> JSON {head, market_day, files, images}
-  python inbox.py add DATEI    ausgelesenen Tagesstand (JSON) prüfen und in data/market.json einfügen
+  python inbox.py add DATEI    ausgelesene Tagesstände (JSON, einer oder eine Liste) prüfen und der Liga zuordnen
+  python inbox.py apply        Liga-Zuordnungen aus data/answers.json übernehmen (GitHub-Action nach Klick auf der Seite)
   python inbox.py clear HEAD   Eingang samt Verlauf leeren, außer es kam seit fetch etwas Neues dazu
+
+Daten liegen pro Liga getrennt: market.json = {"leagues": {name: {"snapshots": [...], "bids": [...]}}, "pending": [...]}.
+Ein Tagesstand landet nur in einer Liga, wenn sein gelesener Liga-Name genau einer bekannten Liga entspricht;
+sonst kommt er in "pending" und die Seite fragt nach.
 """
 import json
 import re
@@ -15,6 +20,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 MARKET = ROOT / "data" / "market.json"
+ANSWERS = ROOT / "data" / "answers.json"
+DISCARD = "__verwerfen__"
+START = {"sicher", "wahrscheinlich", "unsicher", "unwahrscheinlich", "ausgeschlossen"}
+POS = {"TW", "ABW", "MF", "ANG"}
 REPO = "https://github.com/GamerLAX/kickbase-uploads.git"
 WORK = Path(tempfile.gettempdir()) / "kb-uploads"
 FRAMES = Path(tempfile.gettempdir()) / "kb-frames"
@@ -87,14 +96,46 @@ def fetch():
 def validate(snap):
     datetime.strptime(snap["date"], "%Y-%m-%d")
     assert snap.get("budget") is None or isinstance(snap["budget"], int), "budget muss eine ganze Zahl sein"
-    assert snap["players"], "keine Spieler"
-    for p in snap["players"]:
+    assert snap.get("players") or "bids" in snap, "weder Spieler noch Gebote"
+    assert snap.get("league") is None or isinstance(snap["league"], str), "league muss Text oder null sein"
+    for p in snap.get("players", []):
         assert isinstance(p.get("name"), str) and p["name"].strip(), f"Name fehlt: {p}"
         assert isinstance(p.get("mv"), int) and p["mv"] > 0, f"Marktwert fehlt/ungültig: {p}"
-        for k in ("delta", "price"):
+        for k in ("delta", "price", "points"):
             assert p.get(k) is None or isinstance(p[k], int), f"{k} muss eine ganze Zahl sein: {p}"
+        assert p.get("avg") is None or isinstance(p["avg"], (int, float)), f"avg muss eine Zahl sein: {p}"
+        assert p.get("pos") is None or p["pos"] in POS, f"pos muss TW, ABW, MF oder ANG sein: {p}"
         assert p.get("status", "fit") in STATUS, f"unbekannter Status: {p}"
+        assert p.get("start") is None or p["start"] in START, f"unbekannte Startelf-Angabe: {p}"
         assert isinstance(p.get("own", False), bool), f"own muss true/false sein: {p}"
+    for b in snap.get("bids", []):
+        assert isinstance(b.get("name"), str) and b["name"].strip(), f"Gebot ohne Spieler: {b}"
+        assert isinstance(b.get("amount"), int) and b["amount"] > 0, f"Gebotshöhe fehlt/ungültig: {b}"
+        if b.get("expires_at") is not None:
+            datetime.fromisoformat(b["expires_at"])
+
+
+def norm(name):
+    return re.sub(r"[^0-9a-zäöüß]", "", name.casefold())
+
+
+def resolve(market, read):
+    """Bekannte Liga zum gelesenen Namen, nur bei genau einem Treffer; sonst None (= nachfragen)."""
+    hits = [n for n in market["leagues"] if read and norm(n) == norm(read)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def place(market, snap, league):
+    lg = market["leagues"].setdefault(league, {"snapshots": [], "bids": []})
+    day = {k: v for k, v in snap.items() if k not in ("league", "bids")}
+    if day.get("players"):
+        merge(lg, day)
+    elif day.get("budget") is not None:
+        same = next((s for s in lg["snapshots"] if s["date"] == day["date"]), None)
+        if same:
+            same["budget"] = day["budget"]
+    if "bids" in snap:  # Gebote-Liste wurde gezeigt (auch leer): ersetzt die alte
+        lg["bids"] = snap["bids"]
 
 
 def merge(market, snap):
@@ -113,12 +154,58 @@ def merge(market, snap):
     return market
 
 
+def load_json(path, empty):
+    return json.loads(path.read_text("utf-8")) if path.exists() else empty
+
+
+def save_json(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
+
+
+def add_snaps(market, snaps, stamp):
+    """Ordnet Tagesstände zu; gibt pro Stand eine Zeile für die Zusammenfassung zurück."""
+    for s in snaps:
+        validate(s)  # alles prüfen, bevor etwas geändert wird
+    out = []
+    for i, s in enumerate(snaps):
+        n, own = len(s.get("players", [])), sum(1 for p in s.get("players", []) if p.get("own"))
+        league = resolve(market, s.get("league"))
+        if league:
+            place(market, s, league)
+            out.append(f"{league}: {n} Spieler ({own} im Kader), {len(s.get('bids', []))} Gebote")
+        else:
+            market["pending"].append({"id": f"{stamp}-{i}", "league_read": s.get("league"), "snapshot": s})
+            out.append(f"Liga unklar (gelesen: {s.get('league')!r}): {n} Spieler warten auf Zuordnung auf der Seite")
+    return out
+
+
 def add(path):
-    snap = json.loads(Path(path).read_text("utf-8"))
-    market = merge(json.loads(MARKET.read_text("utf-8")), snap)
-    MARKET.write_text(json.dumps(market, ensure_ascii=False, indent=1), "utf-8")
-    own = sum(1 for p in snap["players"] if p.get("own"))
-    print(f"{snap['date']}: {len(snap['players'])} Spieler eingetragen ({own} im Kader)")
+    data = json.loads(Path(path).read_text("utf-8"))
+    market = load_json(MARKET, {"leagues": {}, "pending": []})
+    lines = add_snaps(market, data if isinstance(data, list) else [data], datetime.now().strftime("%Y%m%d%H%M%S"))
+    save_json(MARKET, market)
+    print("\n".join(lines))
+
+
+def apply_answers(market, answers):
+    """Übernimmt Klicks von der Seite: {pending-id: Liga-Name oder DISCARD}. Gibt die erledigten IDs zurück."""
+    done = []
+    for pid, league in answers.items():
+        item = next((p for p in market["pending"] if p["id"] == pid), None)
+        if item and isinstance(league, str) and league.strip() and len(league) <= 60:
+            if league != DISCARD:
+                place(market, item["snapshot"], league.strip())
+            market["pending"].remove(item)
+        done.append(pid)  # unbekannte oder ungültige Antworten ebenfalls entfernen
+    return done
+
+
+def apply():
+    market, answers = load_json(MARKET, {"leagues": {}, "pending": []}), load_json(ANSWERS, {})
+    for pid in apply_answers(market, answers):
+        answers.pop(pid)
+    save_json(MARKET, market)
+    save_json(ANSWERS, answers)
 
 
 def clear(head):
@@ -137,4 +224,4 @@ def clear(head):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cmd, *args = sys.argv[1:]
-    {"fetch": fetch, "add": add, "clear": clear}[cmd](*args)
+    {"fetch": fetch, "add": add, "apply": apply, "clear": clear}[cmd](*args)

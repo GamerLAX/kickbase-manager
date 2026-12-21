@@ -40,6 +40,16 @@
   .tip button { background:none; color:var(--mute); padding:0 6px; }
   footer { color:var(--mute); font-size:12.5px; margin-top:28px; }
   [hidden] { display:none !important; }
+  .league select { margin-left:6px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td, th { text-align:left; padding:6px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mute); font-weight:600; font-size:12.5px; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .why { color:var(--mute); font-size:12.5px; }
+  .neg { color:var(--sell); } .pos { color:var(--buy); }
+  .muted { opacity:.5; }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; } .btns button { padding:6px 10px; }
+  button.ghost { background:none; border:1px solid var(--line); color:var(--text); font-weight:400; }
   form.row { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; } form.row input { flex:1; min-width:200px; }
   button.link { background:none; color:var(--mute); font-weight:400; padding:0; text-decoration:underline; font-size:13px; }
   ol { margin:6px 0; padding-left:20px; } ol a { color:#93c5fd; }
@@ -47,18 +57,33 @@
 </head>
 <body>
 <main>
-  <h1>Kickbase-<span>Manager</span></h1>
+  <div class="top"><h1>Kickbase-<span>Manager</span></h1>
+    <label class="league">Liga <select id="league"></select></label></div>
   <p class="sub" id="sub">Lade Daten …</p>
+  <div id="pending"></div>
   <div id="banners"></div>
+
+  <section class="card" style="margin-top:12px">
+    <h2>⚽ Mein Kader – Aufstellung <span class="meta" id="lineupHead"></span></h2>
+    <div id="lineup"></div>
+  </section>
+
+  <div class="cols">
+    <section class="card"><h2>💸 Laufende Gebote</h2><div id="bids"></div></section>
+    <section class="card"><h2>🧮 Budget-Rechner</h2><div id="calc"></div></section>
+  </div>
 
   <div class="cols">
     <section><h2>🟢 Kaufen</h2><div id="buy"></div></section>
-    <section><h2>🔴 Dein Kader</h2><div id="squad"></div></section>
+    <section><h2>🔴 Kader-Bewertung (Marktwert)</h2><div id="squad"></div></section>
   </div>
 
   <section class="card" style="margin-top:20px">
     <h2>📤 Markt &amp; Kader hochladen</h2>
-    <p class="meta">Bildschirmaufnahme oder Screenshots von Transfermarkt und deinem Team, am besten nach 22 Uhr und langsam scrollen.
+    <p class="meta">Bildschirmaufnahme oder Screenshots, am besten nach 22 Uhr und langsam scrollen: Transfers → Kauf, Gebote und Verkauf
+      (mit Kontostand), dazu den <b>ganzen Kader</b>. Für die Aufstellung die Spielerseiten mit Ø-Punkten und Startelf-Chance öffnen.
+      Der Liga-Name oben muss zu sehen sein. Die App ordnet den Upload selbst der Liga zu und fragt nach, wenn sie unsicher ist.
+      Mehrere Ligen in einem Video gehen auch.
       Die Auswertung läuft innerhalb einer Stunde, wenn dein PC mit der Claude-App an ist. Höchstens 500 MB und etwa 2 Minuten pro Video.</p>
     <div id="tokenBox">
       <form id="tokenForm" class="row">
@@ -68,10 +93,12 @@
       <details><summary>So bekommst du den Schlüssel (einmalig)</summary><ol>
         <li>Öffne <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Fine-grained token</a>.</li>
         <li>Name: „Kickbase-Upload“, Ablauf: 1 Jahr.</li>
-        <li>Repository access: <b>Only select repositories</b> → <b>kickbase-uploads</b>.</li>
+        <li>Repository access: <b>Only select repositories</b> → <b>kickbase-uploads</b> und <b>kickbase-manager</b>.</li>
         <li>Permissions → Repository → <b>Contents: Read and write</b>.</li>
         <li>„Generate token“, kopieren und oben einfügen. Er bleibt nur in diesem Browser gespeichert.</li>
-      </ol></details>
+      </ol>
+      <p class="meta">Schon einen Schlüssel nur für kickbase-uploads? Bei GitHub unter Settings → Developer settings → Fine-grained tokens
+        → Kickbase-Upload → Edit bei „Repository access“ zusätzlich <b>kickbase-manager</b> auswählen. Das braucht die Seite, um nachzufragen, zu welcher Liga ein Upload gehört.</p></details>
     </div>
     <form id="upForm" class="row">
       <input id="files" type="file" accept="image/*,video/*" multiple required>
@@ -98,6 +125,7 @@
 </main>
 
 <script src="score.js"></script>
+<script src="kader.js"></script>
 <script>
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const safeUrl = (u) => (/^https?:\/\//.test(u || "") ? u : null);
@@ -105,7 +133,21 @@ const mio = (v) => (v / 1e6).toLocaleString("de-DE", { maximumFractionDigits: 2 
 const de = (d) => new Date(d).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
 const loadTips = () => JSON.parse(localStorage.getItem("kb_tips") || "[]");
 const saveTips = (t) => localStorage.setItem("kb_tips", JSON.stringify(t));
-let market = { snapshots: [] }, signals = {};
+let market = { leagues: {}, pending: [] }, signals = {};
+const offBids = new Set();   // im Rechner abgewählte Gebote ("Liga|Spieler"), nur bis zum Neuladen
+const answered = new Set();  // schon beantwortete Liga-Nachfragen
+const eur = (v) => (v < 0 ? "−" : "") + "€ " + Math.abs(Math.round(v)).toLocaleString("de-DE");
+const POS_ORDER = { TW: 0, ABW: 1, MF: 2, ANG: 3 };
+const byPos = (ps) => [...ps].sort((a, b) => (POS_ORDER[a.pos] ?? 9) - (POS_ORDER[b.pos] ?? 9) || b.exp - a.exp);
+const leagueNames = () => Object.keys(market.leagues || {});
+const currentLeague = () => { const n = leagueNames(), s = localStorage.getItem("kb_league"); return n.includes(s) ? s : n[0]; };
+const timeLeft = (iso, now) => {
+  if (!iso) return "–";
+  const ms = Date.parse(iso) - now;
+  if (ms <= 0) return "abgelaufen";
+  const h = Math.floor(ms / 36e5), m = Math.round((ms % 36e5) / 6e4);
+  return `noch ${h ? h + " h " : ""}${m} min`;
+};
 
 function card(p) {
   const links = p.signals.flatMap((s) => s.links || []);
@@ -123,24 +165,108 @@ function card(p) {
     <div class="chips">${chips || '<span class="meta">keine Signale</span>'}</div>${detail}</div>`;
 }
 
+function renderPending() {
+  const open = (market.pending || []).filter((p) => !answered.has(p.id));
+  document.getElementById("pending").innerHTML = open.map((p) => {
+    const s = p.snapshot, names = (s.players || []).map((q) => q.name);
+    const btn = (label, attrs) => `<button class="ghost" data-pid="${esc(p.id)}" ${attrs}>${esc(label)}</button>`;
+    return `<div class="banner warn"><b>Liga nicht eindeutig erkannt</b> – Upload vom ${de(s.date)}:
+      ${names.length} Spieler${s.bids ? `, ${s.bids.length} Gebote` : ""}${names.length ? ` (${esc(names.slice(0, 4).join(", "))}${names.length > 4 ? " …" : ""})` : ""},
+      ${p.league_read ? `gelesen: „${esc(p.league_read)}“` : "kein Liga-Name lesbar"}. Zu welcher Liga gehört er?
+      <div class="btns">${leagueNames().map((n) => btn(n, `data-league="${esc(n)}"`)).join("")}
+        ${btn("Neue Liga …", `data-new="${esc(p.league_read || "")}"`)}${btn("Verwerfen", 'data-league="__verwerfen__"')}</div>
+      <div class="meta" data-msg="${esc(p.id)}"></div></div>`;
+  }).join("");
+}
+
+function renderLineup(exp, lu) {
+  const md = signals.phase?.next_matchday;
+  document.getElementById("lineupHead").textContent = md ? `für den ${md}. Spieltag` : "";
+  if (!exp.length) {
+    document.getElementById("lineup").innerHTML = '<p class="empty">Kader noch nicht erfasst. Lade eine Aufnahme vom Kader-Bildschirm hoch.</p>';
+    return;
+  }
+  const row = (p) => `<tr><td>${esc(p.pos || "?")}</td><td><b>${esc(p.name)}</b></td><td class="num">${dec(p.exp)} P</td>
+    <td class="why">${esc([...p.why, ...(p.pos ? [] : ["Position unbekannt, kann nicht aufgestellt werden"])].join(" · "))}</td></tr>`;
+  const head = (t) => `<tr><th>Pos</th><th>${t}</th><th class="num">erwartet</th><th>Begründung</th></tr>`;
+  document.getElementById("lineup").innerHTML = `
+    <p><b>Formation ${lu.formation}</b> · zusammen ${dec(lu.total)} erwartete Punkte${lu.missing ? ` · <span class="neg">${lu.missing} Platz/Plätze leer</span>` : ""}</p>
+    <table>${head("Startelf")}${byPos(lu.start).map(row).join("")}</table>
+    <table style="margin-top:10px">${head("Bank")}${byPos(lu.bench).map(row).join("") || '<tr><td colspan="4" class="why">niemand</td></tr>'}</table>
+    <p class="meta">Erwartete Punkte = Ø-Punkte × Status × Startelf-Chance × News. Aus den Formationen 3-4-3, 3-5-2, 4-2-4, 4-3-3,
+      4-4-2, 4-5-1, 5-3-2 und 5-4-1 gewinnt die mit den meisten erwarteten Punkten.</p>`;
+}
+
+function renderBids(name, league, players, now) {
+  const bids = league.bids || [];
+  const mv = Object.fromEntries(players.map((p) => [p.name, p.mv]));
+  document.getElementById("bids").innerHTML = bids.length ? `<table>
+    <tr><th>einrechnen</th><th>Spieler</th><th class="num">Gebot</th><th class="num">Marktwert</th><th>Restzeit</th></tr>
+    ${bids.map((b) => {
+      const key = `${name}|${b.name}`, expired = b.expires_at && Date.parse(b.expires_at) <= now;
+      return `<tr class="${expired ? "muted" : ""}"><td><input type="checkbox" data-bid="${esc(key)}" ${expired ? "disabled" : offBids.has(key) ? "" : "checked"}></td>
+        <td>${esc(b.name)}</td><td class="num">${eur(b.amount)}</td><td class="num">${mv[b.name] ? eur(mv[b.name]) : "–"}</td>
+        <td>${timeLeft(b.expires_at, now)}</td></tr>`;
+    }).join("")}</table>
+    <p class="meta">Abgelaufene Gebote zählen nicht mehr. Gewonnene Spieler erscheinen nach dem nächsten Upload im Kader.</p>`
+    : '<p class="empty">Keine laufenden Gebote erfasst. Zeig in der Aufnahme den Reiter „Gebote“, dann erscheinen sie hier.</p>';
+  return bids.filter((b) => !(b.expires_at && Date.parse(b.expires_at) <= now) && !offBids.has(`${name}|${b.name}`));
+}
+
+function renderCalc(last, activeBids, exp, lu) {
+  const el = document.getElementById("calc");
+  if (last?.budget == null) {
+    el.innerHTML = '<p class="empty">Kontostand nicht ausgelesen. Zeig ihn in der Aufnahme (z. B. Reiter „Verkauf“ → Kontostand).</p>';
+    return;
+  }
+  const bidSum = activeBids.reduce((a, b) => a + b.amount, 0);
+  const plan = sellPlan(exp, last.budget, bidSum);
+  const inStart = new Set(lu.start);
+  let out = `<table>
+    <tr><td>Kontostand (${de(last.date)})</td><td class="num">${eur(last.budget)}</td></tr>
+    <tr><td>− angehakte Gebote (${activeBids.length})</td><td class="num">${eur(-bidSum)}</td></tr>
+    <tr><td><b>= Saldo vor dem Spieltag</b></td><td class="num ${plan.saldo < 0 ? "neg" : "pos"}"><b>${eur(plan.saldo)}</b></td></tr></table>`;
+  if (!plan.need) out += '<p class="pos">✓ Kein Verkauf nötig, dein Budget ist nicht negativ.</p>';
+  else if (!plan.sells) out += `<p class="neg">Es fehlen ${eur(plan.need)}. Mit bis zu 4 Verkäufen nicht zu schaffen: Gebote zurückziehen oder abwählen.</p>`;
+  else out += `<p>Es fehlen <b>${eur(plan.need)}</b>, sonst gibt es 0 Punkte. Vorschlag (Sofortverkauf an Kickbase = Marktwert):</p>
+    <table><tr><th>Verkaufen</th><th>Pos</th><th>Rolle</th><th class="num">erwartet</th><th class="num">Erlös</th></tr>
+    ${plan.sells.map((p) => `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.pos || "?")}</td><td>${inStart.has(p) ? "Startelf" : "Bank"}</td>
+      <td class="num">${dec(p.exp)} P</td><td class="num">${eur(p.mv)}</td></tr>`).join("")}</table>
+    <p>Erlös ${eur(plan.proceeds)} → <b>Budget danach <span class="pos">${eur(plan.after)}</span></b></p>
+    <p class="meta">${plan.loss ? `Startelf verliert ${dec(plan.loss)} erwartete Punkte, neue Formation ${plan.lineup.formation}.`
+      : "Die Startelf verliert nichts, es gehen nur Bankspieler weg."} Gewählt wurde die Kombination mit dem kleinsten Punkteverlust,
+      bei Gleichstand die mit dem kleinsten Überschuss.</p>`;
+  el.innerHTML = out;
+}
+
 function render() {
   const now = Date.now();
-  const players = scorePlayers(market, signals, loadTips(), now);
-  const last = market.snapshots.at(-1);
+  const name = currentLeague();
+  const league = (market.leagues || {})[name] || { snapshots: [], bids: [] };
+  document.getElementById("league").innerHTML = leagueNames().map((n) =>
+    `<option ${n === name ? "selected" : ""}>${esc(n)}</option>`).join("") || "<option>keine Liga</option>";
+  const players = scorePlayers(league, signals, loadTips(), now);
+  const last = league.snapshots.at(-1);
   const buy = players.filter((p) => p.rec === "Kaufen").sort((a, b) => b.score - a.score).slice(0, 12);
   const squad = players.filter((p) => p.own).sort((a, b) => a.score - b.score);
+  const exp = expectedPoints(squad, signals);
+  const lu = bestLineup(exp);
+
+  renderPending();
+  renderLineup(exp, lu);
+  renderCalc(last, renderBids(name, league, players, now), exp, lu);
 
   document.getElementById("sub").textContent = last
-    ? `Marktdaten vom ${de(last.date)}${last.budget != null ? ` · Budget ${mio(last.budget)}` : ""} · ${players.length} Spieler bewertet`
-    : "Noch keine Marktdaten";
+    ? `${name}: Marktdaten vom ${de(last.date)}${last.budget != null ? ` · Kontostand ${eur(last.budget)}` : ""} · ${players.length} Spieler bewertet`
+    : `${name || "Keine Liga"}: noch keine Marktdaten`;
   const banners = [];
   const ph = phaseSignal(signals.phase);
   if (ph) banners.push(`<div class="banner"><b>${esc(ph.label)}</b> – ${esc(ph.why)}</div>`);
   else if (signals.phase?.type === "spielbetrieb")
     banners.push(`<div class="banner"><b>Spielbetrieb</b> – ${signals.phase.next_matchday}. Spieltag in ${signals.phase.days_to_matchday} T</div>`);
-  if (!last) banners.push(`<div class="banner warn"><b>Keine Marktdaten.</b> Schick Claude ein Video oder Screenshots von deinem Kickbase-Markt und Kader.</div>`);
+  if (!last) banners.push(`<div class="banner warn"><b>Keine Marktdaten für ${esc(name || "diese Liga")}.</b> Lade unten eine Aufnahme von Transfermarkt, Geboten und Kader hoch.</div>`);
   else if (now - Date.parse(last.date) > 1.5 * 864e5)
-    banners.push(`<div class="banner warn"><b>Marktdaten sind veraltet</b> (${de(last.date)}). Schick Claude ein neues Markt-Video.</div>`);
+    banners.push(`<div class="banner warn"><b>Marktdaten sind veraltet</b> (${de(last.date)}). Lade eine neue Aufnahme hoch.</div>`);
   document.getElementById("banners").innerHTML = banners.join("");
 
   document.getElementById("buy").innerHTML = buy.map(card).join("") || '<p class="empty">Gerade keine klare Kaufempfehlung.</p>';
@@ -170,9 +296,10 @@ document.getElementById("tips").addEventListener("click", (e) => {
 const UP = "https://api.github.com/repos/GamerLAX/kickbase-uploads";
 const MAX_BYTES = 500e6, CHUNK = 40e6;  // GitHub nimmt pro Datei max. 100 MB, große Videos gehen deshalb in Stücken hoch
 async function gh(path, method = "GET", body) {
-  const r = await fetch(UP + path, { method, body: body && JSON.stringify(body),
+  const r = await fetch(path.startsWith("https://") ? path : UP + path, { method, body: body && JSON.stringify(body),
     headers: { Authorization: "Bearer " + localStorage.getItem("kb_gh_token"), Accept: "application/vnd.github+json" } });
-  if (r.status === 401 || r.status === 403) throw new Error("Schlüssel ungültig, abgelaufen oder ohne Zugriff auf kickbase-uploads");
+  if (r.status === 401 || r.status === 403 || (r.status === 404 && method !== "GET"))
+    throw new Error("Schlüssel ungültig, abgelaufen oder ohne Schreibzugriff (siehe Anleitung zum Schlüssel)");
   if (!r.ok) throw new Error(`${r.status} ${(await r.json().catch(() => ({}))).message || ""}`);
   return r.json();
 }
@@ -206,6 +333,44 @@ async function upload(files) {
     catch (e) { if (attempt >= 3) throw e; }
   }
 }
+
+// ---------- Liga-Nachfrage: Antwort in data/answers.json, eine GitHub-Action ordnet dann zu ----------
+const ANSWERS = "https://api.github.com/repos/GamerLAX/kickbase-manager/contents/data/answers.json";
+const fromB64 = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
+const toB64 = (s) => { let bin = ""; new TextEncoder().encode(s).forEach((x) => { bin += String.fromCharCode(x); }); return btoa(bin); };
+async function answer(pid, league) {
+  if (!localStorage.getItem("kb_gh_token")) throw new Error("Zum Zuordnen brauchst du den Schlüssel (unten bei „Markt & Kader hochladen“).");
+  for (let attempt = 1; ; attempt++) {  // gleichzeitige Antworten: bei Konflikt neu lesen
+    const f = await gh(ANSWERS);
+    const answers = JSON.parse(fromB64(f.content));
+    answers[pid] = league;
+    try {
+      return await gh(ANSWERS, "PUT", { message: `Liga-Zuordnung: ${league}`, sha: f.sha,
+        content: toB64(JSON.stringify(answers, null, 1) + "\n") });
+    } catch (e) { if (attempt >= 3) throw e; }
+  }
+}
+document.getElementById("pending").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-pid]");
+  if (!b) return;
+  const pid = b.dataset.pid, msg = document.querySelector(`[data-msg="${CSS.escape(pid)}"]`);
+  let league = b.dataset.league;
+  if (b.hasAttribute("data-new")) league = (prompt("Name der neuen Liga, genau wie in Kickbase:", b.dataset.new) || "").trim();
+  if (!league) return;
+  msg.textContent = "Speichere …";
+  try {
+    await answer(pid, league);
+    answered.add(pid);
+    if (league !== "__verwerfen__") localStorage.setItem("kb_league", league);
+    renderPending();
+    upStatus(`✓ Zuordnung zu „${league === "__verwerfen__" ? "verworfen" : league}“ gespeichert. Sie wird in etwa einer Minute übernommen, dann Seite neu laden.`);
+  } catch (err) { msg.textContent = "✗ " + err.message; }
+});
+document.getElementById("league").addEventListener("change", (e) => { localStorage.setItem("kb_league", e.target.value); render(); });
+document.getElementById("bids").addEventListener("change", (e) => {
+  const key = e.target.dataset.bid;
+  if (key) { e.target.checked ? offBids.delete(key) : offBids.add(key); render(); }
+});
 
 function showUploadBox() {
   const has = !!localStorage.getItem("kb_gh_token");

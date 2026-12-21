@@ -1,4 +1,5 @@
 """Selbsttest für inbox.py: python test_inbox.py"""
+import json
 from datetime import datetime
 
 from inbox import market_day, merge, uploaded_at
@@ -21,6 +22,40 @@ for bad in ({"name": "X", "mv": "1,2 Mio"}, {"name": "X", "mv": 5, "status": "m�
         raise SystemExit(f"hätte abgelehnt werden müssen: {bad}")
     except AssertionError:
         pass
+# Liga-Trennung: eindeutiger Name -> diese Liga; unklar -> pending; nie in eine andere Liga
+from inbox import DISCARD, add_snaps, apply_answers
+mk = {"leagues": {"Sunday League": {"snapshots": [], "bids": []}, "Bürojungs": {"snapshots": [], "bids": []}}, "pending": []}
+day = lambda league, name, **extra: {"date": "2026-12-21", "league": league, "players": [{"name": name, "mv": 100, "own": True}], **extra}
+add_snaps(mk, [day("sunday  league", "A", budget=-5, bids=[{"name": "X", "amount": 7}]),
+               day("Bürojungs", "B"), day("Sunday Leag", "C"), day(None, "D")], "t")
+assert [p["name"] for p in mk["leagues"]["Sunday League"]["snapshots"][0]["players"]] == ["A"]
+assert mk["leagues"]["Sunday League"]["snapshots"][0]["budget"] == -5
+assert mk["leagues"]["Sunday League"]["bids"] == [{"name": "X", "amount": 7}]
+assert [p["name"] for p in mk["leagues"]["Bürojungs"]["snapshots"][0]["players"]] == ["B"]
+assert [p["snapshot"]["players"][0]["name"] for p in mk["pending"]] == ["C", "D"]
+assert "league" not in mk["leagues"]["Sunday League"]["snapshots"][0]
+
+# nur Gebote gezeigt -> Gebote ersetzt, Kader bleibt
+add_snaps(mk, [{"date": "2026-12-21", "league": "Sunday League", "bids": []}], "t2")
+assert mk["leagues"]["Sunday League"]["bids"] == [] and mk["leagues"]["Sunday League"]["snapshots"][0]["players"]
+
+# ein ungültiger Stand ändert gar nichts, auch nicht die gültigen davor
+before = json.dumps(mk)
+try:
+    add_snaps(mk, [day("Bürojungs", "E"), {"date": "2026-12-21", "league": "Bürojungs", "players": [{"name": "F", "mv": 1, "pos": "ST"}]}], "t3")
+    raise SystemExit("ungültige Position hätte abgelehnt werden müssen")
+except AssertionError:
+    pass
+assert json.dumps(mk) == before
+
+# Antworten von der Seite: zuordnen, neue Liga anlegen, verwerfen; unbekannte IDs werden aufgeräumt
+c, d = mk["pending"][0]["id"], mk["pending"][1]["id"]
+mk["pending"].append({"id": "z", "league_read": None, "snapshot": day(None, "Z")})
+assert sorted(apply_answers(mk, {c: "Sunday League", d: "Neue Liga", "z": DISCARD, "weg": "Sunday League"})) == sorted([c, d, "z", "weg"])
+assert sorted(p["name"] for p in mk["leagues"]["Sunday League"]["snapshots"][0]["players"]) == ["A", "C"]
+assert mk["leagues"]["Neue Liga"]["snapshots"][0]["players"][0]["name"] == "D"
+assert mk["pending"] == []
+
 # Stücke werden in der richtigen Reihenfolge zusammengesetzt, andere Dateien bleiben
 import tempfile
 from pathlib import Path
