@@ -39,6 +39,10 @@
   .tip { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--line); font-size:14px; }
   .tip button { background:none; color:var(--mute); padding:0 6px; }
   footer { color:var(--mute); font-size:12.5px; margin-top:28px; }
+  [hidden] { display:none !important; }
+  form.row { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; } form.row input { flex:1; min-width:200px; }
+  button.link { background:none; color:var(--mute); font-weight:400; padding:0; text-decoration:underline; font-size:13px; }
+  ol { margin:6px 0; padding-left:20px; } ol a { color:#93c5fd; }
 </style>
 </head>
 <body>
@@ -51,6 +55,31 @@
     <section><h2>🟢 Kaufen</h2><div id="buy"></div></section>
     <section><h2>🔴 Dein Kader</h2><div id="squad"></div></section>
   </div>
+
+  <section class="card" style="margin-top:20px">
+    <h2>📤 Markt &amp; Kader hochladen</h2>
+    <p class="meta">Bildschirmaufnahme oder Screenshots von Transfermarkt und deinem Team, am besten nach 22 Uhr und langsam scrollen.
+      Die Auswertung läuft innerhalb einer Stunde, wenn dein PC mit der Claude-App an ist. Höchstens 50 MB pro Datei.</p>
+    <div id="tokenBox">
+      <form id="tokenForm" class="row">
+        <input id="token" type="password" placeholder="GitHub-Schlüssel (github_pat_…)" autocomplete="off" required>
+        <button>Schlüssel speichern</button>
+      </form>
+      <details><summary>So bekommst du den Schlüssel (einmalig)</summary><ol>
+        <li>Öffne <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Fine-grained token</a>.</li>
+        <li>Name: „Kickbase-Upload“, Ablauf: 1 Jahr.</li>
+        <li>Repository access: <b>Only select repositories</b> → <b>kickbase-uploads</b>.</li>
+        <li>Permissions → Repository → <b>Contents: Read and write</b>.</li>
+        <li>„Generate token“, kopieren und oben einfügen. Er bleibt nur in diesem Browser gespeichert.</li>
+      </ol></details>
+    </div>
+    <form id="upForm" class="row">
+      <input id="files" type="file" accept="image/*,video/*" multiple required>
+      <button>Hochladen</button>
+    </form>
+    <div id="upStatus" class="meta"></div>
+    <button id="forget" class="link">Schlüssel aus diesem Browser entfernen</button>
+  </section>
 
   <section class="card" style="margin-top:20px">
     <h2>📱 Creator-Tipp eintragen (TikTok, YouTube, Insta …)</h2>
@@ -136,6 +165,66 @@ document.getElementById("tips").addEventListener("click", (e) => {
   const i = e.target.dataset.del;
   if (i !== undefined) { const t = loadTips(); t.splice(+i, 1); saveTips(t); render(); }
 });
+
+// ---------- Upload ins private Repo (Git-API, weil die Contents-API große Videos ablehnt) ----------
+const UP = "https://api.github.com/repos/GamerLAX/kickbase-uploads";
+const MAX_BYTES = 50e6;
+async function gh(path, method = "GET", body) {
+  const r = await fetch(UP + path, { method, body: body && JSON.stringify(body),
+    headers: { Authorization: "Bearer " + localStorage.getItem("kb_gh_token"), Accept: "application/vnd.github+json" } });
+  if (r.status === 401 || r.status === 403) throw new Error("Schlüssel ungültig, abgelaufen oder ohne Zugriff auf kickbase-uploads");
+  if (!r.ok) throw new Error(`${r.status} ${(await r.json().catch(() => ({}))).message || ""}`);
+  return r.json();
+}
+const base64 = (file) => new Promise((ok, fail) => {
+  const fr = new FileReader(); fr.onload = () => ok(fr.result.split(",")[1]); fr.onerror = fail; fr.readAsDataURL(file);
+});
+const stamp = () => { const d = new Date(), p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`; };
+const upStatus = (t) => { document.getElementById("upStatus").textContent = t; };
+
+async function upload(files) {
+  const big = files.find((f) => f.size > MAX_BYTES);
+  if (big) throw new Error(`${big.name} ist größer als 50 MB. Kürzer aufnehmen oder Screenshots nehmen.`);
+  const tree = [];
+  for (const [i, f] of files.entries()) {
+    upStatus(`Lade ${f.name} hoch (${i + 1}/${files.length}) …`);
+    const blob = await gh("/git/blobs", "POST", { content: await base64(f), encoding: "base64" });
+    tree.push({ path: `inbox/${stamp()}_${i}_${f.name.replace(/[^\w.-]/g, "_")}`, mode: "100644", type: "blob", sha: blob.sha });
+  }
+  for (let attempt = 1; ; attempt++) {  // main kann sich bewegen, wenn der Eingang gerade geleert wird
+    const head = (await gh("/git/ref/heads/main")).object.sha;
+    const baseTree = (await gh(`/git/commits/${head}`)).tree.sha;
+    const t = await gh("/git/trees", "POST", { base_tree: baseTree, tree });
+    const c = await gh("/git/commits", "POST", { message: `Upload ${stamp()}`, tree: t.sha, parents: [head] });
+    try { return await gh("/git/refs/heads/main", "PATCH", { sha: c.sha }); }
+    catch (e) { if (attempt >= 3) throw e; }
+  }
+}
+
+function showUploadBox() {
+  const has = !!localStorage.getItem("kb_gh_token");
+  document.getElementById("tokenBox").hidden = has;
+  document.getElementById("upForm").hidden = !has;
+  document.getElementById("forget").hidden = !has;
+}
+document.getElementById("tokenForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  localStorage.setItem("kb_gh_token", document.getElementById("token").value.trim());
+  e.target.reset(); showUploadBox();
+});
+document.getElementById("forget").addEventListener("click", () => { localStorage.removeItem("kb_gh_token"); showUploadBox(); });
+document.getElementById("upForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  try {
+    await upload([...document.getElementById("files").files]);
+    e.target.reset();
+    upStatus("✓ Hochgeladen. Die Auswertung läuft innerhalb einer Stunde, wenn dein PC an ist.");
+  } catch (err) { upStatus("✗ " + err.message); }
+  btn.disabled = false;
+});
+showUploadBox();
 
 Promise.all(["data/market.json", "data/signals.json"].map((u) => fetch(u, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))))
   .then(([m, s]) => { market = m || market; signals = s || {}; render(); })

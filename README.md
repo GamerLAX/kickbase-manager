@@ -11,8 +11,13 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt als Chips, welch
 | TikTok und andere Tipps | Eingabefeld auf der Seite (nur im Browser gespeichert) | Sofort |
 
 ## Tagesablauf
-1. Nach 22 Uhr ein Video oder Screenshots vom Kickbase-Markt und deinem Kader an Claude schicken.
-2. Claude ergänzt `data/market.json` um den Tagesstand und pusht.
+1. Nach 22 Uhr auf der Seite unter „Markt & Kader hochladen“ eine Bildschirmaufnahme oder Screenshots hochladen.
+   Sie landen im privaten Repo `kickbase-uploads` (Ordner `inbox/`).
+2. Eine geplante Claude-Aufgabe prüft jede Stunde den Eingang:
+   1. `inbox.py fetch` zieht Standbilder aus den Videos.
+   2. Claude liest die Werte ab.
+   3. `inbox.py add` prüft sie und trägt sie in `data/market.json` ein.
+   4. `inbox.py clear` leert den Eingang samt Verlauf.
 3. Die Seite zeigt die neuen Empfehlungen.
 
 ## Format eines Tagesstands in `data/market.json`
