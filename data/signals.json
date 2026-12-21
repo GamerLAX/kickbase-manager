@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T16:57+00:00",
+ "generated": "2026-12-21T17:07+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -15,21 +15,468 @@
      "title": "Schalke-Matchwinner Ayhan gesteht Ungehorsam",
      "url": "https://www.kicker.de/schalke-matchwinner-ayhan-gesteht-ungehorsam-1283045/artikel#omrss",
      "date": "2026-12-20",
-     "kind": "neutral"
+     "kind": "neutral",
+     "quote": "Schalke-Matchwinner Ayhan gesteht Ungehorsam."
     },
     {
      "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
      "title": "Bundesliga: Schalke bricht den Heimfluch gegen Gladbach",
      "url": "https://www.sportschau.de/fussball/bundesliga/schalke-bricht-heimfluch-gegen-gladbach,video-bundesliga-fc-schalke-04-borussia-moenchengladbach-zusammenfassung-100.html",
      "date": "2026-12-21",
-     "kind": "neutral"
+     "kind": "neutral",
+     "quote": "Mertcan Ayhan erzielt in der Nachspielzeit den entscheidenden Treffer."
     },
     {
      "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
      "title": "90+4! Schalke feiert Last-Minute-Sieg gegen Gladbach",
      "url": "https://www.sportschau.de/regional/wdr/wdr-904-schalke-feiert-last-minute-sieg-gegen-gladbach-100.html",
      "date": "2026-12-21",
-     "kind": "neutral"
+     "kind": "neutral",
+     "quote": "Der FC Schalke hat nicht nur sein erstes Heimtor in dieser Saison erzielt, tief in der Nachspielzeit gelang Mertcan Ayhan sogar der Siegtreffer gegen Gladbach."
+    }
+   ]
+  },
+  "Bischof": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Punkte waren unglaublich: Also Tom Bischof auch mit Assist 309, Dias 304, Stanisic 296 Rohpunkte, dann weißt du, wie dieses Spiel hier gelaufen ist."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ein Bischof mit 320, Dias hat wieder alle, die ihn gehalten haben, belohnt."
+    }
+   ]
+  },
+  "Futkeu": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Der einzige Unterschied ist, dass Futkeu ein klassisches Greuther Fürth Futkeu gespielt äh gespielt gemacht hat."
+    }
+   ]
+  },
+  "Mittelstädt": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Und äh dann muss Maximilian Mittelstädt, der mit Abstand beste Spieler der Hinrunde her und macht ein unglaubliches Traumtor."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "buy",
+     "quote": "Mittelstädt für mich absoluter Nobrainer, auf den würde ich 100 prozentig gehen."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Mittelstädt oder zu voll?"
+    }
+   ]
+  },
+  "Raum": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "David Raum 307 Rohpunkte und ich sage euch ehrlich, es ist eigentlich der Frechheit, dass der hier ohne Assist aus dem Spiel geht."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
+     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
+     "date": "2026-12-18",
+     "kind": "mention",
+     "quote": "Was bei Viera auch so ein bisschen das Problem ist, die Arbeit gegen den Ball passt dann auch nicht so wirklich, äh oftmals einfach im leeren Raum drinnen gesta"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "buy",
+     "quote": "Wie gesagt, safe ist es definitiv nicht, aber auf Castello, Orban und Raum, das sind wirklich für mich auch absolute Nobrainer in der Verteidigung."
+    }
+   ]
+  },
+  "Schick": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Patrick Schick funktioniert weiterhin, Ibo Mazar ist ein Freak und ähm ja, man über, also man geht hier sehr früh in Führung durch den klassischen Diaby Konter,"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Also mein Gegner hat Schick."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Zimmer, Schick statt Bensebaini gestellt."
+    }
+   ]
+  },
+  "Uno": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "[musik] Ähm, What the സെtu Uno auch mit einem guten Spiel."
+    }
+   ]
+  },
+  "Brown": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Konferenz Watchalong 🔥 Alle Kickbase Punkte live!",
+     "url": "https://www.youtube.com/watch?v=h3tQPi9o38E",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "So far safe brown Brown."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Eure Fragen und Teams für Spieltag 14 🔥 Kickbase Livestream",
+     "url": "https://www.youtube.com/watch?v=4JpBftXFrRM",
+     "date": "2026-12-18",
+     "kind": "mention",
+     "quote": "Brown Davis."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
+     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
+     "date": "2026-12-18",
+     "kind": "mention",
+     "quote": "Das heißt, man wird es wahrscheinlich verkapp mit Brown und Karl spielen."
+    }
+   ]
+  },
+  "Assignon": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
+     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
+     "date": "2026-12-18",
+     "kind": "mention",
+     "quote": "Ähm, denke dann eher ein Nathai als ein Assignon, weil Assignon letzte Woche seinen Shot bekommen hat und auch wenn er es nicht schlecht gemacht hat, darf man j"
+    }
+   ]
+  },
+  "Kimmich": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
+     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
+     "date": "2026-12-18",
+     "kind": "mention",
+     "quote": "Und Joshua Kimmich wird irgendwie an den Haaren gezerrt oder zieht jemand an den Haaren und kriegt dafür drei Spiele."
+    }
+   ]
+  },
+  "Maina": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
+     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
+     "date": "2026-12-18",
+     "kind": "mention",
+     "quote": "Gegner mit den Kölnern ebenfalls die ein oder andere Position, die ein bisschen vakant ist, hauptsächlich ob Johannsson rein rotieren könnte, entweder für den B"
+    }
+   ]
+  },
+  "Makengo": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
+     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
+     "date": "2026-12-18",
+     "kind": "mention",
+     "quote": "Die einzige vakante Position ist die Makengo-Position."
+    }
+   ]
+  },
+  "Müller": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
+     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
+     "date": "2026-12-18",
+     "kind": "mention",
+     "quote": "Ähm und dann ist halt die Frage, Vidovic, Müller, ob man da nochmal auf den Offensivpositionen ein bisschen austauscht."
+    }
+   ]
+  },
+  "Schlotterbeck": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
+     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
+     "date": "2026-12-18",
+     "kind": "mention",
+     "quote": "Schlotterbeck sollte reinkommen für Felix Nmecha."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Schlotterbeck, da kannst du den dennoch hervorheben oder einen Meyer, der hat auch noch gute Minuspunkte gemacht, gute Paraden vor allem, sonst wäre hier Leipzi"
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Ich halte Schlotterbeck, Mitrovic, der Drom, Rots und Wærmann."
+    }
+   ]
+  },
+  "Wolf": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
+     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
+     "date": "2026-12-18",
+     "kind": "mention",
+     "quote": "Counterpart dann Marius Wolf, ähm könnte man auch mal mit einem Feller auf der Schiene gehen."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Ja, okay, Wolf spielt, ne?"
+    }
+   ]
+  },
+  "Zagadou": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
+     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
+     "date": "2026-12-18",
+     "kind": "mention",
+     "quote": "Also fangen wir an mit Dan-Axel Zagadou."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Du hast vielleicht sogar noch einen Zagadou."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Ähm also was die Safety ist eigentlich, okay, Jakobs und Zagadou."
+    }
+   ]
+  },
+  "Füllkrug": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Die Bremer, Füllkrug kannst du immer noch drauf gehen."
+    }
+   ]
+  },
+  "Gruda": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Baumgartner, Gruda, Nusa, Henrik."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Dann Gruda, Orban hat er, der zwei Leipziger."
+    }
+   ]
+  },
+  "Orban": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "buy",
+     "quote": "Wie gesagt, safe ist es definitiv nicht, aber auf Castello, Orban und Raum, das sind wirklich für mich auch absolute Nobrainer in der Verteidigung."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Dann Gruda, Orban hat er, der zwei Leipziger."
+    }
+   ]
+  },
+  "Posch": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Posch macht 218 Punkte in den letzten zwei Spieltagen oder letzten drei Spieltagen sogar immer eine Scorer gemacht und das als Innenverteidiger, der ist sehr se"
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Posch Tor!"
+    }
+   ]
+  },
+  "Rohr": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ja, Rohr macht hier trotzdem 125 Punkte, den ich persönlich aufgestellt habe."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Ja, ich hoffe einfach Rohr liefert."
+    }
+   ]
+  },
+  "Stiller": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Minus 50 von Baum und Stiller sieht auch noch in der letzten oder ja kurz vor Ende die gelb-rote."
+    }
+   ]
+  },
+  "Dina Ebimbe": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Ja, kein Ebimbe, ne?"
+    }
+   ]
+  },
+  "Machida": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Dann hat der Machida, Becker, Unu."
+    }
+   ]
+  },
+  "Prass": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "sell",
+     "quote": "Hab Diaby und Posh verkauft, dafür Honorat und Prass gehalten."
+    }
+   ]
+  },
+  "Fellhauer": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "LAST MINUTE! DIESE SPIELER VOR DEM 14. SPIELTAG BENCHEN ODER STELLEN🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=v9zql9RoAPI",
+     "date": "2026-12-18",
+     "kind": "mention",
+     "quote": "Da würde ich lieber einen Claude Maurice stellen, da würde ich lieber einen Fellhauer sogar stellen statt einen Berens."
     }
    ]
   }

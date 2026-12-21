@@ -23,6 +23,7 @@ OPENLIGADB = "https://api.openligadb.de/getmatchdata/bl1/{}"
 BREAK_DAYS = 9  # so viele Tage ohne Spiel zwischen zwei Spieltagen = Pause
 NEWS_DAYS, CREATOR_DAYS, STORE_DAYS = 3, 4, 14
 STORE = DATA / "creator_videos.json"
+TRANSCRIPTS = DATA / "transcripts.json"
 RETRIES = 3
 
 A, M = "{http://www.w3.org/2005/Atom}", "{http://search.yahoo.com/mrss/}"
@@ -34,8 +35,9 @@ NEWS_RULES = [
 ]
 # "verkauf" vor "kauf" prüfen, sonst ist jeder Verkaufstipp ein Kauftipp
 CREATOR_RULES = [
-    ("sell", ("verkauf", "sell", "loswerden", "abstoßen")),
-    ("buy", ("kauf", "buy", "must have", "must-have", "schnapp", "pflicht")),
+    ("sell", ("verkauf", "sell", "loswerden", "abstoßen", "abgeben", "gehen lassen", "trennen", "raushauen")),
+    ("buy", ("kauf", "buy", "must have", "must-have", "schnapp", "pflicht", "nobrainer", "no-brainer", "no brainer",
+             "zuschlagen", "zugreifen", "investier", "würde ich gehen", "würde ich holen")),
 ]
 
 
@@ -139,25 +141,41 @@ def name_patterns(names):
         ln = n.split()[-1].lower()
         if len(ln) >= 4 and last[ln] == 1:
             keys.append(ln)
-        pats[n] = re.compile(r"\b(" + "|".join(map(re.escape, keys)) + r")\b")
+        pats[n] = re.compile(r"\b(" + "|".join(map(re.escape, keys)) + r")\b", re.IGNORECASE)
     return pats
+
+
+def mentions(pat, sentence):
+    """Nur großgeschriebene Treffer zählen: "Schick"/"SCHICK" ja, das Adjektiv "schick" nicht."""
+    return any(m.group(0)[0].isupper() for m in pat.finditer(sentence))
 
 
 def classify(text, rules, default):
     return next((k for k, words in rules if any(w in text for w in words)), default)
 
 
-def match_items(items, pats, rules, default):
-    """{spieler: [eintrag]} – klassifiziert nur die Sätze, in denen der Spieler vorkommt."""
+def match_items(items, pats, rules, default, vote=False):
+    """{spieler: [eintrag]} – ein Eintrag pro Quelle und Spieler, bewertet werden nur Sätze, in denen er vorkommt.
+    News: ein Satz mit Ausfall-Wort reicht. Creator (vote=True, lange Untertitel): jeder Satz stimmt ab,
+    Kauf oder Verkauf braucht die Mehrheit, sonst nur "erwähnt". quote = ein Beleg-Satz für die Seite."""
     hits = {}
     for it in items:
-        sentences = re.split(r"(?<=[.!?|])\s+", f"{it['title']}. {it['text']}".lower())
+        orig = re.split(r"(?<=[.!?|])\s+", f"{it['title']}. {it['text']}")
+        low = [s.lower() for s in orig]
         for name, pat in pats.items():
-            about = " ".join(s for s in sentences if pat.search(s))
-            if about:
-                hits.setdefault(name, []).append({"source": it["source"], "title": it["title"], "url": it["url"],
-                                                  "date": it["date"].date().isoformat(),
-                                                  "kind": classify(about, rules, default)})
+            idx = [i for i, s in enumerate(orig) if mentions(pat, s)]
+            if not idx:
+                continue
+            if vote:
+                kinds = [classify(low[i], rules, default) for i in idx]
+                top = Counter(k for k in kinds if k != default).most_common(2)
+                kind = top[0][0] if top and (len(top) == 1 or top[0][1] > top[1][1]) else default
+                quote = orig[idx[kinds.index(kind)] if kind in kinds else idx[0]]
+            else:
+                kind, quote = classify(" ".join(low[i] for i in idx), rules, default), orig[idx[0]]
+            hits.setdefault(name, []).append({"source": it["source"], "title": it["title"], "url": it["url"],
+                                              "date": it["date"].date().isoformat(), "kind": kind,
+                                              "quote": quote.strip()[:160]})
     return hits
 
 
@@ -185,9 +203,12 @@ def update_store(store, items, now):
     return new
 
 
-def stored_items(store, since):
-    return [{**s, "date": datetime.fromisoformat(s["date"])} for s in store.values()
-            if datetime.fromisoformat(s["date"]) >= since]
+def stored_items(store, since, transcripts=None):
+    """Gespeicherte Videos im Zeitfenster; vorhandene Untertitel (transcripts.py, vom PC) werden an den Text gehängt."""
+    transcripts = transcripts or {}
+    return [{**s, "date": datetime.fromisoformat(s["date"]),
+             "text": f"{s['text']} {transcripts.get(vid, {}).get('text', '')}".strip()}
+            for vid, s in store.items() if datetime.fromisoformat(s["date"]) >= since]
 
 
 def write_if_changed(path, data, ignore=()):
@@ -221,9 +242,13 @@ def main():
     new = update_store(store, fetched, now)
     for vid in new:
         log(f"Neues Video: {store[vid]['source']} – {store[vid]['title']}")
-    vids = stored_items(store, now - timedelta(days=CREATOR_DAYS))
+    transcripts = json.loads(TRANSCRIPTS.read_text("utf-8")) if TRANSCRIPTS.exists() else {}
+    vids = stored_items(store, now - timedelta(days=CREATOR_DAYS), transcripts)
+    since = now - timedelta(days=CREATOR_DAYS)
+    with_subs = sum(1 for v, s in store.items() if transcripts.get(v, {}).get("text") and datetime.fromisoformat(s["date"]) >= since)
+    log(f"{with_subs} von {len(vids)} zählenden Videos mit Untertiteln")
     for key, hits in (("news", match_items(news, pats, NEWS_RULES, "neutral")),
-                      ("creators", match_items(vids, pats, CREATOR_RULES, "mention"))):
+                      ("creators", match_items(vids, pats, CREATOR_RULES, "mention", vote=True))):
         for name, entries in hits.items():
             out["players"].setdefault(name, {})[key] = entries
 

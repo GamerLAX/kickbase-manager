@@ -25,7 +25,7 @@ function grouped(entries, perKind, label, cap) {
     const hits = entries.filter((e) => e.kind === kind);
     if (hits.length)
       out.push({ label: `${label[kind]} (${hits.length})`, pts: clamp(pts * hits.length, -cap, cap),
-                 links: hits.map((h) => ({ title: `${h.source}: ${h.title}`, url: h.url })) });
+                 links: hits.map((h) => ({ title: `${h.source}: ${h.title}${h.quote ? ` – „${h.quote}“` : ""}`, url: h.url })) });
   }
   return out;
 }

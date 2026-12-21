@@ -41,6 +41,53 @@ assert [s["url"] for s in stored_items(store, now - timedelta(days=4))] == ["ua"
 hits = match_items(stored_items(store, now - timedelta(days=4)), pats, CREATOR_RULES, "mention")
 assert len(hits["Harry Kane"]) == 2                                           # a und c, je einmal
 
+# Untertitel: werden an den Text gehängt; jeder Satz stimmt ab, Mehrheit entscheidet, ein Beleg-Satz wird gezeigt
+subs = {"a": {"text": "Kane müsst ihr kaufen. Kane auf jeden Fall kaufen! Kane würde ich nicht verkaufen."}}
+its = stored_items({"a": store["a"]}, now - timedelta(days=4), subs)
+h = match_items([{**its[0], "title": "Video"}], pats, CREATOR_RULES, "mention", vote=True)["Harry Kane"][0]
+assert h["kind"] == "buy", h            # 2x Kauf gegen 1x Verkauf
+assert h["quote"].startswith("Kane müsst ihr kaufen"), h
+tie = {"text": "Musiala kaufen. Musiala verkaufen."}
+h = match_items([{**its[0], "title": "Video", "text": tie["text"]}], pats, CREATOR_RULES, "mention", vote=True)["Jamal Musiala"][0]
+assert h["kind"] == "mention"            # Gleichstand: nur erwähnt
+# Kleingeschriebene Treffer sind normale Wörter, keine Spieler; gesprochene Kauf-Floskeln zählen
+p2 = name_patterns(["Patrik Schick", "Max Raum"])
+h2 = match_items([item("Video", "Das sieht schick aus. Schick ist ein Nobrainer. RAUM würde ich gehen lassen.")],
+                 p2, CREATOR_RULES, "mention", vote=True)
+assert h2["Patrik Schick"][0]["kind"] == "buy" and h2["Patrik Schick"][0]["quote"].startswith("Schick ist"), h2
+assert h2["Max Raum"][0]["kind"] == "sell", h2
+assert "Patrik Schick" not in match_items([item("Das sieht schick aus")], p2, CREATOR_RULES, "mention", vote=True)
+
+
+def test_transcripts():
+    import transcripts as tr
+    from youtube_transcript_api import _errors as yte
+    store_t = {"l": {"date": "2026-12-21T12:00:00+00:00"}, "n": {"date": "2026-12-21T10:00:00+00:00"},
+               "o": {"date": "2026-12-20T10:00:00+00:00"}, "x": {"date": "2026-12-19T10:00:00+00:00"}}
+    tx = {"weg": {"text": "alt"}}
+
+    def fake(vid):
+        if vid == "l":
+            raise ValueError("Livestream läuft noch")        # einzelnes Video: überspringen, weitermachen
+        if vid == "o":
+            raise yte.TranscriptsDisabled(vid)
+        if vid == "x":
+            raise ConnectionError("offline")
+        return f"text {vid}"
+    got, _ = tr.run(store_t, tx, fetch=fake)
+    assert got == 1 and tx["n"]["text"] == "text n"           # neuestes zuerst
+    assert tx["o"]["error"] == "TranscriptsDisabled"           # ohne Untertitel: vermerkt, nicht erneut
+    assert "x" not in tx and "weg" not in tx                   # Netzfehler: später erneut; alte Einträge raus
+    assert tr.todo(store_t, tx) == ["l", "x"]                  # beide werden später erneut versucht
+
+
+import importlib.util
+# die Untertitel-Bibliothek gibt es nur auf dem PC (YouTube blockiert GitHub), deshalb dort ohne diesen Teil
+if importlib.util.find_spec("youtube_transcript_api"):
+    test_transcripts()
+else:
+    print("Untertitel-Test übersprungen (youtube-transcript-api fehlt)")
+
 # Fehler: Limits/Netz werden wiederholt, 404 nicht; nach 3 Versuchen gibt get() auf
 assert transient(urllib.error.HTTPError("u", 429, "", {}, None)) and transient(urllib.error.HTTPError("u", 503, "", {}, None))
 assert not transient(urllib.error.HTTPError("u", 404, "", {}, None)) and transient(urllib.error.URLError("dns"))

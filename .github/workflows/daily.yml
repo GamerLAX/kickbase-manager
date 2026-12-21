@@ -2,6 +2,8 @@ name: Daten-Update (alle 30 Minuten)
 on:
   schedule:
     - cron: "*/30 * * * *"   # GitHub startet geplante Läufe teils mit Verspätung
+  push:
+    paths: [data/transcripts.json]   # neue Untertitel vom PC sofort einrechnen
   workflow_dispatch:
 permissions:
   contents: write

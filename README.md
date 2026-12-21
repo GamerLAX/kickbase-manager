@@ -8,6 +8,7 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt als Chips, welch
 | Winterpause / Länderspielpause | Spielplan von OpenLigaDB | Alle 30 Minuten per GitHub Actions |
 | News, Ausfälle, Startelf | RSS von kicker und Sportschau (`config.json`) | Alle 30 Minuten |
 | YouTube-Creator | RSS der Kanäle in `config.json` → `youtube`, jedes Video einmal in `data/creator_videos.json` | Alle 30 Minuten |
+| Untertitel der Creator-Videos | `transcripts.py` auf deinem PC (YouTube blockiert GitHub), einmal pro Video in `data/transcripts.json` | mit der Auswerte-Aufgabe, alle 10 Minuten |
 | Spielergesichter | aus deinen Aufnahmen ausgeschnitten, nur im privaten Repo (`faces.json`) | mit jeder Auswertung |
 | TikTok und andere Tipps | Eingabefeld auf der Seite (nur im Browser gespeichert) | Sofort |
 
