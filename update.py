@@ -19,6 +19,7 @@ BREAK_DAYS = 9  # so viele Tage ohne Spiel zwischen zwei Spieltagen = Pause
 NEWS_DAYS, CREATOR_DAYS = 3, 4
 
 A, M = "{http://www.w3.org/2005/Atom}", "{http://search.yahoo.com/mrss/}"
+YT = "{http://www.youtube.com/xml/schemas/2015}"
 NEWS_RULES = [
     ("injury", ("verletz", "fällt aus", "fehlt", "ausfall", "muskel", "kreuzband", "sperre", "gesperrt",
                 "rote karte", "operation", "zwangspause", "angeschlagen", "fraglich", "krank", "bänder", "bruch")),
@@ -83,9 +84,12 @@ def rss_items(url):
 
 
 def youtube_id(handle):
-    if handle.startswith("UC"):
-        return handle
-    html = get(f"https://www.youtube.com/@{handle.lstrip('@')}").decode("utf-8", "ignore")
+    """Kanal-ID aus @handle, UC-ID oder beliebigem Kanal-Link."""
+    m = re.search(r"(?:^|/channel/)(UC[\w-]{22})", handle)
+    if m:
+        return m.group(1)
+    url = handle if handle.startswith("http") else f"https://www.youtube.com/@{handle.lstrip('@')}"
+    html = get(url).decode("utf-8", "ignore")
     m = re.search(r'"(?:externalId|channelId)":"(UC[\w-]{22})"', html)
     if not m:
         raise ValueError(f"Kanal-ID für {handle} nicht gefunden")
@@ -96,7 +100,7 @@ def youtube_items(handle):
     root = ET.fromstring(get(f"https://www.youtube.com/feeds/videos.xml?channel_id={youtube_id(handle)}"))
     source = root.findtext(A + "title", handle)
     for e in root.iter(A + "entry"):
-        yield {"source": source, "title": e.findtext(A + "title", ""),
+        yield {"source": source, "id": e.findtext(YT + "videoId"), "title": e.findtext(A + "title", ""),
                "text": e.findtext(f"{M}group/{M}description", ""),
                "url": e.find(A + "link").get("href"), "date": datetime.fromisoformat(e.findtext(A + "published"))}
 

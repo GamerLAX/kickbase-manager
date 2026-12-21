@@ -1,0 +1,2 @@
+# Ein Kanal-Link pro Zeile, z. B. https://www.youtube.com/@kanalname
+# Zeilen mit # werden ignoriert.

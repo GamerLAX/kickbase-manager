@@ -24,6 +24,14 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt als Chips, welch
 ```
 `own: true` = dein Kader, sonst Transfermarkt. `status`: fit, angeschlagen, fraglich, aufbautraining, verletzt, gesperrt.
 
+## Kanal-Wächter (neue YouTube-Videos)
+- Kanäle stehen in `channels.txt`, ein Link pro Zeile. Ein neuer Kanal wird beim ersten Lauf nur eingelesen, seine alten Videos werden nicht gemeldet.
+- Alle 3 Stunden läuft eine geplante Aufgabe in der Claude-App:
+  1. `watch.py` findet neue Uploads und sortiert Shorts, Videos unter 3 Minuten, Premieren, Trailer und Videos ohne Fußball-Thema aus.
+  2. Claude bewertet die übrigen Videos inhaltlich und meldet relevante als GitHub-Issue.
+  3. Danach wird der Stand in `data/seen.json` gespeichert.
+- Die Aufgabe läuft nur, wenn der PC und die Claude-App an sind. Verpasste Läufe holt sie beim nächsten Start nach.
+
 ## Lokal ansehen und testen
 ```
 python -m http.server 8000      # dann http://127.0.0.1:8000
