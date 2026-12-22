@@ -146,6 +146,23 @@ function matchdayPlan(own, bids, picks, budget) {
   return { now: bestLineup(own), best };
 }
 
+// Team-Vorschau: So sieht das Team mit den angehakten Geboten, Käufen und Verkäufen aus.
+// bids = [{ amount, player }], buys = Spieler mit Bietpreis, sells = eigene Spieler (Verkauf an Kickbase = Marktwert)
+const playerKey = (p) => `${p.name}|${p.team || ""}`;  // zwei Götze in zwei Vereinen sind zwei Spieler
+function teamPreview(own, budget, bids = [], buys = [], sells = []) {
+  const gone = new Set(sells.map(playerKey)), sum = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
+  const squad = [...own.filter((p) => !gone.has(playerKey(p))), ...bids.filter((b) => b.player).map((b) => b.player), ...buys];
+  return { squad, lineup: bestLineup(squad),
+    money: budget == null ? null : budget - sum(bids, (b) => b.amount) - sum(buys, (p) => p.bid.amount) + sum(sells, (p) => p.mv) };
+}
+
+// Was ändert sich von Vorschau a zu Vorschau b? Rein/Raus bezieht sich auf die Startelf.
+function teamDiff(a, b) {
+  const minus = (x, y) => { const has = new Set(y.map(playerKey)); return x.filter((p) => !has.has(playerKey(p))); };
+  return { points: r1(b.lineup.total - a.lineup.total), ready: a.lineup.gaps - b.lineup.gaps, money: b.money - a.money,
+    in: minus(b.lineup.start, a.lineup.start), out: minus(a.lineup.start, b.lineup.start) };
+}
+
 // Kaufempfehlungen: immer die n sinnvollsten Marktspieler einer Liga. Zum Markt-Score aus score.js (Trend, Status, News,
 // Creator, Tipps) kommen Punkte für die eigene Startelf, Preis-Leistung, Gegner und freies Geld, jeweils als Chip sichtbar.
 // Ausgeschlossen: verletzt, gesperrt, spielt nicht, ohne erwartete Punkte, oder du bietest schon.
@@ -183,7 +200,7 @@ function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
       extra.push({ label: `Gegner ${ease >= 1.02 ? "leicht" : ease <= 0.98 ? "schwer" : "mittel"}`, pts: limit((ease - 1) * 100, 15),
         why: `Nächste Spiele: ${next.map((g) => `${g.opp} (${g.home ? "heim" : "auswärts"})`).join(", ")}.` });
     }
-    if (p.bigboy) extra.push({ label: "⭐ BIGBOY", pts: 15, why: "Sehr beliebt und sehr punktstark. Solche Spieler kommen selten auf den Markt, deshalb bewusst deutlich über Wert bieten." });
+    if (p.bigboy) extra.push({ label: "BIGBOY", pts: 15, why: "Sehr beliebt und sehr punktstark. Solche Spieler kommen selten auf den Markt, deshalb bewusst deutlich über Wert bieten." });
     // Der Overpay an einen Mitmanager ist beim Weiterverkauf an Kickbase verloren und kostet deshalb Score
     if (p.seller === "manager") extra.push({ label: `Mitmanager, Overpay ${signedPct(p.bid.pct)}`, pts: -Math.min(p.bigboy ? 8 : 20, Math.round(p.bid.pct)), // der bewusste BIGBOY-Aufschlag zählt nicht als Nachteil
       why: "Von einem Mitmanager angeboten: Du musst stärker überbieten, und beim Verkauf an Kickbase bekommst du nur den Marktwert zurück." });
@@ -196,4 +213,4 @@ function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
   return picks.sort((a, b) => b.score - a.score).slice(0, n);
 }
 
-if (typeof module !== "undefined") module.exports = { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, FORMATIONS };
+if (typeof module !== "undefined") module.exports = { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, teamPreview, teamDiff, playerKey, FORMATIONS };

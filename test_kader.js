@@ -1,6 +1,6 @@
 // Selbsttest für kader.js: node test_kader.js
 const assert = require("node:assert");
-const { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan } = require("./kader.js");
+const { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, teamPreview, teamDiff } = require("./kader.js");
 
 const P = (name, pos, avg, mv, extra = {}) => ({ name, pos, avg, mv: mv * 1e6, own: true, ...extra });
 const squad = [
@@ -115,4 +115,25 @@ md = matchdayPlan([...small, ...dead], [bid("TWgeb", "TW", 60, 4), bid("ABWgeb",
 assert.deepStrictEqual([names(md.trim), md.gaps, md.after], [["D1"], 0, 1.1e6]);
 b = pick([M("Schließt", "TW", 60, 5)]);
 assert.ok(!b[0].signals.some((x) => x.label.startsWith("füllt")));              // volle Elf: kein Lücken-Bonus
+
+// Team-Vorschau: Abwählen und wieder Anwählen heben sich genau auf
+const buyTW = cand("TWneu", "TW", 60, 4, { team: "X" }), geb = bid("ABWgeb", "ABW", 50, 3);
+const heute = teamPreview(small, 9e6), mit = teamPreview(small, 9e6, [geb], [buyTW]), ohne = teamPreview(small, 9e6, [geb]);
+assert.deepStrictEqual([heute.lineup.gaps, mit.lineup.gaps, mit.money], [2, 0, 2e6]);
+let df = teamDiff(mit, ohne);
+assert.deepStrictEqual([names(df.out), names(df.in), df.ready, df.points, df.money], [["TWneu"], [], -1, -60, 4e6]);
+df = teamDiff(ohne, mit);
+assert.deepStrictEqual([names(df.in), names(df.out), df.ready, df.points, df.money], [["TWneu"], [], 1, 60, -4e6]);
+// Verkauf: der Bankspieler rückt nach, der Marktwert kommt aufs Konto
+const star = bestLineup(pts).start.find((p) => p.pos === "MF"), weg = teamPreview(pts, 0, [], [], [star]);
+df = teamDiff(teamPreview(pts, 0), weg);
+assert.ok(df.out.includes(star) && !weg.squad.includes(star) && df.money === star.mv && df.points <= 0);
+// Gleicher Nachname in zwei Vereinen: nur der gewählte geht
+const gg = [{ name: "Götze", team: "SGE", pos: "MF", exp: 50, mv: 1e6 }, { name: "Götze", team: "SCP", pos: "MF", exp: 40, mv: 2e6 }];
+assert.deepStrictEqual(teamPreview(gg, 0, [], [], [gg[1]]).squad, [gg[0]]);
+// Der Startklar-Plan ergibt in der Vorschau genau das versprochene Ergebnis
+md = matchdayPlan(small, [bid("TWgeb", "TW", 60, 4), bid("Luxus", "MF", 95, 40)], [cand("ABWa", "ABW", 80, 4)], 9e6).best;
+const vp = teamPreview(small, 9e6, md.keep, md.buys, [...md.sells, ...md.trim]);
+assert.deepStrictEqual([vp.lineup.gaps, vp.lineup.total, vp.money], [md.gaps, md.total, md.after]);
+assert.strictEqual(teamPreview(small, null, [geb]).money, null);                // Kontostand unbekannt bleibt unbekannt
 console.log("ok");

@@ -1,6 +1,6 @@
 # Kickbase-Manager
 
-Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt als Chips, welche Signale sie ausgelöst haben.
+Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt unter „Begründung“, welche Signale sie ausgelöst haben.
 
 | Signal | Woher | Wann |
 |---|---|---|
@@ -13,7 +13,7 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt als Chips, welch
 | TikTok und andere Tipps | Eingabefeld auf der Seite (nur im Browser gespeichert) | Sofort |
 
 ## Tagesablauf
-1. Nach 22 Uhr auf der Seite unter „Markt & Kader hochladen“ eine Bildschirmaufnahme oder Screenshots hochladen.
+1. Nach 22 Uhr auf der Seite unter „Markt und Kader hochladen“ eine Bildschirmaufnahme oder Screenshots hochladen.
    Sie landen im privaten Repo `kickbase-uploads` (Ordner `inbox/`).
 2. Eine geplante Claude-Aufgabe prüft jede Stunde den Eingang:
    1. `inbox.py fetch` zieht Standbilder aus den Videos.
@@ -40,13 +40,20 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt als Chips, welch
 - Ein Upload landet nur dann in einer Liga, wenn der gelesene Liga-Name genau zu einer bekannten Liga passt. Sonst kommt er in `pending`, und die Seite fragt nach.
 - Die Antwort schreibt die Seite in `data/answers.json`. Die Action `apply.yml` ordnet den Upload dann mit `inbox.py apply` zu.
 
-## Startklar zum Spieltag (`kader.js`, `matchdayPlan`)
+## Team-Vorschau (`kader.js`, `teamPreview` und `teamDiff`)
+Gebote, Käufe und Verkäufe lassen sich an- und abhaken. Das Spielfeld zeigt sofort die beste Elf mit dieser Auswahl.
+- Laufende Gebote sind von selbst angehakt, Käufe und Verkäufe erst durch dich oder mit „Plan im Team ansehen“.
+- Über dem Feld stehen einsatzfähige Spieler, erwartete Punkte und Konto, jeweils mit dem Wert von heute.
+- Darunter steht, was der letzte Klick verändert hat: Zahlen, wer in die Startelf kommt und wer herausfällt.
+- „Heute“ zeigt den Kader ohne Auswahl. Die Auswahl gilt bis zum Neuladen der Seite und ändert nichts in Kickbase.
+
+## Plan bis zum Spieltag (`kader.js`, `matchdayPlan`)
 Ziel ist beides zugleich: 11 einsatzfähige Spieler in einer erlaubten Formation und ein Konto von mindestens 0 €.
 - Einsatzfähig heißt: nicht verletzt, gesperrt oder ausgeschlossen, und die Startelf-Chance ist nicht „unwahrscheinlich“.
 - Der Plan sagt, welche Gebote du behältst oder zurückziehst, wen du zusätzlich kaufst und wen du verkaufst (höchstens 4).
 - Wächst der Kader über 16 Spieler, nennt der Plan Spieler zum Aussortieren, die ohnehin nicht spielen.
 - Reihenfolge: wenigste Lücken, dann möglichst viele deiner Gebote behalten, dann meiste Punkte, dann meistes Geld.
-- Kaufempfehlungen, die eine Lücke schließen, bekommen +25. Der Budget-Rechner verkauft niemanden aus einer vollen Elf, solange es anders geht.
+- Kaufempfehlungen, die eine Lücke schließen, bekommen +25. Der Verkaufsvorschlag unter „Konto“ verkauft niemanden aus einer vollen Elf, solange es anders geht.
 
 ## Kaufempfehlungen (`kader.js`, `buyPicks`)
 Jede Liga zeigt immer die 5 sinnvollsten Spieler ihres erfassten Transfermarkts. Der Score ist die Summe aus:
