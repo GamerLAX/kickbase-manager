@@ -376,9 +376,9 @@
        "pos": "TW",
        "mv": 10392543,
        "delta": 97000,
+       "arrow": "up",
        "avg": 109,
        "points": 875,
-       "status": "fit",
        "start": "sicher",
        "own": true
       },
@@ -388,11 +388,11 @@
        "pos": "TW",
        "mv": 22321176,
        "delta": 49000,
-       "avg": 144,
+       "arrow": "up",
        "points": 1733,
-       "status": "fit",
        "start": "sicher",
-       "own": true
+       "own": true,
+       "avg": 144
       },
       {
        "name": "Ayhan",
@@ -400,6 +400,7 @@
        "pos": "ABW",
        "mv": 5031757,
        "delta": 101000,
+       "arrow": "up",
        "avg": 44,
        "points": 398,
        "status": "fit",
@@ -412,6 +413,7 @@
        "pos": "ABW",
        "mv": 6168849,
        "delta": 115000,
+       "arrow": "up",
        "avg": 60,
        "points": 658,
        "status": "angeschlagen",
@@ -425,8 +427,10 @@
        "pos": "ABW",
        "mv": 15715574,
        "delta": 77000,
+       "arrow": "up",
        "avg": 119,
        "points": 1068,
+       "status": "fit",
        "start": "unsicher",
        "own": true
       },
@@ -436,7 +440,10 @@
        "pos": "ABW",
        "mv": 33556063,
        "delta": 80000,
+       "arrow": "up",
+       "avg": 160,
        "points": 1923,
+       "status": "fit",
        "start": "sicher",
        "own": true
       },
@@ -446,7 +453,10 @@
        "pos": "ABW",
        "mv": 33872326,
        "delta": 78000,
+       "arrow": "up",
+       "avg": 141,
        "points": 1691,
+       "status": "fit",
        "start": "sicher",
        "own": true
       },
@@ -456,6 +466,7 @@
        "pos": "ABW",
        "mv": 11414403,
        "delta": 97000,
+       "arrow": "up",
        "avg": 91,
        "points": 362,
        "status": "angeschlagen",
@@ -468,6 +479,7 @@
        "pos": "MF",
        "mv": 25735678,
        "delta": 81000,
+       "arrow": "up",
        "avg": 119,
        "points": 1543,
        "start": "unwahrscheinlich",
@@ -479,6 +491,8 @@
        "pos": "MF",
        "mv": 17616559,
        "delta": 95000,
+       "arrow": "up",
+       "avg": 112,
        "points": 1338,
        "status": "angeschlagen",
        "start": "sicher",
@@ -490,10 +504,11 @@
        "pos": "MF",
        "mv": 26849271,
        "delta": 112000,
-       "avg": 123,
+       "arrow": "up",
        "points": 1471,
        "start": "sicher",
-       "own": true
+       "own": true,
+       "avg": 123
       },
       {
        "name": "Kimmich",
@@ -501,6 +516,8 @@
        "pos": "MF",
        "mv": 53395157,
        "delta": 29000,
+       "arrow": "up",
+       "avg": 195,
        "points": 1950,
        "start": "sicher",
        "own": true
@@ -511,6 +528,8 @@
        "pos": "MF",
        "mv": 40184995,
        "delta": 59000,
+       "arrow": "up",
+       "avg": 167,
        "points": 2004,
        "status": "angeschlagen",
        "start": "sicher",
@@ -522,7 +541,10 @@
        "pos": "MF",
        "mv": 15586948,
        "delta": 27000,
+       "arrow": "up",
+       "avg": 100,
        "points": 903,
+       "status": "fit",
        "start": "wahrscheinlich",
        "own": true
       },
@@ -532,8 +554,11 @@
        "pos": "MF",
        "mv": 24853348,
        "delta": -188000,
+       "arrow": "down",
+       "avg": 96,
        "points": 1058,
        "status": "gesperrt",
+       "start": "ausgeschlossen",
        "own": true
       },
       {
@@ -542,6 +567,7 @@
        "pos": "ANG",
        "mv": 8114687,
        "delta": 243000,
+       "arrow": "up",
        "avg": 68,
        "points": 747,
        "status": "fit",
@@ -554,10 +580,11 @@
        "pos": "ANG",
        "mv": 4098018,
        "delta": 228000,
-       "avg": 51,
+       "arrow": "up",
        "points": 608,
        "start": "sicher",
-       "own": true
+       "own": true,
+       "avg": 51
       },
       {
        "name": "Rômulo",
@@ -565,6 +592,7 @@
        "pos": "ANG",
        "mv": 21893665,
        "delta": 59000,
+       "arrow": "up",
        "avg": 105,
        "points": 1264,
        "start": "unsicher",
@@ -615,19 +643,24 @@
        "team": "TSG",
        "pos": "ANG",
        "mv": 5289392,
+       "arrow": "down",
        "avg": 48,
        "points": 578,
-       "own": false
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Maluze",
        "team": "SGE",
        "pos": "ABW",
        "mv": 9616311,
+       "arrow": "up",
        "avg": 148,
        "points": 738,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Zingerle",
@@ -636,98 +669,118 @@
        "mv": 500000,
        "avg": 0,
        "points": 0,
-       "own": false
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Arthur",
        "team": "SVW",
        "pos": "ABW",
        "mv": 8563088,
+       "arrow": "up",
        "avg": 79,
        "points": 947,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Diaby",
        "team": "B04",
        "pos": "ANG",
        "mv": 20452441,
+       "arrow": "up",
        "avg": 97,
-       "points": 1064,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase",
+       "points": 1064
       },
       {
        "name": "Grønbæk",
        "team": "HSV",
        "pos": "MF",
        "mv": 14795009,
+       "arrow": "up",
        "avg": 92,
        "points": 1191,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Gomis",
        "team": "RBL",
        "pos": "ANG",
        "mv": 13747253,
+       "arrow": "down",
        "avg": 91,
        "points": 1276,
        "start": "unwahrscheinlich",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Tigges",
        "team": "SCP",
        "pos": "ANG",
        "mv": 4457117,
+       "arrow": "down",
        "avg": 66,
        "points": 864,
        "status": "angeschlagen",
        "start": "wahrscheinlich",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "El Khannouss",
        "team": "VfB",
        "pos": "MF",
        "mv": 20479642,
+       "arrow": "up",
        "avg": 98,
        "points": 1378,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Amiri",
        "team": "M05",
        "pos": "MF",
        "mv": 28824954,
+       "arrow": "up",
        "avg": 101,
        "points": 1418,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Rohr",
        "team": "SVE",
        "pos": "ABW",
        "mv": 16485578,
+       "arrow": "up",
        "avg": 100,
        "points": 1394,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Seimen",
        "team": "VfB",
        "pos": "TW",
        "mv": 10551018,
+       "arrow": "down",
        "avg": 95,
        "points": 856,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Pfeiffer",
@@ -736,36 +789,46 @@
        "mv": 500000,
        "avg": 0,
        "points": 0,
-       "own": false
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Andrich",
        "team": "B04",
        "pos": "ABW",
        "mv": 1959772,
+       "arrow": "down",
        "avg": 52,
        "points": 367,
        "status": "angeschlagen",
-       "own": false
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Irié",
        "team": "SCF",
        "pos": "MF",
        "mv": 3133133,
+       "arrow": "down",
        "avg": 50,
        "points": 553,
        "start": "unwahrscheinlich",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Banks",
        "team": "FCA",
        "pos": "ABW",
        "mv": 3372832,
+       "arrow": "down",
        "avg": 100,
        "points": 398,
-       "own": false
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Fleck",
@@ -774,12 +837,102 @@
        "mv": 500000,
        "avg": -2,
        "points": -4,
-       "own": false
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Martel",
+       "team": "M05",
+       "pos": "MF",
+       "mv": 4950496,
+       "arrow": "up",
+       "avg": 43,
+       "points": 478,
+       "start": "wahrscheinlich",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Hranác",
+       "team": "TSG",
+       "pos": "ABW",
+       "mv": 3499456,
+       "arrow": "up",
+       "avg": 46,
+       "points": 321,
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Backhaus",
+       "pos": "TW",
+       "mv": 11376164,
+       "arrow": "up",
+       "avg": 98,
+       "points": 1371,
+       "start": "sicher",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Hoffmeier",
+       "team": "SCP",
+       "pos": "ABW",
+       "mv": 500000,
+       "avg": 0,
+       "points": 0,
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Estève",
+       "team": "RBL",
+       "pos": "ABW",
+       "mv": 4108705,
+       "arrow": "down",
+       "avg": 80,
+       "points": 642,
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Mane",
+       "team": "BVB",
+       "pos": "ABW",
+       "mv": 3208951,
+       "arrow": "down",
+       "avg": 54,
+       "points": 215,
+       "start": "unsicher",
+       "own": false,
+       "seller": "manager"
+      },
+      {
+       "name": "Riedl",
+       "team": "BVB",
+       "pos": "ABW",
+       "mv": 1571944,
+       "arrow": "down",
+       "avg": 14,
+       "points": 28,
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "manager"
       }
      ]
     }
    ],
-   "bids": []
+   "bids": [
+    {
+     "name": "Diaby",
+     "amount": 21600000,
+     "expires_at": "2026-12-23T00:49:23"
+    }
+   ]
   },
   "Flutlicht-Mast": {
    "snapshots": [
@@ -1180,6 +1333,7 @@
        "pos": "TW",
        "mv": 16650425,
        "delta": 49000,
+       "arrow": "up",
        "avg": 114,
        "points": 1590,
        "start": "sicher",
@@ -1191,8 +1345,10 @@
        "pos": "ABW",
        "mv": 25571943,
        "delta": 79000,
+       "arrow": "up",
        "avg": 112,
        "points": 1574,
+       "status": "fit",
        "start": "unsicher",
        "own": true
       },
@@ -1202,10 +1358,11 @@
        "pos": "ABW",
        "mv": 16544948,
        "delta": 81000,
-       "avg": 107,
+       "arrow": "up",
        "points": 1286,
        "start": "sicher",
-       "own": true
+       "own": true,
+       "avg": 107
       },
       {
        "name": "Mittelstädt",
@@ -1213,6 +1370,7 @@
        "pos": "ABW",
        "mv": 33707288,
        "delta": 74000,
+       "arrow": "up",
        "avg": 175,
        "points": 2097,
        "start": "sicher",
@@ -1224,6 +1382,7 @@
        "pos": "ABW",
        "mv": 11061112,
        "delta": 178000,
+       "arrow": "up",
        "avg": 102,
        "points": 1229,
        "start": "sicher",
@@ -1235,6 +1394,7 @@
        "pos": "ABW",
        "mv": 15502827,
        "delta": 97000,
+       "arrow": "up",
        "avg": 107,
        "points": 1172,
        "start": "sicher",
@@ -1247,6 +1407,7 @@
        "pos": "ABW",
        "mv": 4016270,
        "delta": 275000,
+       "arrow": "up",
        "avg": 67,
        "points": 134,
        "status": "fit",
@@ -1259,6 +1420,8 @@
        "pos": "MF",
        "mv": 17616559,
        "delta": 95000,
+       "arrow": "up",
+       "avg": 112,
        "points": 1338,
        "status": "angeschlagen",
        "start": "sicher",
@@ -1270,8 +1433,10 @@
        "pos": "MF",
        "mv": 11450114,
        "delta": 54000,
+       "arrow": "up",
        "avg": 76,
        "points": 1067,
+       "status": "fit",
        "start": "unsicher",
        "own": true,
        "price": 11246648
@@ -1282,6 +1447,7 @@
        "pos": "MF",
        "mv": 42502308,
        "delta": 89000,
+       "arrow": "up",
        "points": 2278,
        "start": "sicher",
        "own": true
@@ -1292,6 +1458,8 @@
        "pos": "MF",
        "mv": 26849271,
        "delta": 112000,
+       "arrow": "up",
+       "avg": 123,
        "points": 1471,
        "start": "sicher",
        "own": true
@@ -1302,6 +1470,8 @@
        "pos": "MF",
        "mv": 40184995,
        "delta": 59000,
+       "arrow": "up",
+       "avg": 167,
        "points": 2004,
        "status": "angeschlagen",
        "start": "sicher",
@@ -1313,8 +1483,10 @@
        "pos": "MF",
        "mv": 3473984,
        "delta": 224000,
+       "arrow": "up",
        "avg": 43,
        "points": 216,
+       "status": "fit",
        "start": "wahrscheinlich",
        "own": true,
        "price": 3062828
@@ -1325,7 +1497,10 @@
        "pos": "ANG",
        "mv": 18208719,
        "delta": 192000,
+       "arrow": "up",
+       "avg": 105,
        "points": 1263,
+       "status": "fit",
        "start": "sicher",
        "own": true
       },
@@ -1335,8 +1510,10 @@
        "pos": "ANG",
        "mv": 28180220,
        "delta": 96000,
+       "arrow": "up",
        "avg": 134,
        "points": 1876,
+       "status": "fit",
        "start": "sicher",
        "own": true
       },
@@ -1346,7 +1523,10 @@
        "pos": "ANG",
        "mv": 36192981,
        "delta": 106000,
+       "arrow": "up",
+       "avg": 174,
        "points": 2264,
+       "status": "fit",
        "start": "sicher",
        "own": true
       },
@@ -1403,40 +1583,48 @@
        "team": "FCB",
        "pos": "ABW",
        "mv": 5326454,
+       "arrow": "down",
        "avg": 30,
        "points": 151,
        "start": "unwahrscheinlich",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Rönnow",
        "team": "FCU",
        "pos": "TW",
        "mv": 12210304,
+       "arrow": "up",
        "avg": 118,
        "points": 1540,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Latte Lath",
        "team": "FCU",
        "pos": "ANG",
        "mv": 942063,
+       "arrow": "down",
        "avg": 17,
        "points": 157,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Orban",
        "team": "RBL",
        "pos": "ABW",
        "mv": 32671374,
+       "arrow": "up",
        "avg": 136,
        "points": 1909,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Mickelson",
@@ -1445,27 +1633,33 @@
        "mv": 500000,
        "avg": 28,
        "points": 142,
-       "own": false
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Grønbæk",
        "team": "HSV",
        "pos": "MF",
        "mv": 14795009,
+       "arrow": "up",
        "avg": 92,
        "points": 1191,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Köhn",
        "team": "FCU",
        "pos": "ABW",
        "mv": 3368325,
+       "arrow": "down",
        "avg": 33,
        "points": 260,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Ndiaye",
@@ -1475,17 +1669,21 @@
        "avg": 0,
        "points": 0,
        "status": "aufbautraining",
-       "own": false
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Chuki",
        "team": "SVW",
        "pos": "MF",
        "mv": 9836682,
+       "arrow": "down",
        "avg": 67,
        "points": 932,
        "start": "wahrscheinlich",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Porath",
@@ -1494,7 +1692,9 @@
        "mv": 500000,
        "avg": 0,
        "points": 0,
-       "own": false
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Burcu",
@@ -1504,47 +1704,57 @@
        "avg": 32,
        "points": 356,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Lochoshvili",
        "team": "KOE",
        "pos": "ABW",
        "mv": 5096832,
+       "arrow": "up",
        "avg": 76,
        "points": 912,
        "start": "wahrscheinlich",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "El Mala",
        "team": "KOE",
        "pos": "ANG",
        "mv": 1866400,
+       "arrow": "down",
        "avg": 32,
        "points": 161,
-       "own": false
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Tietz",
        "team": "M05",
        "pos": "ANG",
        "mv": 25757583,
+       "arrow": "up",
        "avg": 108,
        "points": 1508,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Tigges",
        "team": "SCP",
        "pos": "ANG",
        "mv": 4457117,
+       "arrow": "down",
        "avg": 66,
        "points": 864,
        "status": "angeschlagen",
        "start": "wahrscheinlich",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Nyland",
@@ -1552,7 +1762,89 @@
        "mv": 500000,
        "avg": 130,
        "points": 260,
-       "own": false
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Torunarigha",
+       "team": "HSV",
+       "pos": "ABW",
+       "mv": 1548260,
+       "arrow": "up",
+       "avg": 40,
+       "points": 277,
+       "start": "unsicher",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Culbreath",
+       "team": "B04",
+       "pos": "MF",
+       "mv": 500000,
+       "avg": 16,
+       "points": 16,
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Vidović",
+       "team": "SCP",
+       "pos": "MF",
+       "mv": 3440835,
+       "arrow": "down",
+       "avg": 58,
+       "points": 755,
+       "start": "unsicher",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Gray",
+       "team": "FCU",
+       "pos": "ANG",
+       "mv": 500000,
+       "avg": 9,
+       "points": 44,
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Nakuzola",
+       "team": "M05",
+       "pos": "ABW",
+       "mv": 500000,
+       "avg": 23,
+       "points": 114,
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Siebeking",
+       "team": "S04",
+       "pos": "TW",
+       "mv": 500000,
+       "avg": 0,
+       "points": 0,
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Rots",
+       "team": "TSG",
+       "pos": "ABW",
+       "mv": 6347018,
+       "arrow": "up",
+       "avg": 63,
+       "points": 751,
+       "start": "sicher",
+       "own": false,
+       "seller": "manager"
       }
      ]
     }
@@ -1563,18 +1855,18 @@
    "snapshots": [
     {
      "date": "2026-12-21",
-     "budget": 66395273,
+     "budget": 66895273,
      "players": [
       {
        "name": "Blaswich",
        "team": "B04",
        "pos": "TW",
        "mv": 500000,
-       "delta": 0,
        "avg": 0,
        "points": 0,
        "start": "ausgeschlossen",
-       "own": true
+       "own": true,
+       "delta": 0
       },
       {
        "name": "Schwolow",
@@ -1582,6 +1874,7 @@
        "pos": "TW",
        "mv": 500000,
        "delta": 0,
+       "avg": 116,
        "points": 582,
        "start": "ausgeschlossen",
        "own": true
@@ -1592,6 +1885,7 @@
        "pos": "ABW",
        "mv": 2038856,
        "delta": 249000,
+       "arrow": "up",
        "avg": 46,
        "points": 322,
        "start": "ausgeschlossen",
@@ -1613,11 +1907,11 @@
        "team": "SVE",
        "pos": "MF",
        "mv": 506371,
-       "delta": 6000,
-       "avg": 26,
        "points": 209,
        "start": "ausgeschlossen",
-       "own": true
+       "own": true,
+       "avg": 26,
+       "delta": 6000
       },
       {
        "name": "De Cat",
@@ -1636,6 +1930,8 @@
        "pos": "MF",
        "mv": 36455714,
        "delta": 100000,
+       "arrow": "up",
+       "avg": 153,
        "points": 1989,
        "status": "angeschlagen",
        "start": "sicher",
@@ -1647,6 +1943,7 @@
        "pos": "MF",
        "mv": 22890381,
        "delta": 115000,
+       "arrow": "up",
        "avg": 115,
        "points": 1490,
        "status": "fit",
@@ -1658,6 +1955,7 @@
        "team": "BMG",
        "pos": "ANG",
        "mv": 500000,
+       "avg": -21,
        "points": -21,
        "start": "ausgeschlossen",
        "own": true
@@ -1668,8 +1966,10 @@
        "pos": "ANG",
        "mv": 17613405,
        "delta": 111000,
+       "arrow": "up",
        "avg": 101,
        "points": 1110,
+       "status": "fit",
        "start": "sicher",
        "own": true
       },
@@ -1678,6 +1978,9 @@
        "team": "S04",
        "pos": "ANG",
        "mv": 3459689,
+       "delta": 166000,
+       "arrow": "up",
+       "avg": 25,
        "points": 229,
        "start": "sicher",
        "own": true
@@ -1708,13 +2011,13 @@
        "team": "SVE",
        "pos": "ABW",
        "mv": 1697640,
+       "arrow": "down",
        "avg": 33,
        "points": 262,
        "status": "angeschlagen",
        "start": "unwahrscheinlich",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "down"
+       "seller": "kickbase"
       },
       {
        "name": "Remberg",
@@ -1733,11 +2036,11 @@
        "team": "RBL",
        "pos": "MF",
        "mv": 36484751,
+       "arrow": "up",
        "avg": 168,
        "start": "sicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Moerstedt",
@@ -1766,34 +2069,36 @@
        "team": "S04",
        "pos": "ABW",
        "mv": 10170743,
+       "arrow": "up",
        "avg": 80,
+       "points": 1126,
        "start": "sicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Fellhauer",
        "team": "FCA",
        "pos": "MF",
        "mv": 11450114,
+       "arrow": "up",
        "avg": 76,
        "points": 1067,
        "start": "unsicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Friedl",
        "team": "SVW",
        "pos": "ABW",
        "mv": 15597859,
+       "arrow": "up",
        "avg": 99,
+       "points": 1293,
        "start": "sicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Lippmann",
@@ -1822,118 +2127,132 @@
        "team": "SVW",
        "pos": "ABW",
        "mv": 4672527,
+       "arrow": "down",
        "avg": 45,
        "points": 534,
        "start": "unsicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "down"
+       "seller": "kickbase"
       },
       {
        "name": "Jaquez",
        "team": "VfB",
        "pos": "ABW",
        "mv": 7249461,
+       "arrow": "down",
        "avg": 92,
        "points": 550,
        "start": "unsicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "down"
+       "seller": "kickbase"
       },
       {
        "name": "Díaz",
        "team": "FCB",
        "pos": "ANG",
        "mv": 45066230,
+       "arrow": "up",
        "avg": 155,
-       "points": 1546,
        "start": "sicher",
        "own": false,
        "seller": "kickbase",
-       "arrow": "up"
+       "points": 1546
       },
       {
        "name": "Røssing-Lelesiit",
        "team": "HSV",
        "pos": "ANG",
        "mv": 4652525,
+       "arrow": "down",
        "avg": 42,
        "points": 380,
        "start": "unsicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "down"
+       "seller": "kickbase"
       },
       {
        "name": "Uno",
        "team": "BMG",
        "pos": "MF",
        "mv": 4440596,
+       "arrow": "up",
        "avg": 41,
+       "points": 414,
        "start": "wahrscheinlich",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Diaby",
        "team": "B04",
        "pos": "ANG",
        "mv": 20452441,
+       "arrow": "up",
        "avg": 97,
+       "points": 1064,
        "start": "sicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Burke",
        "team": "FCU",
        "pos": "ANG",
        "mv": 1808156,
+       "arrow": "down",
        "avg": 11,
        "points": 102,
        "start": "unsicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "down"
+       "seller": "kickbase"
       },
       {
        "name": "Prömel",
        "team": "VfB",
        "pos": "MF",
        "mv": 12174800,
+       "arrow": "down",
        "avg": 76,
        "points": 1059,
        "start": "unsicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "down"
+       "seller": "kickbase"
       },
       {
        "name": "Hranác",
        "team": "TSG",
        "pos": "ABW",
        "mv": 3499456,
+       "arrow": "up",
        "avg": 46,
        "points": 321,
        "start": "ausgeschlossen",
        "own": false,
-       "seller": "manager",
-       "arrow": "up"
+       "seller": "manager"
       },
       {
        "name": "Schlotterbeck",
        "team": "BVB",
        "pos": "ABW",
        "mv": 33872326,
+       "arrow": "up",
        "avg": 141,
        "points": 1691,
        "start": "sicher",
        "own": false,
-       "seller": "manager",
-       "arrow": "up"
+       "seller": "manager"
+      },
+      {
+       "name": "Koné",
+       "team": "RBL",
+       "pos": "ABW",
+       "mv": 1166108,
+       "arrow": "down",
+       "avg": 42,
+       "points": 125,
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
       }
      ]
     }
@@ -1942,32 +2261,17 @@
     {
      "name": "Højlund",
      "amount": 550000,
-     "expires_at": "2026-12-22T21:43:45"
+     "expires_at": "2026-12-22T21:35:24"
     },
     {
      "name": "Nusa",
      "amount": 38000000,
-     "expires_at": "2026-12-23T04:57:45"
+     "expires_at": "2026-12-23T04:59:24"
     },
     {
-     "name": "Kuruçay",
-     "amount": 10170743,
-     "expires_at": "2026-12-23T08:57:45"
-    },
-    {
-     "name": "Friedl",
-     "amount": 15597859,
-     "expires_at": "2026-12-23T09:57:45"
-    },
-    {
-     "name": "Uno",
-     "amount": 4440596,
-     "expires_at": "2026-12-23T23:57:45"
-    },
-    {
-     "name": "Diaby",
-     "amount": 22222222,
-     "expires_at": "2026-12-24T01:57:45"
+     "name": "Díaz",
+     "amount": 49695000,
+     "expires_at": "2026-12-23T17:59:24"
     }
    ]
   },
@@ -1975,7 +2279,7 @@
    "snapshots": [
     {
      "date": "2026-12-21",
-     "budget": 90841337,
+     "budget": 104152939,
      "players": [
       {
        "name": "Santos",
@@ -1983,9 +2287,9 @@
        "pos": "TW",
        "mv": 515619,
        "delta": 15000,
+       "arrow": "up",
        "avg": 35,
        "points": 35,
-       "status": "fit",
        "start": "ausgeschlossen",
        "own": true
       },
@@ -1995,9 +2299,9 @@
        "pos": "ABW",
        "mv": 2057985,
        "delta": 196000,
+       "arrow": "up",
        "avg": 46,
        "points": 182,
-       "status": "fit",
        "start": "unsicher",
        "own": true
       },
@@ -2007,9 +2311,9 @@
        "pos": "ABW",
        "mv": 12207905,
        "delta": 32000,
+       "arrow": "up",
        "avg": 96,
        "points": 955,
-       "status": "fit",
        "start": "unsicher",
        "own": true
       },
@@ -2019,6 +2323,7 @@
        "pos": "ABW",
        "mv": 3128888,
        "delta": 23000,
+       "arrow": "up",
        "avg": 57,
        "points": 515,
        "status": "fit",
@@ -2067,6 +2372,7 @@
        "pos": "ABW",
        "mv": 10495779,
        "delta": 152000,
+       "arrow": "up",
        "avg": 91,
        "points": 1000,
        "status": "fit",
@@ -2079,9 +2385,9 @@
        "pos": "MF",
        "mv": 13056134,
        "delta": 50000,
+       "arrow": "up",
        "avg": 84,
        "points": 1177,
-       "status": "fit",
        "start": "sicher",
        "own": true
       },
@@ -2102,8 +2408,10 @@
        "pos": "MF",
        "mv": 36484751,
        "delta": 113000,
+       "arrow": "up",
        "avg": 168,
        "points": 2352,
+       "status": "fit",
        "start": "sicher",
        "own": true
       },
@@ -2122,146 +2430,133 @@
        "team": "BMG",
        "pos": "TW",
        "mv": 2833278,
+       "arrow": "down",
        "avg": 92,
        "points": 642,
        "start": "ausgeschlossen",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "down"
+       "seller": "kickbase"
       },
       {
        "name": "Bornauw",
        "team": "HSV",
        "pos": "ABW",
        "mv": 12132021,
+       "arrow": "up",
        "avg": 92,
-       "points": 1016,
        "start": "sicher",
        "own": false,
        "seller": "kickbase",
-       "arrow": "up"
+       "points": 1016
       },
       {
        "name": "Sosa",
        "team": "KOE",
        "pos": "ABW",
        "mv": 15502827,
+       "arrow": "up",
        "avg": 107,
        "start": "sicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Sylla",
        "team": "S04",
        "pos": "ANG",
        "mv": 3459689,
+       "arrow": "up",
        "avg": 25,
        "points": 229,
        "start": "sicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Wolf",
        "team": "FCA",
        "pos": "MF",
        "mv": 10841993,
+       "arrow": "up",
        "avg": 99,
        "points": 1186,
        "start": "unsicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Bensebaini",
        "team": "BVB",
        "pos": "ABW",
        "mv": 6496780,
+       "arrow": "down",
        "avg": 82,
        "points": 654,
        "status": "angeschlagen",
        "start": "unsicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "down"
+       "seller": "kickbase"
       },
       {
        "name": "Kleindienst",
        "team": "BMG",
        "pos": "ANG",
        "mv": 6856426,
+       "arrow": "up",
        "avg": 27,
        "start": "sicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Eggestein",
        "team": "SCF",
        "pos": "MF",
        "mv": 25688167,
+       "arrow": "up",
        "avg": 113,
        "points": 1585,
        "start": "sicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Atubolu",
        "team": "SGE",
        "pos": "TW",
        "mv": 15817408,
+       "arrow": "down",
        "avg": 106,
        "points": 1379,
        "status": "angeschlagen",
        "start": "sicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "down"
+       "seller": "kickbase"
       },
       {
        "name": "Uduokhai",
        "team": "FCU",
        "pos": "ABW",
        "mv": 1036064,
+       "arrow": "down",
        "avg": 68,
        "points": 410,
        "status": "angeschlagen",
        "start": "unwahrscheinlich",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "down"
-      },
-      {
-       "name": "Götze",
-       "team": "SGE",
-       "pos": "MF",
-       "mv": 2516952,
-       "avg": 44,
-       "points": 396,
-       "status": "angeschlagen",
-       "start": "unsicher",
-       "own": false,
-       "seller": "kickbase",
-       "arrow": "down"
+       "seller": "kickbase"
       },
       {
        "name": "Asllani",
        "team": "TSG",
        "pos": "ANG",
        "mv": 18208719,
+       "arrow": "up",
        "avg": 105,
        "points": 1263,
        "start": "sicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Awortwie-Grant",
@@ -2279,24 +2574,24 @@
        "team": "KOE",
        "pos": "MF",
        "mv": 4882009,
+       "arrow": "down",
        "avg": 52,
        "points": 627,
        "start": "sicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "down"
+       "seller": "kickbase"
       },
       {
        "name": "Kuruçay",
        "team": "S04",
        "pos": "ABW",
        "mv": 10170743,
+       "arrow": "up",
        "avg": 80,
        "points": 1126,
        "start": "sicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Sticker",
@@ -2314,22 +2609,22 @@
        "team": "RBL",
        "pos": "MF",
        "mv": 17564564,
+       "arrow": "up",
        "avg": 105,
        "start": "wahrscheinlich",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Hein",
        "team": "SVW",
        "pos": "TW",
        "mv": 15926191,
+       "arrow": "up",
        "avg": 116,
        "start": "sicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Gendrey",
@@ -2348,23 +2643,23 @@
        "team": "BVB",
        "pos": "ANG",
        "mv": 35846295,
+       "arrow": "up",
        "avg": 109,
        "start": "sicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
+       "seller": "kickbase"
       },
       {
        "name": "Aséko",
        "team": "SGE",
        "pos": "MF",
        "mv": 4080777,
+       "arrow": "down",
        "avg": 54,
        "points": 651,
        "start": "unsicher",
        "own": false,
-       "seller": "kickbase",
-       "arrow": "down"
+       "seller": "kickbase"
       },
       {
        "name": "Müller",
@@ -2382,12 +2677,12 @@
        "team": "VfB",
        "pos": "TW",
        "mv": 860228,
+       "arrow": "down",
        "avg": 84,
        "points": 418,
        "start": "ausgeschlossen",
        "own": false,
-       "seller": "manager",
-       "arrow": "down"
+       "seller": "manager"
       },
       {
        "name": "Bell",
@@ -2405,25 +2700,25 @@
        "team": "FCU",
        "pos": "ABW",
        "mv": 2703297,
+       "arrow": "down",
        "avg": 60,
        "points": 360,
        "start": "unsicher",
        "own": false,
-       "seller": "manager",
-       "arrow": "down"
+       "seller": "manager"
       },
       {
        "name": "Hendriks",
        "team": "VfB",
        "pos": "ABW",
        "mv": 7885686,
+       "arrow": "down",
        "avg": 82,
        "points": 907,
        "status": "verletzt",
        "start": "unsicher",
        "own": false,
-       "seller": "manager",
-       "arrow": "down"
+       "seller": "manager"
       },
       {
        "name": "Hoffmeier",
@@ -2441,24 +2736,24 @@
        "team": "HSV",
        "pos": "ABW",
        "mv": 6865144,
+       "arrow": "down",
        "avg": 54,
        "points": 706,
        "start": "sicher",
        "own": false,
-       "seller": "manager",
-       "arrow": "down"
+       "seller": "manager"
       },
       {
        "name": "Pieper",
        "team": "SVW",
        "pos": "ABW",
        "mv": 20059493,
+       "arrow": "up",
        "avg": 100,
        "points": 1393,
        "start": "sicher",
        "own": false,
-       "seller": "manager",
-       "arrow": "up"
+       "seller": "manager"
       },
       {
        "name": "van den Berg",
@@ -2476,12 +2771,12 @@
        "team": "RBL",
        "pos": "MF",
        "mv": 13790352,
+       "arrow": "up",
        "avg": 91,
        "points": 1177,
        "start": "wahrscheinlich",
        "own": false,
-       "seller": "manager",
-       "arrow": "up"
+       "seller": "manager"
       },
       {
        "name": "Condé",
@@ -2499,12 +2794,12 @@
        "team": "HSV",
        "pos": "MF",
        "mv": 14795009,
+       "arrow": "up",
        "avg": 92,
        "points": 1191,
        "start": "sicher",
        "own": false,
-       "seller": "manager",
-       "arrow": "up"
+       "seller": "manager"
       },
       {
        "name": "Güther",
@@ -2522,65 +2817,82 @@
        "team": "B04",
        "pos": "MF",
        "mv": 7154847,
+       "arrow": "down",
        "avg": 88,
        "points": 704,
        "start": "ausgeschlossen",
        "own": false,
-       "seller": "manager",
-       "arrow": "down"
+       "seller": "manager"
       },
       {
        "name": "Moreira",
        "team": "B04",
        "pos": "ANG",
        "mv": 21956235,
+       "arrow": "up",
        "avg": 121,
        "points": 1700,
        "start": "sicher",
        "own": false,
-       "seller": "manager",
-       "arrow": "up"
+       "seller": "manager"
       },
       {
        "name": "Zeitler",
        "team": "SCP",
        "pos": "ANG",
        "mv": 1505005,
+       "arrow": "down",
        "avg": 68,
        "points": 407,
        "start": "unsicher",
        "own": false,
-       "seller": "manager",
-       "arrow": "down"
+       "seller": "manager"
+      },
+      {
+       "name": "Gruda",
+       "team": "RBL",
+       "pos": "MF",
+       "mv": 26849271,
+       "arrow": "up",
+       "avg": 123,
+       "points": 1471,
+       "start": "sicher",
+       "own": false,
+       "seller": "kickbase"
       }
      ]
     }
    ],
    "bids": [
     {
+     "name": "Bornauw",
+     "amount": 12254000,
+     "expires_at": "2026-12-22T22:36:37"
+    },
+    {
      "name": "Sosa",
      "amount": 16321999,
-     "expires_at": "2026-12-23T00:01:00"
+     "expires_at": "2026-12-22T23:51:37"
     },
     {
      "name": "Kleindienst",
      "amount": 9000000,
-     "expires_at": "2026-12-23T03:58:00"
+     "expires_at": "2026-12-23T03:59:37"
     },
     {
      "name": "Baumgartner",
      "amount": 18999999,
-     "expires_at": "2026-12-23T17:58:00"
+     "expires_at": "2026-12-23T17:59:37"
     },
     {
      "name": "Hein",
      "amount": 15926191,
-     "expires_at": "2026-12-23T21:58:00"
+     "expires_at": "2026-12-23T21:59:37"
     },
     {
      "name": "Guirassy",
      "amount": 36322199,
-     "expires_at": "2026-12-24T01:58:00"
+     "expires_at": "2026-12-24T01:59:37"
     }
    ]
   }
