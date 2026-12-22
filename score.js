@@ -35,6 +35,23 @@ function grouped(entries, perKind, label, cap) {
   return out;
 }
 
+// Bietpreis: Marktwert plus Aufschlag. Verkaufen an Kickbase bringt nur den Marktwert, deshalb darf der Aufschlag
+// höchstens die Hälfte des erwarteten 3-Tage-Gewinns kosten, dazu kommt ein kleiner Zuschlag für gefragte Spieler.
+// shortcut: Prozentsätze sind geschätzt, nicht aus gewonnenen/verlorenen Geboten gelernt; nachjustieren, sobald genug vorliegen
+function bidPrice(p, daily, buyTips) {
+  const trend = Math.max(0, daily || 0) * 3 * 0.5;
+  const demand = Math.min(4, 2 * buyTips);
+  const premium = Math.min(10, 1 + trend + demand);
+  const why = ["1 % Grundaufschlag"];
+  if (trend) why.push(`${pct(trend)} für den steigenden Marktwert (halber erwarteter 3-Tage-Gewinn)`);
+  else if (daily == null) why.push("Marktwerttrend noch unbekannt");
+  if (demand) why.push(`+${demand} % weil Creator/Tipps ihn empfehlen und andere mitbieten`);
+  if (1 + trend + demand > 10) why.push("gedeckelt bei 10 %");
+  // nie unter dem geforderten Preis, auf volle 1.000 € aufgerundet
+  const amount = Math.ceil(Math.max(p.mv * (1 + premium / 100), p.price || 0) / 1000) * 1000;
+  return { amount, pct: (amount / p.mv - 1) * 100, why: why.join(", ") };
+}
+
 function scorePlayers(market, signals, tips, now = Date.now()) {
   const snaps = market.snapshots;
   if (!snaps.length) return [];
@@ -48,13 +65,16 @@ function scorePlayers(market, signals, tips, now = Date.now()) {
 
   return last.players.map((p) => {
     const sig = [];
+    let daily = null; // Marktwerttrend in % pro Tag, null = unbekannt
     const prev = base !== last && base.players.find((q) => q.name === p.name);
     if (prev) {
       const days = Math.round((lastT - Date.parse(base.date)) / DAY);
       const ch = ((p.mv - prev.mv) / prev.mv) * 100;
-      sig.push({ label: `MW ${pct(ch)} (${days} T)`, pts: clamp(Math.round((ch / days) * 12), -30, 30) });
+      daily = ch / days;
+      sig.push({ label: `MW ${pct(ch)} (${days} T)`, pts: clamp(Math.round(daily * 12), -30, 30) });
     } else if (p.delta) {
       const ch = (p.delta / (p.mv - p.delta)) * 100;
+      daily = ch;
       sig.push({ label: `MW heute ${pct(ch)}`, pts: clamp(Math.round(ch * 12), -30, 30) });
     }
     if (STATUS_PTS[p.status]) sig.push({ label: `Status: ${p.status}`, pts: STATUS_PTS[p.status] });
@@ -70,8 +90,10 @@ function scorePlayers(market, signals, tips, now = Date.now()) {
 
     const score = sig.reduce((a, x) => a + x.pts, 0);
     const rec = p.own ? (score <= SELL_AT ? "Verkaufen" : "Halten") : score >= BUY_AT ? "Kaufen" : null;
-    return { ...p, score, rec, signals: sig.filter((x) => x.pts !== 0) };
+    const buyTips = [...(s.creators || []), ...myTips].filter((x) => x.kind === "buy").length;
+    const bid = rec === "Kaufen" ? bidPrice(p, daily, buyTips) : null;
+    return { ...p, score, rec, bid, signals: sig.filter((x) => x.pts !== 0) };
   });
 }
 
-if (typeof module !== "undefined") module.exports = { scorePlayers, phaseSignal };
+if (typeof module !== "undefined") module.exports = { scorePlayers, phaseSignal, bidPrice };

@@ -30,5 +30,13 @@ assert.strictEqual(r.B.rec, "Verkaufen");
 assert.ok(r.B.signals.some((s) => s.label === "Status: verletzt"));
 assert.deepStrictEqual(r.C.signals.map((s) => s.label), ["MW heute +2,0 %", "Tipp: Verkauf (1)", "Neustart in 3 T"]); // alter Tipp ignoriert
 assert.strictEqual(r.C.rec, "Kaufen");                                  // 24 - 15 + 10 = 19
+// Bietpreis: an jeder Kaufempfehlung und nur dort
+const { bidPrice } = require("./score.js");
+for (const p of Object.values(r)) assert.strictEqual(!!p.bid, p.rec === "Kaufen", p.name);
+assert.strictEqual(r.A.bid.amount, 11236000);                           // 10,6 Mio + 1 % + 3 % (2 %/T) + 2 % Creator
+assert.strictEqual(bidPrice({ mv: 1000500 }, null, 0).amount, 1011000);  // Trend unbekannt: 1 %, auf 1.000 aufgerundet
+assert.strictEqual(bidPrice({ mv: 1e6 }, -3, 0).amount, 1010000);        // fallender Wert senkt nicht unter +1 %
+assert.strictEqual(bidPrice({ mv: 1e6 }, 20, 5).amount, 1100000);        // Deckel 10 %
+assert.strictEqual(bidPrice({ mv: 1e6, price: 1500000 }, 0, 0).amount, 1500000); // nie unter dem geforderten Preis
 assert.deepStrictEqual(scorePlayers({ snapshots: [] }, {}, []), []);
 console.log("ok");

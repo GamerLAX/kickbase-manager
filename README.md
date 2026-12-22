@@ -38,6 +38,15 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt als Chips, welch
 - Ein Upload landet nur dann in einer Liga, wenn der gelesene Liga-Name genau zu einer bekannten Liga passt. Sonst kommt er in `pending`, und die Seite fragt nach.
 - Die Antwort schreibt die Seite in `data/answers.json`. Die Action `apply.yml` ordnet den Upload dann mit `inbox.py apply` zu.
 
+## Bietpreis (`score.js`, `bidPrice`)
+Jede Kaufempfehlung bekommt in jeder Liga einen Bietpreis:
+- Marktwert + 1 % Grundaufschlag
+- + die Hälfte des erwarteten Marktwertgewinns der nächsten 3 Tage
+- + 2 % je Creator-Kauftipp oder eigenem Tipp, höchstens 4 %
+- insgesamt höchstens 10 %, nie unter dem geforderten Preis, auf volle 1.000 € aufgerundet
+
+Die Prozentsätze sind geschätzt, nicht aus gewonnenen und verlorenen Geboten gelernt.
+
 ## Aufstellung und Budget-Rechner (`kader.js`)
 - **Erwartete Punkte** = Ø-Punkte × Status × Startelf-Chance × News.
 - **Aufstellung:** Aus 3-4-3, 3-5-2, 4-2-4, 4-3-3, 4-4-2, 4-5-1, 5-3-2 und 5-4-1 gewinnt die Formation mit den meisten erwarteten Punkten.
