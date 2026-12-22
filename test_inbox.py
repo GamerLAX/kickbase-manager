@@ -43,6 +43,18 @@ assert resolve(lg, "Buli 2027") == "Buli 2027" and resolve(lg, "Buli 2026") is N
 assert resolve(lg, "Liga 1") == "Liga 1" and resolve(lg, "Liga 11") == "Liga 11"
 assert resolve(lg, "Testliga…") is None and resolve(lg, "Serhou") is None and resolve(lg, "…") is None
 
+# zweites Video am selben Tag: Verkauftes und Abgelaufenes verschwindet, Details bleiben, gleiche Nachnamen bleiben getrennt
+from inbox import combine
+who = lambda ps: sorted((p["name"], p.get("team"), bool(p.get("own"))) for p in ps)
+old = [{"name": "Götze", "team": "SCP", "mv": 3, "own": True, "avg": 57}, {"name": "Laimer", "team": "FCB", "mv": 11, "own": True},
+       {"name": "Weg", "team": "HSV", "mv": 1}, {"name": "Neu", "team": "BVB", "mv": 2, "avg": 88, "seller": "kickbase", "status": "verletzt"}]
+got = combine(old, [{"name": "Götze", "team": "SCP", "mv": 3, "own": True}, {"name": "Neu", "team": "BVB", "mv": 2, "own": True}, {"name": "Götze", "team": "SGE", "mv": 2}])
+assert who(got) == [("Götze", "SCP", True), ("Götze", "SGE", False), ("Neu", "BVB", True)], got   # Laimer verkauft, "Weg" abgelaufen
+assert got[0]["avg"] == 57 and got[1]["avg"] == 88 and "avg" not in got[2]
+assert "seller" not in got[1] and "status" not in got[1]
+few = combine([{"name": f"S{i}", "mv": 1, "own": True} for i in range(10)], [{"name": "S1", "mv": 9, "own": True}])
+assert len(few) == 10 and next(p for p in few if p["name"] == "S1")["mv"] == 9   # nur ein Ausschnitt: ergänzen statt ersetzen
+
 # nur Gebote gezeigt -> Gebote ersetzt, Kader bleibt
 add_snaps(mk, [{"date": "2026-12-21", "league": "Sunday League", "bids": []}], "t2")
 assert mk["leagues"]["Sunday League"]["bids"] == [] and mk["leagues"]["Sunday League"]["snapshots"][0]["players"]
@@ -60,7 +72,7 @@ assert json.dumps(mk) == before
 c, d = mk["pending"][0]["id"], mk["pending"][1]["id"]
 mk["pending"].append({"id": "z", "league_read": None, "snapshot": day(None, "Z")})
 assert sorted(apply_answers(mk, {c: "Sunday League", d: "Neue Liga", "z": DISCARD, "weg": "Sunday League"})) == sorted([c, d, "z", "weg"])
-assert sorted(p["name"] for p in mk["leagues"]["Sunday League"]["snapshots"][0]["players"]) == ["A", "C"]
+assert [p["name"] for p in mk["leagues"]["Sunday League"]["snapshots"][0]["players"]] == ["C"]   # der zugeordnete Kader ersetzt den vom selben Tag
 assert mk["leagues"]["Neue Liga"]["snapshots"][0]["players"][0]["name"] == "D"
 assert mk["pending"] == []
 

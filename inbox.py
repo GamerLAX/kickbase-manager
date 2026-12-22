@@ -161,16 +161,37 @@ def place(market, snap, league):
         lg["bids"] = snap["bids"]
 
 
+def same_player(a, b):
+    """Gleicher Nachname reicht nicht (Götze/SGE und Götze/SCP); fehlt ein Verein, zählt der Name."""
+    return a["name"] == b["name"] and (not a.get("team") or not b.get("team") or a["team"] == b["team"])
+
+
+# Angaben, die ein kürzeres zweites Video am selben Tag oft nicht zeigt und die sich bis dahin nicht ändern
+STABLE = ("team", "pos", "avg", "points", "delta", "start")
+
+
+def combine(old, new):
+    """Zweites Video am selben Tag: Kader bzw. Markt werden ersetzt, damit Verkauftes und Abgelaufenes verschwindet.
+    Zeigt das neue Video nur einen kleinen Ausschnitt (weniger als die Hälfte), wird stattdessen ergänzt."""
+    def details(p):
+        prev = next((q for q in old if same_player(p, q)), {})
+        return {**{k: prev[k] for k in STABLE if k in prev}, **p}
+    out = [details(p) for p in new]
+    for own in (True, False):
+        before = [p for p in old if bool(p.get("own")) == own]
+        if 2 * sum(bool(p.get("own")) == own for p in new) < len(before):
+            out += [p for p in before if not any(same_player(p, q) for q in new)]
+    return out
+
+
 def merge(market, snap):
-    """Fügt den Tagesstand ein; gibt es den Tag schon, werden Spieler per Name ergänzt bzw. ersetzt."""
+    """Fügt den Tagesstand ein; gibt es den Tag schon, siehe combine()."""
     validate(snap)
     same = next((s for s in market["snapshots"] if s["date"] == snap["date"]), None)
     if same is None:
         market["snapshots"].append(snap)
     else:
-        players = {p["name"]: p for p in same["players"]}
-        players.update({p["name"]: p for p in snap["players"]})
-        same["players"] = list(players.values())
+        same["players"] = combine(same["players"], snap["players"])
         if snap.get("budget") is not None:
             same["budget"] = snap["budget"]
     market["snapshots"].sort(key=lambda s: s["date"])

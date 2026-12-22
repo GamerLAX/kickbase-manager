@@ -117,7 +117,7 @@ function scorePlayers(market, signals, tips, now = Date.now(), leagues = { marke
     const sig = [];
     let daily = null, estimated = false; // Marktwerttrend in % pro Tag, null = unbekannt
     const other = changeUntil(history[`${p.name}|${p.team}`], last.date);
-    const prev = base !== last && base.players.find((q) => q.name === p.name);
+    const prev = base !== last && base.players.find((q) => q.name === p.name && (!q.team || !p.team || q.team === p.team));
     if (prev) {
       const days = Math.round((lastT - Date.parse(base.date)) / DAY);
       const ch = ((p.mv - prev.mv) / prev.mv) * 100;
