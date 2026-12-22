@@ -1560,12 +1560,927 @@
    "bids": []
   },
   "Buli 2027": {
-   "snapshots": [],
-   "bids": []
+   "snapshots": [
+    {
+     "date": "2026-12-21",
+     "budget": 66395273,
+     "players": [
+      {
+       "name": "Blaswich",
+       "team": "B04",
+       "pos": "TW",
+       "mv": 500000,
+       "delta": 0,
+       "avg": 0,
+       "points": 0,
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "name": "Schwolow",
+       "team": "M05",
+       "pos": "TW",
+       "mv": 500000,
+       "delta": 0,
+       "points": 582,
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "name": "Wójcik",
+       "team": "SVW",
+       "pos": "ABW",
+       "mv": 2038856,
+       "delta": 249000,
+       "avg": 46,
+       "points": 322,
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "name": "van den Berg",
+       "team": "KOE",
+       "pos": "ABW",
+       "mv": 500000,
+       "delta": 0,
+       "avg": 0,
+       "points": 0,
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "name": "Darvich",
+       "team": "SVE",
+       "pos": "MF",
+       "mv": 506371,
+       "delta": 6000,
+       "avg": 26,
+       "points": 209,
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "name": "De Cat",
+       "team": "TSG",
+       "pos": "MF",
+       "mv": 500000,
+       "delta": 0,
+       "points": -11,
+       "status": "verletzt",
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "name": "Maza",
+       "team": "B04",
+       "pos": "MF",
+       "mv": 36455714,
+       "delta": 100000,
+       "points": 1989,
+       "status": "angeschlagen",
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Suzuki",
+       "team": "SCF",
+       "pos": "MF",
+       "mv": 22890381,
+       "delta": 115000,
+       "avg": 115,
+       "points": 1490,
+       "status": "fit",
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Danfa",
+       "team": "BMG",
+       "pos": "ANG",
+       "mv": 500000,
+       "points": -21,
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "name": "Kade",
+       "team": "FCA",
+       "pos": "ANG",
+       "mv": 17613405,
+       "delta": 111000,
+       "avg": 101,
+       "points": 1110,
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Sylla",
+       "team": "S04",
+       "pos": "ANG",
+       "mv": 3459689,
+       "points": 229,
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Güther",
+       "team": "FCU",
+       "pos": "MF",
+       "mv": 500000,
+       "avg": 0,
+       "points": 0,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Højlund",
+       "team": "SGE",
+       "pos": "MF",
+       "mv": 500000,
+       "avg": 17,
+       "start": "unsicher",
+       "own": false
+      },
+      {
+       "name": "Gyamerah",
+       "team": "SVE",
+       "pos": "ABW",
+       "mv": 1697640,
+       "avg": 33,
+       "points": 262,
+       "status": "angeschlagen",
+       "start": "unwahrscheinlich",
+       "own": false
+      },
+      {
+       "name": "Remberg",
+       "team": "HSV",
+       "pos": "MF",
+       "mv": 500000,
+       "avg": 43,
+       "points": 214,
+       "status": "verletzt",
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Nusa",
+       "team": "RBL",
+       "pos": "MF",
+       "mv": 36484751,
+       "avg": 168,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Moerstedt",
+       "team": "TSG",
+       "pos": "ANG",
+       "mv": 500000,
+       "avg": 16,
+       "points": 114,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Vozar",
+       "team": "S04",
+       "pos": "MF",
+       "mv": 500000,
+       "avg": 25,
+       "points": 50,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Kuruçay",
+       "team": "S04",
+       "pos": "ABW",
+       "mv": 10170743,
+       "avg": 80,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Fellhauer",
+       "team": "FCA",
+       "pos": "MF",
+       "mv": 11450114,
+       "avg": 76,
+       "points": 1067,
+       "start": "unsicher",
+       "own": false
+      },
+      {
+       "name": "Friedl",
+       "team": "SVW",
+       "pos": "ABW",
+       "mv": 15597859,
+       "avg": 99,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Lippmann",
+       "team": "SCP",
+       "pos": "ABW",
+       "mv": 500000,
+       "avg": 5,
+       "points": 27,
+       "start": "unwahrscheinlich",
+       "own": false
+      },
+      {
+       "name": "Maloney",
+       "team": "M05",
+       "pos": "MF",
+       "mv": 500000,
+       "avg": 16,
+       "points": 97,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Schmetgens",
+       "team": "SVW",
+       "pos": "ABW",
+       "mv": 4672527,
+       "avg": 45,
+       "points": 534,
+       "start": "unsicher",
+       "own": false
+      },
+      {
+       "name": "Jaquez",
+       "team": "VfB",
+       "pos": "ABW",
+       "mv": 7249461,
+       "avg": 92,
+       "points": 550,
+       "start": "unsicher",
+       "own": false
+      },
+      {
+       "name": "Díaz",
+       "team": "FCB",
+       "pos": "ANG",
+       "mv": 45066230,
+       "avg": 155,
+       "points": 1546,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Røssing-Lelesiit",
+       "team": "HSV",
+       "pos": "ANG",
+       "mv": 4652525,
+       "avg": 42,
+       "points": 380,
+       "start": "unsicher",
+       "own": false
+      },
+      {
+       "name": "Uno",
+       "team": "BMG",
+       "pos": "MF",
+       "mv": 4440596,
+       "avg": 41,
+       "start": "wahrscheinlich",
+       "own": false
+      },
+      {
+       "name": "Diaby",
+       "team": "B04",
+       "pos": "ANG",
+       "mv": 20452441,
+       "avg": 97,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Burke",
+       "team": "FCU",
+       "pos": "ANG",
+       "mv": 1808156,
+       "avg": 11,
+       "points": 102,
+       "start": "unsicher",
+       "own": false
+      },
+      {
+       "name": "Prömel",
+       "team": "VfB",
+       "pos": "MF",
+       "mv": 12174800,
+       "avg": 76,
+       "points": 1059,
+       "start": "unsicher",
+       "own": false
+      },
+      {
+       "name": "Hranác",
+       "team": "TSG",
+       "pos": "ABW",
+       "mv": 3499456,
+       "avg": 46,
+       "points": 321,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Schlotterbeck",
+       "team": "BVB",
+       "pos": "ABW",
+       "mv": 33872326,
+       "avg": 141,
+       "points": 1691,
+       "start": "sicher",
+       "own": false
+      }
+     ]
+    }
+   ],
+   "bids": [
+    {
+     "name": "Højlund",
+     "amount": 550000,
+     "expires_at": "2026-12-22T21:43:45"
+    },
+    {
+     "name": "Nusa",
+     "amount": 38000000,
+     "expires_at": "2026-12-23T04:57:45"
+    },
+    {
+     "name": "Kuruçay",
+     "amount": 10170743,
+     "expires_at": "2026-12-23T08:57:45"
+    },
+    {
+     "name": "Friedl",
+     "amount": 15597859,
+     "expires_at": "2026-12-23T09:57:45"
+    },
+    {
+     "name": "Uno",
+     "amount": 4440596,
+     "expires_at": "2026-12-23T23:57:45"
+    },
+    {
+     "name": "Diaby",
+     "amount": 22222222,
+     "expires_at": "2026-12-24T01:57:45"
+    }
+   ]
   },
   "Serhou Guirassiuuuuuuuuuu Liga": {
-   "snapshots": [],
-   "bids": []
+   "snapshots": [
+    {
+     "date": "2026-12-21",
+     "budget": 90841337,
+     "players": [
+      {
+       "name": "Santos",
+       "team": "SGE",
+       "pos": "TW",
+       "mv": 515619,
+       "delta": 15000,
+       "avg": 35,
+       "points": 35,
+       "status": "fit",
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "name": "Assignon",
+       "team": "VfB",
+       "pos": "ABW",
+       "mv": 2057985,
+       "delta": 196000,
+       "avg": 46,
+       "points": 182,
+       "status": "fit",
+       "start": "unsicher",
+       "own": true
+      },
+      {
+       "name": "Gruber",
+       "team": "M05",
+       "pos": "ABW",
+       "mv": 12207905,
+       "delta": 32000,
+       "avg": 96,
+       "points": 955,
+       "status": "fit",
+       "start": "unsicher",
+       "own": true
+      },
+      {
+       "name": "Götze",
+       "team": "SCP",
+       "pos": "ABW",
+       "mv": 3128888,
+       "delta": 23000,
+       "avg": 57,
+       "points": 515,
+       "status": "fit",
+       "start": "wahrscheinlich",
+       "own": true
+      },
+      {
+       "name": "Hübers",
+       "team": "KOE",
+       "pos": "ABW",
+       "mv": 500000,
+       "delta": 0,
+       "avg": 0,
+       "points": 0,
+       "status": "aufbautraining",
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "name": "Juranović",
+       "team": "FCU",
+       "pos": "ABW",
+       "mv": 500000,
+       "delta": 0,
+       "avg": 100,
+       "points": 300,
+       "status": "verletzt",
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "name": "Laimer",
+       "team": "FCB",
+       "pos": "ABW",
+       "mv": 11311602,
+       "delta": -245000,
+       "avg": 125,
+       "points": 996,
+       "status": "verletzt",
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "name": "Medina",
+       "team": "B04",
+       "pos": "ABW",
+       "mv": 10495779,
+       "delta": 152000,
+       "avg": 91,
+       "points": 1000,
+       "status": "fit",
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Avdullahu",
+       "team": "TSG",
+       "pos": "MF",
+       "mv": 13056134,
+       "delta": 50000,
+       "avg": 84,
+       "points": 1177,
+       "status": "fit",
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Castro-Montes",
+       "team": "KOE",
+       "pos": "MF",
+       "mv": 500000,
+       "delta": 0,
+       "points": 333,
+       "status": "aufbautraining",
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "name": "Nusa",
+       "team": "RBL",
+       "pos": "MF",
+       "mv": 36484751,
+       "delta": 113000,
+       "avg": 168,
+       "points": 2352,
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "name": "Schnellbacher",
+       "team": "SVE",
+       "pos": "ANG",
+       "mv": 500000,
+       "delta": 0,
+       "points": 37,
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "name": "Nicolas",
+       "team": "BMG",
+       "pos": "TW",
+       "mv": 2833278,
+       "avg": 92,
+       "points": 642,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Bornauw",
+       "team": "HSV",
+       "pos": "ABW",
+       "mv": 12132021,
+       "avg": 92,
+       "points": 1016,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Sosa",
+       "team": "KOE",
+       "pos": "ABW",
+       "mv": 15502827,
+       "avg": 107,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Sylla",
+       "team": "S04",
+       "pos": "ANG",
+       "mv": 3459689,
+       "avg": 25,
+       "points": 229,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Wolf",
+       "team": "FCA",
+       "pos": "MF",
+       "mv": 10841993,
+       "avg": 99,
+       "points": 1186,
+       "start": "unsicher",
+       "own": false
+      },
+      {
+       "name": "Bensebaini",
+       "team": "BVB",
+       "pos": "ABW",
+       "mv": 6496780,
+       "avg": 82,
+       "points": 654,
+       "status": "angeschlagen",
+       "start": "unsicher",
+       "own": false
+      },
+      {
+       "name": "Kleindienst",
+       "team": "BMG",
+       "pos": "ANG",
+       "mv": 6856426,
+       "avg": 27,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Eggestein",
+       "team": "SCF",
+       "pos": "MF",
+       "mv": 25688167,
+       "avg": 113,
+       "points": 1585,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Atubolu",
+       "team": "SGE",
+       "pos": "TW",
+       "mv": 15817408,
+       "avg": 106,
+       "points": 1379,
+       "status": "angeschlagen",
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Uduokhai",
+       "team": "FCU",
+       "pos": "ABW",
+       "mv": 1036064,
+       "avg": 68,
+       "points": 410,
+       "status": "angeschlagen",
+       "start": "unwahrscheinlich",
+       "own": false
+      },
+      {
+       "name": "Götze",
+       "team": "SGE",
+       "pos": "MF",
+       "mv": 2516952,
+       "avg": 44,
+       "points": 396,
+       "status": "angeschlagen",
+       "start": "unsicher",
+       "own": false
+      },
+      {
+       "name": "Asllani",
+       "team": "TSG",
+       "pos": "ANG",
+       "mv": 18208719,
+       "avg": 105,
+       "points": 1263,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Awortwie-Grant",
+       "team": "SCP",
+       "pos": "ABW",
+       "mv": 500000,
+       "avg": 0,
+       "points": 0,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Okon-Engstler",
+       "team": "KOE",
+       "pos": "MF",
+       "mv": 4882009,
+       "avg": 52,
+       "points": 627,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Kuruçay",
+       "team": "S04",
+       "pos": "ABW",
+       "mv": 10170743,
+       "avg": 80,
+       "points": 1126,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Sticker",
+       "team": "SCP",
+       "pos": "ABW",
+       "mv": 500000,
+       "avg": 25,
+       "points": 199,
+       "start": "unwahrscheinlich",
+       "own": false
+      },
+      {
+       "name": "Baumgartner",
+       "team": "RBL",
+       "pos": "MF",
+       "mv": 17564564,
+       "avg": 105,
+       "start": "wahrscheinlich",
+       "own": false
+      },
+      {
+       "name": "Hein",
+       "team": "SVW",
+       "pos": "TW",
+       "mv": 15926191,
+       "avg": 116,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Gendrey",
+       "team": "TSG",
+       "pos": "ABW",
+       "mv": 500000,
+       "avg": 20,
+       "points": 40,
+       "status": "verletzt",
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Guirassy",
+       "team": "BVB",
+       "pos": "ANG",
+       "mv": 35846295,
+       "avg": 109,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Aséko",
+       "team": "SGE",
+       "pos": "MF",
+       "mv": 4080777,
+       "avg": 54,
+       "points": 651,
+       "start": "unsicher",
+       "own": false
+      },
+      {
+       "name": "Müller",
+       "team": "SCF",
+       "pos": "TW",
+       "mv": 500000,
+       "avg": 0,
+       "points": 0,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Bredlow",
+       "team": "VfB",
+       "pos": "TW",
+       "mv": 860228,
+       "avg": 84,
+       "points": 418,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Bell",
+       "team": "M05",
+       "pos": "ABW",
+       "mv": 500000,
+       "avg": 0,
+       "points": 0,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Friedrich",
+       "team": "FCU",
+       "pos": "ABW",
+       "mv": 2703297,
+       "avg": 60,
+       "points": 360,
+       "start": "unsicher",
+       "own": false
+      },
+      {
+       "name": "Hendriks",
+       "team": "VfB",
+       "pos": "ABW",
+       "mv": 7885686,
+       "avg": 82,
+       "points": 907,
+       "status": "verletzt",
+       "start": "unsicher",
+       "own": false
+      },
+      {
+       "name": "Hoffmeier",
+       "team": "SCP",
+       "pos": "ABW",
+       "mv": 500000,
+       "avg": 0,
+       "points": 0,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Møller Wolfe",
+       "team": "HSV",
+       "pos": "ABW",
+       "mv": 6865144,
+       "avg": 54,
+       "points": 706,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Pieper",
+       "team": "SVW",
+       "pos": "ABW",
+       "mv": 20059493,
+       "avg": 100,
+       "points": 1393,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "van den Berg",
+       "team": "KOE",
+       "pos": "ABW",
+       "mv": 500000,
+       "avg": 0,
+       "points": 0,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Banzuzi",
+       "team": "RBL",
+       "pos": "MF",
+       "mv": 13790352,
+       "avg": 91,
+       "points": 1177,
+       "start": "wahrscheinlich",
+       "own": false
+      },
+      {
+       "name": "Condé",
+       "team": "SVE",
+       "pos": "MF",
+       "mv": 500000,
+       "avg": 15,
+       "points": 92,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Grønbæk",
+       "team": "HSV",
+       "pos": "MF",
+       "mv": 14795009,
+       "avg": 92,
+       "points": 1191,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Güther",
+       "team": "FCU",
+       "pos": "MF",
+       "mv": 500000,
+       "avg": 0,
+       "points": 0,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Tella",
+       "team": "B04",
+       "pos": "MF",
+       "mv": 7154847,
+       "avg": 88,
+       "points": 704,
+       "start": "ausgeschlossen",
+       "own": false
+      },
+      {
+       "name": "Moreira",
+       "team": "B04",
+       "pos": "ANG",
+       "mv": 21956235,
+       "avg": 121,
+       "points": 1700,
+       "start": "sicher",
+       "own": false
+      },
+      {
+       "name": "Zeitler",
+       "team": "SCP",
+       "pos": "ANG",
+       "mv": 1505005,
+       "avg": 68,
+       "points": 407,
+       "start": "unsicher",
+       "own": false
+      }
+     ]
+    }
+   ],
+   "bids": [
+    {
+     "name": "Sosa",
+     "amount": 16321999,
+     "expires_at": "2026-12-23T00:01:00"
+    },
+    {
+     "name": "Kleindienst",
+     "amount": 9000000,
+     "expires_at": "2026-12-23T03:58:00"
+    },
+    {
+     "name": "Baumgartner",
+     "amount": 18999999,
+     "expires_at": "2026-12-23T17:58:00"
+    },
+    {
+     "name": "Hein",
+     "amount": 15926191,
+     "expires_at": "2026-12-23T21:58:00"
+    },
+    {
+     "name": "Guirassy",
+     "amount": 36322199,
+     "expires_at": "2026-12-24T01:58:00"
+    }
+   ]
   }
  },
  "pending": []
