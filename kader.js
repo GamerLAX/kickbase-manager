@@ -3,6 +3,8 @@ const FORMATIONS = [[3, 4, 3], [3, 5, 2], [4, 2, 4], [4, 3, 3], [4, 4, 2], [4, 5
 const STATUS_F = { fit: 1, angeschlagen: 0.7, fraglich: 0.5, aufbautraining: 0.3, verletzt: 0, gesperrt: 0 };
 const START_F = { sicher: 1, wahrscheinlich: 0.8, unsicher: 0.5, unwahrscheinlich: 0.2, ausgeschlossen: 0 };
 const MAX_SELL = 4;
+// Kaderbegrenzung laut Kickbase-Ligaeinstellungen. shortcut: gilt für alle Ligen gleich; pro Liga auslesen, falls eine abweicht
+const SQUAD_LIMIT = 16;
 const r1 = (x) => Math.round(x * 10) / 10;
 const dec = (x) => String(x).replace(".", ",");
 const signedPct = (x) => (x > 0 ? "+" : "") + x.toFixed(1).replace(".", ",") + " %";
@@ -37,37 +39,47 @@ function expectedPoints(squad, signals = {}) {
   });
 }
 
-// Beste Formation: die mit den meisten erwarteten Punkten; leere Plätze zählen 0.
+// Einsatzfähig = spielt voraussichtlich: nicht verletzt/gesperrt/ausgeschlossen (dann exp 0) und nicht "unwahrscheinlich"
+const isReady = (p) => p.exp > 0 && p.start !== "unwahrscheinlich";
+
+// Beste Formation: zuerst möglichst viele einsatzfähige Spieler, dann die meisten erwarteten Punkte. Wer nicht spielt,
+// füllt nur auf. gaps = Plätze ohne einsatzfähigen Spieler, need = auf welchen Positionen sie fehlen.
 function bestLineup(players) {
-  const by = (pos) => players.filter((p) => p.pos === pos).sort((a, b) => b.exp - a.exp);
+  const by = (pos) => players.filter((p) => p.pos === pos).sort((a, b) => isReady(b) - isReady(a) || b.exp - a.exp);
   const [tw, abw, mf, ang] = ["TW", "ABW", "MF", "ANG"].map(by);
   let best = null;
   for (const [d, m, f] of FORMATIONS) {
     const start = [...tw.slice(0, 1), ...abw.slice(0, d), ...mf.slice(0, m), ...ang.slice(0, f)];
     const total = r1(start.reduce((a, p) => a + p.exp, 0));
     const missing = 11 - start.length;
-    if (!best || total > best.total || (total === best.total && missing < best.missing))
-      best = { formation: `${d}-${m}-${f}`, start, total, missing };
+    const ready = start.filter(isReady), gaps = 11 - ready.length;
+    const need = Object.fromEntries([["TW", 1], ["ABW", d], ["MF", m], ["ANG", f]]
+      .map(([pos, n]) => [pos, n - ready.filter((p) => p.pos === pos).length]).filter(([, n]) => n > 0));
+    if (!best || gaps < best.gaps || (gaps === best.gaps && (total > best.total || (total === best.total && missing < best.missing))))
+      best = { formation: `${d}-${m}-${f}`, start, total, missing, gaps, need };
   }
   const inStart = new Set(best.start);
   return { ...best, bench: players.filter((p) => !inStart.has(p)) };
 }
 
 // Verkaufsrechner: kleinste Kombination aus bis zu 4 Spielern, die das Budget auf >= 0 bringt,
-// mit möglichst wenig Verlust an erwarteten Startelf-Punkten, danach mit möglichst wenig Überschuss.
+// ohne eine Lücke in die Startelf zu reißen, dann mit möglichst wenig Verlust an erwarteten Startelf-Punkten,
+// danach mit möglichst wenig Überschuss.
 // Verkauf an Kickbase bringt genau den Marktwert.
-function sellPlan(squad, budget, bidSum) {
+// extra = Spieler, die mitspielen, aber nicht verkauft werden können (gewonnene Gebote, geplante Käufe).
+function sellPlan(squad, budget, bidSum, extra = []) {
   const saldo = budget - bidSum;
   const need = Math.max(0, -saldo);
-  const base = bestLineup(squad);
+  const base = bestLineup([...squad, ...extra]);
   if (!need) return { saldo, need, sells: [], proceeds: 0, after: saldo, loss: 0, lineup: base };
   let best = null;
   const chosen = [];
   const search = (from, sum) => {
     if (chosen.length && sum >= need) {
-      const lineup = bestLineup(squad.filter((p) => !chosen.includes(p)));
+      const lineup = bestLineup([...squad.filter((p) => !chosen.includes(p)), ...extra]);
       const loss = r1(base.total - lineup.total);
-      if (!best || loss < best.loss || (loss === best.loss && sum < best.proceeds))
+      const g = lineup.gaps;
+      if (!best || g < best.lineup.gaps || (g === best.lineup.gaps && (loss < best.loss || (loss === best.loss && sum < best.proceeds))))
         best = { sells: [...chosen], proceeds: sum, loss, lineup };
       return; // noch mehr verkaufen bringt nur mehr Verlust
     }
@@ -83,6 +95,57 @@ function sellPlan(squad, budget, bidSum) {
   return { saldo, need, ...best, after: saldo + best.proceeds };
 }
 
+// Plan für eine volle Startelf: Was fehlt jetzt, was fehlt nach gewonnenen Geboten, und wen dafür noch kaufen?
+// picks = alle Kaufkandidaten nach Score sortiert, free = Kontostand minus Gebote.
+function elevenPlan(own, bidPlayers, picks, free) {
+  const team = [...own, ...bidPlayers], buys = [];
+  const now = bestLineup(own), withBids = bestLineup(team);
+  let lu = withBids, money = free;
+  while (lu.gaps > 0) {
+    const fits = picks.filter((p) => !buys.includes(p) && isReady(p) && bestLineup([...team, p]).gaps < lu.gaps);
+    if (!fits.length) break;
+    const byPrice = [...fits].sort((a, b) => a.bid.amount - b.bid.amount);
+    // Geld für die restlichen Lücken zurücklegen, damit der erste Kauf nicht alles aufbraucht
+    const payable = fits.filter((p) => p.bid.amount <= money - (lu.gaps - 1) * byPrice[0].bid.amount);
+    // Reicht das Geld nicht: der günstigste, der noch ordentlich punktet
+    const next = payable[0] || byPrice.find((p) => p.exp >= 30) || byPrice[0];
+    buys.push(next); team.push(next); money -= next.bid.amount;
+    lu = bestLineup(team);
+  }
+  return { now, withBids, buys, cost: free - money, after: money, gaps: lu.gaps, need: lu.need };
+}
+
+// Startklar zum Spieltag: volle Startelf UND Konto nicht im Minus. Probiert durch, welche Gebote man behält, füllt Lücken
+// mit Käufen und gleicht ein Minus mit Verkäufen aus. Es gewinnt: wenigste Lücken, dann wenigste
+// zurückgezogene Gebote (die hat der Nutzer bewusst abgegeben), dann meiste Punkte, dann meistes Geld.
+// bids = [{ name, amount, player }], player fehlt, wenn der Spieler nicht im erfassten Markt steht (Gebot bleibt dann).
+// shortcut: höchstens die 7 teuersten Gebote werden variiert (128 Fälle), damit die Seite schnell bleibt
+function matchdayPlan(own, bids, picks, budget) {
+  const flexible = bids.filter((b) => b.player).sort((a, b) => b.amount - a.amount).slice(0, 7);
+  const fixed = bids.filter((b) => !flexible.includes(b));
+  let best = null;
+  for (let mask = 0; mask < 1 << flexible.length; mask++) {
+    const keep = [...fixed, ...flexible.filter((_, i) => mask & (1 << i))];
+    const won = keep.filter((b) => b.player).map((b) => b.player);
+    const fill = elevenPlan(own, won, picks, budget - keep.reduce((a, b) => a + b.amount, 0));
+    const sale = sellPlan(own, fill.after, 0, [...won, ...fill.buys]);
+    if (!sale.sells) continue; // Minus nicht ausgleichbar
+    const { gaps, total, need } = sale.lineup;
+    const drop = flexible.filter((b) => !keep.includes(b));
+    const rank = [gaps, drop.length, -total, -sale.after];
+    const diff = best ? rank.findIndex((x, i) => x !== best.rank[i]) : 0;
+    if (!best || (diff >= 0 && rank[diff] < best.rank[diff]))
+      best = { rank, keep, drop, buys: fill.buys, sells: sale.sells, after: sale.after, gaps, need, total,
+        formation: sale.lineup.formation };
+  }
+  if (best) {  // zu großer Kader: die günstigsten Spieler, die ohnehin nicht spielen, vorher aussortieren
+    const over = own.length - best.sells.length + best.keep.length + best.buys.length - Math.max(SQUAD_LIMIT, own.length);
+    best.trim = own.filter((p) => !isReady(p) && !best.sells.includes(p)).sort((a, b) => a.mv - b.mv).slice(0, Math.max(0, over));
+    best.after += best.trim.reduce((a, p) => a + p.mv, 0);
+  }
+  return { now: bestLineup(own), best };
+}
+
 // Kaufempfehlungen: immer die n sinnvollsten Marktspieler einer Liga. Zum Markt-Score aus score.js (Trend, Status, News,
 // Creator, Tipps) kommen Punkte für die eigene Startelf, Preis-Leistung, Gegner und freies Geld, jeweils als Chip sichtbar.
 // Ausgeschlossen: verletzt, gesperrt, spielt nicht, ohne erwartete Punkte, oder du bietest schon.
@@ -91,7 +154,7 @@ function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
   const played = (signals.phase?.next_matchday || 1) - 1;
   const bidding = new Set((league.bids || []).filter((b) => !b.expires_at || Date.parse(b.expires_at) > now).map((b) => b.name));
   const all = expectedPoints(players, signals);
-  const own = all.filter((p) => p.own), before = bestLineup(own).total;
+  const own = all.filter((p) => p.own), current = bestLineup(own), before = current.total;
   const usual = pointsPerRoot(all) || 0;
   const limit = (x, m) => Math.max(-m, Math.min(m, Math.round(x)));
   const picks = [];
@@ -105,7 +168,10 @@ function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
     }
     if (exp <= 0) continue;
     const extra = [];
-    const gain = r1(bestLineup([...own, { ...p, exp }]).total - before);
+    const after = bestLineup([...own, { ...p, exp }]);
+    const gain = r1(after.total - before);
+    if (after.gaps < current.gaps) extra.push({ label: `füllt Startelf-Lücke (${p.pos})`, pts: 25,
+      why: `Dir fehlen ${current.gaps} einsatzfähige Spieler für eine volle Startelf, er schließt eine Lücke.` });
     if (gain > 0) extra.push({ label: `Startelf +${dec(gain)} P`, pts: Math.min(30, Math.round(gain * 0.3)),
       why: `Verstärkt deine Startelf um ${dec(gain)} erwartete Punkte (${dec(exp)} P: ${why.join(", ")}).` });
     const normal = r1(usual * Math.sqrt(p.mv / 1e6));
@@ -130,4 +196,4 @@ function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
   return picks.sort((a, b) => b.score - a.score).slice(0, n);
 }
 
-if (typeof module !== "undefined") module.exports = { expectedPoints, bestLineup, sellPlan, buyPicks, FORMATIONS };
+if (typeof module !== "undefined") module.exports = { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, FORMATIONS };

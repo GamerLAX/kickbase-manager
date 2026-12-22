@@ -1,6 +1,6 @@
 // Selbsttest für kader.js: node test_kader.js
 const assert = require("node:assert");
-const { expectedPoints, bestLineup, sellPlan, buyPicks } = require("./kader.js");
+const { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan } = require("./kader.js");
 
 const P = (name, pos, avg, mv, extra = {}) => ({ name, pos, avg, mv: mv * 1e6, own: true, ...extra });
 const squad = [
@@ -53,6 +53,16 @@ assert.strictEqual(sellPlan(pts, -500e6, 0).sells, null);
 const est = expectedPoints([P("R", "MF", 60, 4), P("T", "MF", null, 16)]);
 assert.strictEqual(est[1].exp, 120);
 
+// Startelf: Verletzte und Unwahrscheinliche zählen nicht als einsatzfähig, die Lücke wird mit Position genannt
+const hurt = expectedPoints(squad.map((p) => (["TW1", "TW2"].includes(p.name) ? { ...p, status: "verletzt" } : p.name === "M1" ? { ...p, start: "unwahrscheinlich" } : p)));
+const hl = bestLineup(hurt);
+assert.strictEqual(lu.gaps, 0); assert.strictEqual(hl.gaps, 1); assert.deepStrictEqual(hl.need, { TW: 1 });
+assert.strictEqual(hl.start.length, 11);                                       // Verletzter füllt nur auf
+// Verkaufen reißt keine Lücke, solange es anders geht: der einzige fitte TW bleibt, auch wenn er am wenigsten punktet
+const thin = expectedPoints([P("T", "TW", 5, 9), ...squad.filter((p) => p.pos !== "TW")]);
+const safe = sellPlan(thin, -9e6, 0);
+assert.ok(safe.lineup.gaps === 0 && !safe.sells.some((p) => p.name === "T") && safe.after >= 0, safe.sells.map((p) => p.name));
+
 // Kaufempfehlungen: immer welche, nach Nutzen für den Kader, Gegner und Geld
 const M = (name, pos, avg, mv, extra = {}) => ({ name, pos, avg, mv: mv * 1e6, score: 0, signals: [], start: "sicher",
   bid: { amount: mv * 1e6 }, ...extra });
@@ -79,4 +89,30 @@ assert.deepStrictEqual(names(b), ["Alt"]);                                     /
 b = pick([M("Ersatz", "TW", 84, 1, { start: null, points: 420 })]);            // 5 von 14 Einsätzen
 assert.strictEqual(b[0].exp, 30);
 assert.strictEqual(pick([1, 2, 3, 4, 5, 6, 7].map((i) => M("P" + i, "MF", 50 + i, 5))).length, 5);
+
+// Plan zur vollen Startelf: laufende Gebote zuerst, dann passende Käufe im Rahmen des Geldes
+const cand = (name, pos, exp, bid, extra = {}) => ({ name, pos, exp, bid: { amount: bid * 1e6 }, ...extra });
+const small = pts.filter((p) => !["TW1", "TW2", "A1", "A2"].includes(p.name));   // es fehlen TW und Abwehr
+assert.deepStrictEqual([bestLineup(small).gaps, bestLineup(small).need], [2, { TW: 1, ABW: 1 }]);
+let ep = elevenPlan(small, [cand("Gebot", "ABW", 50, 1)], [cand("TWteuer", "TW", 100, 20), cand("TWok", "TW", 60, 4), cand("MF", "MF", 200, 1)], 5e6);
+assert.deepStrictEqual([ep.now.gaps, ep.withBids.gaps, names(ep.buys), ep.gaps, ep.after], [2, 1, ["TWok"], 0, 1e6]);
+ep = elevenPlan(small, [], [cand("TWa", "TW", 90, 6), cand("TWb", "TW", 60, 2), cand("ABWa", "ABW", 80, 4)], 7e6);
+assert.deepStrictEqual([names(ep.buys).sort(), ep.gaps, ep.after], [["ABWa", "TWb"], 0, 1e6]);  // Rücklage: beide Lücken bezahlbar
+ep = elevenPlan(small, [], [cand("TWx", "TW", 40, 3), cand("Unw", "ABW", 90, 1, { start: "unwahrscheinlich" })], -1e6);
+assert.deepStrictEqual([names(ep.buys), ep.gaps, ep.need, ep.after], [["TWx"], 1, { ABW: 1 }, -4e6]);  // Minus und Restlücke werden gemeldet
+// Startklar: volle Elf und Konto >= 0 zugleich; unnötiges teures Gebot wird zurückgezogen statt einen Starter zu verkaufen
+const bid = (name, pos, exp, mio) => ({ name, amount: mio * 1e6, player: { name, pos, exp, mv: mio * 1e6 } });
+let md = matchdayPlan(small, [bid("TWgeb", "TW", 60, 4), bid("Luxus", "MF", 95, 40)], [cand("ABWa", "ABW", 80, 4)], 9e6).best;
+assert.deepStrictEqual([names(md.keep), names(md.drop), names(md.buys), names(md.sells), md.gaps, md.after], [["TWgeb"], ["Luxus"], ["ABWa"], [], 0, 1e6]);
+md = matchdayPlan(small, [bid("TWgeb", "TW", 10, 4), bid("ABWgeb", "ABW", 10, 4)], [cand("TWb", "TW", 90, 1), cand("ABWb", "ABW", 90, 1)], 9e6).best;
+assert.deepStrictEqual([names(md.keep).sort(), names(md.drop), names(md.buys)], [["ABWgeb", "TWgeb"], [], []]);  // Gebote bleiben, wenn die Elf damit voll ist
+md = matchdayPlan(small, [], [], 1e6);
+assert.ok(md.now.gaps === 2 && md.best.gaps === 2 && md.best.after >= 0 && md.best.need.TW === 1);   // Markt gibt nichts her: ehrlich melden
+assert.strictEqual(matchdayPlan(small, [], [], -900e6).best, null);
+// 16er-Grenze: 9 + 6 unbrauchbare + 2 Gebote = 17, also den günstigsten Unbrauchbaren aussortieren
+const dead = [1, 2, 3, 4, 5, 6].map((i) => ({ name: "D" + i, pos: "MF", exp: 0, mv: i * 1e5 }));
+md = matchdayPlan([...small, ...dead], [bid("TWgeb", "TW", 60, 4), bid("ABWgeb", "ABW", 60, 4)], [], 9e6).best;
+assert.deepStrictEqual([names(md.trim), md.gaps, md.after], [["D1"], 0, 1.1e6]);
+b = pick([M("Schließt", "TW", 60, 5)]);
+assert.ok(!b[0].signals.some((x) => x.label.startsWith("füllt")));              // volle Elf: kein Lücken-Bonus
 console.log("ok");

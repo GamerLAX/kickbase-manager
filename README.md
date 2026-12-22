@@ -40,6 +40,14 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt als Chips, welch
 - Ein Upload landet nur dann in einer Liga, wenn der gelesene Liga-Name genau zu einer bekannten Liga passt. Sonst kommt er in `pending`, und die Seite fragt nach.
 - Die Antwort schreibt die Seite in `data/answers.json`. Die Action `apply.yml` ordnet den Upload dann mit `inbox.py apply` zu.
 
+## Startklar zum Spieltag (`kader.js`, `matchdayPlan`)
+Ziel ist beides zugleich: 11 einsatzfähige Spieler in einer erlaubten Formation und ein Konto von mindestens 0 €.
+- Einsatzfähig heißt: nicht verletzt, gesperrt oder ausgeschlossen, und die Startelf-Chance ist nicht „unwahrscheinlich“.
+- Der Plan sagt, welche Gebote du behältst oder zurückziehst, wen du zusätzlich kaufst und wen du verkaufst (höchstens 4).
+- Wächst der Kader über 16 Spieler, nennt der Plan Spieler zum Aussortieren, die ohnehin nicht spielen.
+- Reihenfolge: wenigste Lücken, dann möglichst viele deiner Gebote behalten, dann meiste Punkte, dann meistes Geld.
+- Kaufempfehlungen, die eine Lücke schließen, bekommen +25. Der Budget-Rechner verkauft niemanden aus einer vollen Elf, solange es anders geht.
+
 ## Kaufempfehlungen (`kader.js`, `buyPicks`)
 Jede Liga zeigt immer die 5 sinnvollsten Spieler ihres erfassten Transfermarkts. Der Score ist die Summe aus:
 - Markt-Score: Marktwerttrend, Status, News, Creator, eigene Tipps

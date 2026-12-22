@@ -87,6 +87,11 @@
   <div id="banners"></div>
 
   <section class="card" style="margin-top:12px">
+    <h2>🎯 Startklar zum Spieltag</h2>
+    <div id="ready"></div>
+  </section>
+
+  <section class="card" style="margin-top:12px">
     <h2>⚽ Mein Kader – Aufstellung <span class="meta" id="lineupHead"></span></h2>
     <div id="lineup"></div>
   </section>
@@ -189,6 +194,7 @@ function card(p) {
     ${p.bid ? `<div class="bid">Biete <b>${eur(p.bid.amount)}</b> <span class="meta">(${pct(p.bid.pct)} zum Marktwert)${p.tooExpensive ? ' · <span class="neg">mehr als dein freies Geld</span>' : ""}</span></div>
       <div class="meta">Anbieter: ${{ manager: "<b>👤 Mitmanager</b>", kickbase: "Kickbase" }[p.seller] || "noch nicht erfasst, kommt mit dem nächsten Video"}</div>
       <div class="meta">${dec(p.exp)} erwartete Punkte${p.next.length ? ` · nächste Gegner: ${esc(p.next.map((g) => `${g.opp} (${g.home ? "H" : "A"})`).join(", "))}` : ""}</div>` : ""}
+    ${p.needed ? '<div class="meta neg"><b>Erst verkaufen, wenn Ersatz da ist:</b> sonst fehlt dir ein Startelf-Spieler.</div>' : ""}
     <div class="chips">${chips || '<span class="meta">keine Signale</span>'}</div>${detail}</div>`;
 }
 
@@ -224,7 +230,7 @@ function renderLineup(exp, lu) {
     return `<div class="line">${slots.join("")}</div>`;
   };
   document.getElementById("lineup").innerHTML = `
-    <p><b>Formation ${lu.formation}</b> · zusammen ${dec(lu.total)} erwartete Punkte${lu.missing ? ` · <span class="neg">${lu.missing} Platz/Plätze leer</span>` : ""}</p>
+    <p><b>Formation ${lu.formation}</b> · zusammen ${dec(lu.total)} erwartete Punkte${lu.gaps ? ` · <span class="neg">${lu.gaps} ohne einsatzfähigen Spieler</span>` : ""}</p>
     <div class="pitch">${line("ANG", f)}${line("MF", m)}${line("ABW", d)}${line("TW", 1)}</div>
     <div class="bench">${byPos(lu.bench).map((p) => `<div class="bp">${token(p)}<div class="why">Ø ${p.avg ?? "–"} · ${esc(p.team || p.pos || "")}</div></div>`).join("")
       || '<span class="why">Bank leer</span>'}</div>
@@ -234,7 +240,7 @@ function renderLineup(exp, lu) {
       <table style="margin-top:10px">${head("Bank")}${byPos(lu.bench).map(row).join("") || '<tr><td colspan="4" class="why">niemand</td></tr>'}</table>
     </details>
     <p class="meta">Erwartete Punkte = Ø-Punkte × Status × Startelf-Chance × News. Aus den Formationen 3-4-3, 3-5-2, 4-2-4, 4-3-3,
-      4-4-2, 4-5-1, 5-3-2 und 5-4-1 gewinnt die mit den meisten erwarteten Punkten.</p>`;
+      4-4-2, 4-5-1, 5-3-2 und 5-4-1 gewinnt die mit den meisten einsatzfähigen Spielern, dann die mit den meisten erwarteten Punkten.</p>`;
 }
 
 // ---------- Gesichter: nur aus dem privaten Repo (mit Schlüssel), sonst Initialen ----------
@@ -267,6 +273,30 @@ async function loadFaces() {
     const r = await fetch(UP + "/contents/faces.json", { headers: { Authorization: "Bearer " + t, Accept: "application/vnd.github.raw" } });
     if (r.ok) { faces = await r.json(); render(); }
   } catch { /* ohne Gesichter weiter, Initialen reichen */ }
+}
+
+const POS_NAMES = { TW: "Torwart", ABW: "Abwehr", MF: "Mittelfeld", ANG: "Angriff" };
+const needText = (need) => Object.entries(need).map(([pos, n]) => `${n}× ${POS_NAMES[pos]}`).join(", ");
+// Volle Startelf und Konto >= 0 bis zum nächsten Spieltag: Was dafür zu tun ist, in der Reihenfolge der Schritte
+function renderReady(plan, budget) {
+  const el = document.getElementById("ready"), ph = signals.phase || {}, { now, best } = plan;
+  const days = ph.days_to_restart ?? ph.days_to_matchday;
+  const when = `${ph.next_matchday ? `${ph.next_matchday}. Spieltag` : "nächsten Spieltag"}${days != null ? ` (in ${days} Tagen)` : ""}`;
+  let out = `<p><b class="${now.gaps ? "neg" : "pos"}">${now.gaps ? "⚠️" : "✓"} ${11 - now.gaps} von 11 Startelf-Plätzen sind mit einsatzfähigen Spielern besetzt.</b>
+    ${now.gaps ? `Es fehlen: ${needText(now.need)}.` : ""}${budget < 0 ? ` Dein Konto ist ${eur(-budget)} im Minus.` : ""}</p>`;
+  if (!best) {
+    el.innerHTML = out + '<p class="neg">Mit den erfassten Spielern lässt sich das Minus nicht ausgleichen. Zieh Gebote zurück oder verkaufe mehr als 4 Spieler.</p>';
+    return;
+  }
+  const step = (title, items, amount) => items.length ? `<li><b>${title}</b> ${items.map((x) => `${esc(x.name)} (${eur(amount(x))})`).join(", ")}</li>` : "";
+  const steps = step("Diese Gebote zurückziehen:", best.drop, (b) => b.amount) + step("Diese Gebote gewinnen:", best.keep, (b) => b.amount)
+    + step("Zusätzlich kaufen:", best.buys, (p) => p.bid.amount) + step("Verkaufen:", best.sells, (p) => p.mv)
+    + step(`Aussortieren, damit der Kader nicht über ${SQUAD_LIMIT} Spieler wächst:`, best.trim, (p) => p.mv);
+  out += steps ? `<p>So bist du zum ${when} startklar:</p><ol>${steps}</ol>` : `<p class="pos">Für den ${when} musst du nichts tun.</p>`;
+  if (steps) out += `<p>Ergebnis: <b class="${best.gaps ? "neg" : "pos"}">${11 - best.gaps} von 11</b> Plätzen besetzt, Kontostand <b class="pos">${eur(best.after)}</b>, ${dec(best.total)} erwartete Punkte.</p>`;
+  if (best.gaps) out += `<p class="neg"><b>Dann fehlt noch: ${needText(best.need)}.</b> Auf dem erfassten Transfermarkt gibt es dafür gerade keinen passenden Spieler. Schau täglich nach und lade ein neues Video hoch.</p>`;
+  if (best.keep.length || best.buys.length) out += '<p class="meta">Der Plan gilt, wenn du die Gebote gewinnst. Nach jedem neuen Video wird neu gerechnet.</p>';
+  el.innerHTML = out;
 }
 
 function renderBids(name, league, players, now) {
@@ -306,7 +336,8 @@ function renderCalc(last, activeBids, exp, lu) {
       <td class="num">${dec(p.exp)} P</td><td class="num">${eur(p.mv)}</td></tr>`).join("")}</table>
     <p>Erlös ${eur(plan.proceeds)} → <b>Budget danach <span class="pos">${eur(plan.after)}</span></b></p>
     <p class="meta">${plan.loss ? `Startelf verliert ${dec(plan.loss)} erwartete Punkte, neue Formation ${plan.lineup.formation}.`
-      : "Die Startelf verliert nichts, es gehen nur Bankspieler weg."} Gewählt wurde die Kombination mit dem kleinsten Punkteverlust,
+      : "Die Startelf verliert nichts, es gehen nur Bankspieler weg."}
+      ${plan.lineup.gaps > lu.gaps ? '<b class="neg">Achtung: Danach fehlt dir ein einsatzfähiger Startelf-Spieler. Halte dich besser an „Startklar zum Spieltag“ oben.</b>' : ""} Gewählt wurde die Kombination mit dem kleinsten Punkteverlust,
       bei Gleichstand die mit dem kleinsten Überschuss.</p>`;
   el.innerHTML = out;
 }
@@ -328,7 +359,13 @@ function render() {
   const activeBids = renderBids(name, league, players, now);
   renderCalc(last, activeBids, exp, lu);
   const free = last?.budget == null ? null : last.budget - activeBids.reduce((a, b) => a + b.amount, 0);
-  const buy = buyPicks(players, league, signals, free, now);
+  const ranked = buyPicks(players, league, signals, free, now, Infinity), buy = ranked.slice(0, 5);
+  if (squad.length && last?.budget != null) {
+    const all = expectedPoints(players, signals);
+    renderReady(matchdayPlan(exp, activeBids.map((b) => ({ ...b, player: all.find((p) => !p.own && p.name === b.name) })), ranked, last.budget), last.budget);
+  } else document.getElementById("ready").innerHTML = '<p class="empty">Dafür brauche ich Kader und Kontostand aus einer Aufnahme.</p>';
+  // Wer für eine volle Startelf gebraucht wird, darf erst weg, wenn Ersatz da ist
+  for (const p of squad) p.needed = p.rec === "Verkaufen" && bestLineup(exp.filter((q) => q.name !== p.name)).gaps > lu.gaps;
 
   document.getElementById("sub").textContent = last
     ? `${name}: Marktdaten vom ${de(last.date)}${last.budget != null ? ` · Kontostand ${eur(last.budget)}` : ""} · ${players.length} Spieler bewertet`
