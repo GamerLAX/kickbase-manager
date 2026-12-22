@@ -134,7 +134,13 @@ def face_key(name, team=None):
 
 def resolve(market, read):
     """Bekannte Liga zum gelesenen Namen, nur bei genau einem Treffer; sonst None (= nachfragen)."""
-    hits = [n for n in market["leagues"] if read and norm(n) == norm(read)]
+    # Buchstaben-Wiederholungen zählen einfach ("Guirassiuuuu"), Ziffern nicht ("Liga 1" ist nicht "Liga 11")
+    squash = lambda s: re.sub(r"([a-zäöüß])\1+", r"\1", norm(s))
+    if not read or not norm(read):
+        return None
+    key = squash(read)
+    cut = read.rstrip().endswith(("…", "...")) and len(key) >= 6  # von der App abgekürzter Name
+    hits = [n for n in market["leagues"] if squash(n) == key or (cut and squash(n).startswith(key))]
     return hits[0] if len(hits) == 1 else None
 
 

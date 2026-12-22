@@ -35,6 +35,14 @@ assert [p["name"] for p in mk["leagues"]["Bürojungs"]["snapshots"][0]["players"
 assert [p["snapshot"]["players"][0]["name"] for p in mk["pending"]] == ["C", "D"]
 assert "league" not in mk["leagues"]["Sunday League"]["snapshots"][0]
 
+# lange u-Ketten und von der App abgekürzte Namen werden erkannt, mehrdeutige nicht
+from inbox import resolve
+lg = {"leagues": dict.fromkeys(["Serhou Guirassiuuuuuuuuuu Liga", "Buli 2027", "Liga 1", "Liga 11", "Testliga A", "Testliga B"])}
+assert resolve(lg, "Serhou Guirassiuuuuu Liga") == resolve(lg, "SERHOU GUIRASSIUUU…") == "Serhou Guirassiuuuuuuuuuu Liga"
+assert resolve(lg, "Buli 2027") == "Buli 2027" and resolve(lg, "Buli 2026") is None
+assert resolve(lg, "Liga 1") == "Liga 1" and resolve(lg, "Liga 11") == "Liga 11"
+assert resolve(lg, "Testliga…") is None and resolve(lg, "Serhou") is None and resolve(lg, "…") is None
+
 # nur Gebote gezeigt -> Gebote ersetzt, Kader bleibt
 add_snaps(mk, [{"date": "2026-12-21", "league": "Sunday League", "bids": []}], "t2")
 assert mk["leagues"]["Sunday League"]["bids"] == [] and mk["leagues"]["Sunday League"]["snapshots"][0]["players"]
