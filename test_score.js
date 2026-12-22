@@ -38,5 +38,12 @@ assert.strictEqual(bidPrice({ mv: 1000500 }, null, 0).amount, 1011000);  // Tren
 assert.strictEqual(bidPrice({ mv: 1e6 }, -3, 0).amount, 1010000);        // fallender Wert senkt nicht unter +1 %
 assert.strictEqual(bidPrice({ mv: 1e6 }, 20, 5).amount, 1100000);        // Deckel 10 %
 assert.strictEqual(bidPrice({ mv: 1e6, price: 1500000 }, 0, 0).amount, 1500000); // nie unter dem geforderten Preis
+// Mitmanager: höherer Grundaufschlag und Deckel als bei Kickbase; unbekannter Anbieter wird genannt
+const from = (seller, daily = 0, tips = 0, extra = {}) => bidPrice({ mv: 1e6, seller, ...extra }, daily, tips);
+assert.strictEqual(from("kickbase").amount, 1010000); assert.strictEqual(from("manager").amount, 1080000);
+assert.strictEqual(from("manager", 2, 1).amount, 1130000);               // 8 + 3 + 2 %
+assert.strictEqual(from("manager", 20, 5).amount, 1200000);              // Deckel 20 %
+assert.strictEqual(from("manager", 0, 0, { price: 1400000 }).amount, 1400000);
+assert.ok(from("manager").why.includes("Mitmanager verkauft") && from(undefined).why.includes("noch nicht erfasst"));
 assert.deepStrictEqual(scorePlayers({ snapshots: [] }, {}, []), []);
 console.log("ok");

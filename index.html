@@ -187,6 +187,7 @@ function card(p) {
     <div class="top"><span class="meta">${esc([p.team, p.pos].filter(Boolean).join(" · "))} · MW ${mio(p.mv)}${p.price ? ` · Preis ${mio(p.price)}` : ""}</span>
       <span class="score">Score ${p.score > 0 ? "+" : ""}${p.score}</span></div>
     ${p.bid ? `<div class="bid">Biete <b>${eur(p.bid.amount)}</b> <span class="meta">(${pct(p.bid.pct)} zum Marktwert)${p.tooExpensive ? ' · <span class="neg">mehr als dein freies Geld</span>' : ""}</span></div>
+      <div class="meta">Anbieter: ${{ manager: "<b>👤 Mitmanager</b>", kickbase: "Kickbase" }[p.seller] || "noch nicht erfasst, kommt mit dem nächsten Video"}</div>
       <div class="meta">${dec(p.exp)} erwartete Punkte${p.next.length ? ` · nächste Gegner: ${esc(p.next.map((g) => `${g.opp} (${g.home ? "H" : "A"})`).join(", "))}` : ""}</div>` : ""}
     <div class="chips">${chips || '<span class="meta">keine Signale</span>'}</div>${detail}</div>`;
 }

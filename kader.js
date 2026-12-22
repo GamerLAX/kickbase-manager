@@ -5,6 +5,7 @@ const START_F = { sicher: 1, wahrscheinlich: 0.8, unsicher: 0.5, unwahrscheinlic
 const MAX_SELL = 4;
 const r1 = (x) => Math.round(x * 10) / 10;
 const dec = (x) => String(x).replace(".", ",");
+const signedPct = (x) => (x > 0 ? "+" : "") + x.toFixed(1).replace(".", ",") + " %";
 const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b);
   return s.length ? (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2 : null;
@@ -116,6 +117,9 @@ function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
       extra.push({ label: `Gegner ${ease >= 1.02 ? "leicht" : ease <= 0.98 ? "schwer" : "mittel"}`, pts: limit((ease - 1) * 100, 15),
         why: `Nächste Spiele: ${next.map((g) => `${g.opp} (${g.home ? "heim" : "auswärts"})`).join(", ")}.` });
     }
+    // Der Overpay an einen Mitmanager ist beim Weiterverkauf an Kickbase verloren und kostet deshalb Score
+    if (p.seller === "manager") extra.push({ label: `Mitmanager, Overpay ${signedPct(p.bid.pct)}`, pts: -Math.min(20, Math.round(p.bid.pct)),
+      why: "Von einem Mitmanager angeboten: Du musst stärker überbieten, und beim Verkauf an Kickbase bekommst du nur den Marktwert zurück." });
     const tooExpensive = free != null && p.bid.amount > free;
     // Bei leerem Konto gilt das für alle gleich und sagt nichts über die Reihenfolge
     if (tooExpensive && free > 0) extra.push({ label: "über deinem freien Geld", pts: -10, why: "Dafür müsstest du vorher verkaufen oder Gebote zurückziehen." });

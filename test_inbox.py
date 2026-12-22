@@ -16,7 +16,7 @@ day = m["snapshots"][-1]
 assert [s["date"] for s in m["snapshots"]] == ["2026-12-20", "2026-12-21"]
 assert day["budget"] == 5 and {p["name"]: p["mv"] for p in day["players"]} == {"A": 3, "B": 4}
 
-for bad in ({"name": "X", "mv": "1,2 Mio"}, {"name": "X", "mv": 5, "status": "müde"}, {"mv": 5}):
+for bad in ({"name": "X", "mv": "1,2 Mio"}, {"name": "X", "mv": 5, "status": "müde"}, {"mv": 5}, {"name": "X", "mv": 5, "seller": "Nico"}):
     try:
         merge(m, {"date": "2026-12-21", "players": [bad]})
         raise SystemExit(f"hätte abgelehnt werden müssen: {bad}")

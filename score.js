@@ -37,16 +37,21 @@ function grouped(entries, perKind, label, cap) {
 
 // Bietpreis: Marktwert plus Aufschlag. Verkaufen an Kickbase bringt nur den Marktwert, deshalb darf der Aufschlag
 // höchstens die Hälfte des erwarteten 3-Tage-Gewinns kosten, dazu kommt ein kleiner Zuschlag für gefragte Spieler.
+// Mitmanager bekommen von Kickbase jederzeit den Marktwert und nehmen nur klar bessere Gebote an: höherer Grundaufschlag.
+const PREMIUM = { kickbase: { base: 1, cap: 10 }, manager: { base: 8, cap: 20 } };
 // shortcut: Prozentsätze sind geschätzt, nicht aus gewonnenen/verlorenen Geboten gelernt; nachjustieren, sobald genug vorliegen
 function bidPrice(p, daily, buyTips) {
   const trend = Math.max(0, daily || 0) * 3 * 0.5;
   const demand = Math.min(4, 2 * buyTips);
-  const premium = Math.min(10, 1 + trend + demand);
-  const why = ["1 % Grundaufschlag"];
+  const { base, cap } = PREMIUM[p.seller] || PREMIUM.kickbase;
+  const premium = Math.min(cap, base + trend + demand);
+  const why = [`${base} % Grundaufschlag${p.seller === "manager" ? ", weil ein Mitmanager verkauft" : ""}`];
+  if (!p.seller) why.push("Anbieter noch nicht erfasst, wie Kickbase gerechnet; bei einem Mitmanager eher 8 % und mehr");
   if (trend) why.push(`${pct(trend)} für den steigenden Marktwert (halber erwarteter 3-Tage-Gewinn)`);
   else if (daily == null) why.push("Marktwerttrend noch unbekannt");
   if (demand) why.push(`+${demand} % weil Creator/Tipps ihn empfehlen und andere mitbieten`);
-  if (1 + trend + demand > 10) why.push("gedeckelt bei 10 %");
+  if (base + trend + demand > cap) why.push(`gedeckelt bei ${cap} %`);
+  if (p.price > p.mv * (1 + premium / 100)) why.push("angehoben auf den geforderten Preis");
   // nie unter dem geforderten Preis, auf volle 1.000 € aufgerundet
   const amount = Math.ceil(Math.max(p.mv * (1 + premium / 100), p.price || 0) / 1000) * 1000;
   return { amount, pct: (amount / p.mv - 1) * 100, why: why.join(", ") };

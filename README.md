@@ -33,6 +33,7 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt als Chips, welch
 ```
 - `own: true` bedeutet dein Kader, sonst Transfermarkt.
 - `pos`: TW, ABW, MF oder ANG.
+- `seller`: kickbase (Stern-Symbol, mit Restzeit) oder manager (Profilbild, ohne Restzeit). Keine Namen, die Seite ist öffentlich.
 - `status`: fit, angeschlagen, fraglich, aufbautraining, verletzt oder gesperrt.
 - `start`: sicher, wahrscheinlich, unsicher, unwahrscheinlich oder ausgeschlossen.
 - Ein Upload landet nur dann in einer Liga, wenn der gelesene Liga-Name genau zu einer bekannten Liga passt. Sonst kommt er in `pending`, und die Seite fragt nach.
@@ -44,16 +45,17 @@ Jede Liga zeigt immer die 5 sinnvollsten Spieler ihres erfassten Transfermarkts.
 - Startelf: 0,3 Punkte je erwartetem Punkt, um den der Spieler deine beste Elf verstärkt, höchstens 30
 - Preis-Leistung: erwartete Punkte gegen das Übliche für diesen Marktwert, ±20
 - Gegner: Stärke der nächsten 3 Gegner (deren Punkte pro Spiel) und Heimvorteil, ±15
+- Mitmanager: Abzug in Höhe des Overpays in Prozent, höchstens −20, weil Kickbase beim Verkauf nur den Marktwert zahlt
 - −10, wenn das Gebot über deinem freien Geld liegt (Kontostand − Gebote)
 
 Nicht dabei sind Verletzte, Gesperrte, Spieler ohne Einsatzchance und Spieler, auf die du schon bietest. Die Gewichte sind geschätzt.
 
 ## Bietpreis (`score.js`, `bidPrice`)
 Jede Kaufempfehlung bekommt in jeder Liga einen Bietpreis:
-- Marktwert + 1 % Grundaufschlag
+- Marktwert + Grundaufschlag: 1 %, wenn Kickbase verkauft, 8 %, wenn ein Mitmanager verkauft (`seller`)
 - + die Hälfte des erwarteten Marktwertgewinns der nächsten 3 Tage
 - + 2 % je Creator-Kauftipp oder eigenem Tipp, höchstens 4 %
-- insgesamt höchstens 10 %, nie unter dem geforderten Preis, auf volle 1.000 € aufgerundet
+- insgesamt höchstens 10 % (Mitmanager: 20 %), nie unter dem geforderten Preis, auf volle 1.000 € aufgerundet
 
 Die Prozentsätze sind geschätzt, nicht aus gewonnenen und verlorenen Geboten gelernt.
 

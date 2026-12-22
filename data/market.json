@@ -1690,7 +1690,8 @@
        "avg": 0,
        "points": 0,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Højlund",
@@ -1699,7 +1700,8 @@
        "mv": 500000,
        "avg": 17,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Gyamerah",
@@ -1710,7 +1712,8 @@
        "points": 262,
        "status": "angeschlagen",
        "start": "unwahrscheinlich",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Remberg",
@@ -1721,7 +1724,8 @@
        "points": 214,
        "status": "verletzt",
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Nusa",
@@ -1730,7 +1734,8 @@
        "mv": 36484751,
        "avg": 168,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Moerstedt",
@@ -1740,7 +1745,8 @@
        "avg": 16,
        "points": 114,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Vozar",
@@ -1750,7 +1756,8 @@
        "avg": 25,
        "points": 50,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Kuruçay",
@@ -1759,7 +1766,8 @@
        "mv": 10170743,
        "avg": 80,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Fellhauer",
@@ -1769,7 +1777,8 @@
        "avg": 76,
        "points": 1067,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Friedl",
@@ -1778,7 +1787,8 @@
        "mv": 15597859,
        "avg": 99,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Lippmann",
@@ -1788,7 +1798,8 @@
        "avg": 5,
        "points": 27,
        "start": "unwahrscheinlich",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Maloney",
@@ -1798,7 +1809,8 @@
        "avg": 16,
        "points": 97,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Schmetgens",
@@ -1808,7 +1820,8 @@
        "avg": 45,
        "points": 534,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Jaquez",
@@ -1818,7 +1831,8 @@
        "avg": 92,
        "points": 550,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Díaz",
@@ -1828,7 +1842,8 @@
        "avg": 155,
        "points": 1546,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Røssing-Lelesiit",
@@ -1838,7 +1853,8 @@
        "avg": 42,
        "points": 380,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Uno",
@@ -1847,7 +1863,8 @@
        "mv": 4440596,
        "avg": 41,
        "start": "wahrscheinlich",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Diaby",
@@ -1856,7 +1873,8 @@
        "mv": 20452441,
        "avg": 97,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Burke",
@@ -1866,7 +1884,8 @@
        "avg": 11,
        "points": 102,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Prömel",
@@ -1876,7 +1895,8 @@
        "avg": 76,
        "points": 1059,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Hranác",
@@ -1886,7 +1906,8 @@
        "avg": 46,
        "points": 321,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Schlotterbeck",
@@ -1896,7 +1917,8 @@
        "avg": 141,
        "points": 1691,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "manager"
       }
      ]
     }
@@ -2088,7 +2110,8 @@
        "avg": 92,
        "points": 642,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Bornauw",
@@ -2098,7 +2121,8 @@
        "avg": 92,
        "points": 1016,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Sosa",
@@ -2107,7 +2131,8 @@
        "mv": 15502827,
        "avg": 107,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Sylla",
@@ -2117,7 +2142,8 @@
        "avg": 25,
        "points": 229,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Wolf",
@@ -2127,7 +2153,8 @@
        "avg": 99,
        "points": 1186,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Bensebaini",
@@ -2138,7 +2165,8 @@
        "points": 654,
        "status": "angeschlagen",
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Kleindienst",
@@ -2147,7 +2175,8 @@
        "mv": 6856426,
        "avg": 27,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Eggestein",
@@ -2157,7 +2186,8 @@
        "avg": 113,
        "points": 1585,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Atubolu",
@@ -2168,7 +2198,8 @@
        "points": 1379,
        "status": "angeschlagen",
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Uduokhai",
@@ -2179,7 +2210,8 @@
        "points": 410,
        "status": "angeschlagen",
        "start": "unwahrscheinlich",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Götze",
@@ -2190,7 +2222,8 @@
        "points": 396,
        "status": "angeschlagen",
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Asllani",
@@ -2200,7 +2233,8 @@
        "avg": 105,
        "points": 1263,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Awortwie-Grant",
@@ -2210,7 +2244,8 @@
        "avg": 0,
        "points": 0,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Okon-Engstler",
@@ -2220,7 +2255,8 @@
        "avg": 52,
        "points": 627,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Kuruçay",
@@ -2230,7 +2266,8 @@
        "avg": 80,
        "points": 1126,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Sticker",
@@ -2240,7 +2277,8 @@
        "avg": 25,
        "points": 199,
        "start": "unwahrscheinlich",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Baumgartner",
@@ -2249,7 +2287,8 @@
        "mv": 17564564,
        "avg": 105,
        "start": "wahrscheinlich",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Hein",
@@ -2258,7 +2297,8 @@
        "mv": 15926191,
        "avg": 116,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Gendrey",
@@ -2269,7 +2309,8 @@
        "points": 40,
        "status": "verletzt",
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Guirassy",
@@ -2278,7 +2319,8 @@
        "mv": 35846295,
        "avg": 109,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Aséko",
@@ -2288,7 +2330,8 @@
        "avg": 54,
        "points": 651,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "kickbase"
       },
       {
        "name": "Müller",
@@ -2298,7 +2341,8 @@
        "avg": 0,
        "points": 0,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Bredlow",
@@ -2308,7 +2352,8 @@
        "avg": 84,
        "points": 418,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Bell",
@@ -2318,7 +2363,8 @@
        "avg": 0,
        "points": 0,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Friedrich",
@@ -2328,7 +2374,8 @@
        "avg": 60,
        "points": 360,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Hendriks",
@@ -2339,7 +2386,8 @@
        "points": 907,
        "status": "verletzt",
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Hoffmeier",
@@ -2349,7 +2397,8 @@
        "avg": 0,
        "points": 0,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Møller Wolfe",
@@ -2359,7 +2408,8 @@
        "avg": 54,
        "points": 706,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Pieper",
@@ -2369,7 +2419,8 @@
        "avg": 100,
        "points": 1393,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "van den Berg",
@@ -2379,7 +2430,8 @@
        "avg": 0,
        "points": 0,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Banzuzi",
@@ -2389,7 +2441,8 @@
        "avg": 91,
        "points": 1177,
        "start": "wahrscheinlich",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Condé",
@@ -2399,7 +2452,8 @@
        "avg": 15,
        "points": 92,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Grønbæk",
@@ -2409,7 +2463,8 @@
        "avg": 92,
        "points": 1191,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Güther",
@@ -2419,7 +2474,8 @@
        "avg": 0,
        "points": 0,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Tella",
@@ -2429,7 +2485,8 @@
        "avg": 88,
        "points": 704,
        "start": "ausgeschlossen",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Moreira",
@@ -2439,7 +2496,8 @@
        "avg": 121,
        "points": 1700,
        "start": "sicher",
-       "own": false
+       "own": false,
+       "seller": "manager"
       },
       {
        "name": "Zeitler",
@@ -2449,7 +2507,8 @@
        "avg": 68,
        "points": 407,
        "start": "unsicher",
-       "own": false
+       "own": false,
+       "seller": "manager"
       }
      ]
     }
