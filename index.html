@@ -152,8 +152,10 @@
   <footer id="foot"></footer>
 </main>
 
-<script src="score.js"></script>
-<script src="kader.js"></script>
+<script>
+// GitHub Pages lässt Browser Dateien 10 Minuten behalten. Alte Skripte zur neuen Seite würden Bereiche leer lassen, deshalb immer frisch laden.
+for (const f of ["score.js", "kader.js"]) document.write(`<script src="${f}?t=${Date.now()}"><\/script>`);
+</script>
 <script>
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const safeUrl = (u) => (/^https?:\/\//.test(u || "") ? u : null);
