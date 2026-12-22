@@ -317,7 +317,7 @@ function render() {
   const league = (market.leagues || {})[name] || { snapshots: [], bids: [] };
   document.getElementById("league").innerHTML = leagueNames().map((n) =>
     `<option ${n === name ? "selected" : ""}>${esc(n)}</option>`).join("") || "<option>keine Liga</option>";
-  const players = scorePlayers(league, signals, loadTips(), now);
+  const players = scorePlayers(league, signals, loadTips(), now, market.leagues);
   const last = league.snapshots.at(-1);
   const squad = players.filter((p) => p.own).sort((a, b) => a.score - b.score);
   const exp = expectedPoints(squad, signals);

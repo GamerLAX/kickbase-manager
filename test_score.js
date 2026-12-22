@@ -35,15 +35,28 @@ const { bidPrice } = require("./score.js");
 for (const p of Object.values(r)) assert.strictEqual(!!p.bid, !p.own, p.name);
 assert.strictEqual(r.A.bid.amount, 11236000);                           // 10,6 Mio + 1 % + 3 % (2 %/T) + 2 % Creator
 assert.strictEqual(bidPrice({ mv: 1000500 }, null, 0).amount, 1011000);  // Trend unbekannt: 1 %, auf 1.000 aufgerundet
-assert.strictEqual(bidPrice({ mv: 1e6 }, -3, 0).amount, 1010000);        // fallender Wert senkt nicht unter +1 %
-assert.strictEqual(bidPrice({ mv: 1e6 }, 20, 5).amount, 1100000);        // Deckel 10 %
+assert.strictEqual(bidPrice({ mv: 1e6 }, -3, 0).amount, 1000000);        // fallender Wert: nur der Marktwert
+assert.strictEqual(bidPrice({ mv: 1e6 }, 20, 5).amount, 1150000);        // Deckel 15 %
 assert.strictEqual(bidPrice({ mv: 1e6, price: 1500000 }, 0, 0).amount, 1500000); // nie unter dem geforderten Preis
 // Mitmanager: höherer Grundaufschlag und Deckel als bei Kickbase; unbekannter Anbieter wird genannt
 const from = (seller, daily = 0, tips = 0, extra = {}) => bidPrice({ mv: 1e6, seller, ...extra }, daily, tips);
 assert.strictEqual(from("kickbase").amount, 1010000); assert.strictEqual(from("manager").amount, 1080000);
 assert.strictEqual(from("manager", 2, 1).amount, 1130000);               // 8 + 3 + 2 %
-assert.strictEqual(from("manager", 20, 5).amount, 1200000);              // Deckel 20 %
+assert.strictEqual(from("manager", 20, 5).amount, 1250000);              // Deckel 25 %
+assert.strictEqual(from("manager", -1).amount, 1050000);                 // fallend: 5 %
+const rising = [0.2, 1, 3, 6].map((d) => from("kickbase", d).amount);     // je steiler, desto höher das Gebot
+assert.deepStrictEqual(rising, [1013000, 1025000, 1055000, 1100000]);
 assert.strictEqual(from("manager", 0, 0, { price: 1400000 }).amount, 1400000);
 assert.ok(from("manager").why.includes("Mitmanager verkauft") && from(undefined).why.includes("noch nicht erfasst"));
+// Trend aus einer anderen Liga (gleicher Name UND Verein), aus "Seit gestern" dort, oder geschätzt aus dem Pfeil
+const X = { snapshots: [{ date: "2026-12-21", players: [{ name: "K", team: "FCB", mv: 1.1e6 }, { name: "K", team: "S04", mv: 1.1e6 },
+  { name: "G", team: "RBL", mv: 1.02e6 }, { name: "Auf", team: "HSV", mv: 1e6, arrow: "up" }, { name: "Ab", team: "HSV", mv: 1e6, arrow: "down" }] }] };
+const Y = { snapshots: [{ date: "2026-12-19", players: [{ name: "K", team: "FCB", mv: 1e6 }] }, { date: "2026-12-21", players: [{ name: "G", team: "RBL", mv: 1.02e6, delta: 20000, own: true }] }] };
+const t = scorePlayers(X, {}, [], Date.parse("2026-12-21"), { X, Y });
+const labels = t.map((p) => p.signals.map((s) => s.label).join());
+assert.deepStrictEqual(labels, ["MW +10,0 % (2 T)", "", "MW +2,0 % (1 T)", "MW steigt ↗ (ca. +5,0 %/T)", "MW fällt ↘"]);
+assert.deepStrictEqual([t[3], t[1], t[4]].map((p) => p.bid.pct.toFixed(1)), ["8.5", "1.0", "0.0"]);  // steigt, unbekannt, fällt
+assert.ok(t[3].bid.why.includes("geschätzt"));
+assert.ok(!t.some((p) => p.own));                                        // aus der anderen Liga kommt nur der Verlauf, kein Spieler
 assert.deepStrictEqual(scorePlayers({ snapshots: [] }, {}, []), []);
 console.log("ok");

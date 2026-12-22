@@ -30,6 +30,7 @@ ANSWERS = ROOT / "data" / "answers.json"
 DISCARD = "__verwerfen__"
 START = {"sicher", "wahrscheinlich", "unsicher", "unwahrscheinlich", "ausgeschlossen"}
 POS = {"TW", "ABW", "MF", "ANG"}
+ARROW = {"up", "down"}  # Richtung des Marktwerts laut Pfeil in der Liste
 SELLER = {"kickbase", "manager"}  # wer den Spieler anbietet; keine Namen, die Seite ist öffentlich
 REPO = "https://github.com/GamerLAX/kickbase-uploads.git"
 WORK = Path(tempfile.gettempdir()) / "kb-uploads"
@@ -117,6 +118,7 @@ def validate(snap):
         assert p.get("status", "fit") in STATUS, f"unbekannter Status: {p}"
         assert p.get("start") is None or p["start"] in START, f"unbekannte Startelf-Angabe: {p}"
         assert isinstance(p.get("own", False), bool), f"own muss true/false sein: {p}"
+        assert p.get("arrow") is None or p["arrow"] in ARROW, f"arrow muss up oder down sein: {p}"
         assert p.get("seller") is None or p["seller"] in SELLER, f"seller muss kickbase oder manager sein: {p}"
     for b in snap.get("bids", []):
         assert isinstance(b.get("name"), str) and b["name"].strip(), f"Gebot ohne Spieler: {b}"

@@ -38,16 +38,19 @@ function grouped(entries, perKind, label, cap) {
 // Bietpreis: Marktwert plus Aufschlag. Verkaufen an Kickbase bringt nur den Marktwert, deshalb darf der Aufschlag
 // höchstens die Hälfte des erwarteten 3-Tage-Gewinns kosten, dazu kommt ein kleiner Zuschlag für gefragte Spieler.
 // Mitmanager bekommen von Kickbase jederzeit den Marktwert und nehmen nur klar bessere Gebote an: höherer Grundaufschlag.
-const PREMIUM = { kickbase: { base: 1, cap: 10 }, manager: { base: 8, cap: 20 } };
+// Fällt der Marktwert, reicht weniger (falling); steigt er stark, darf das Gebot bis cap mitgehen.
+const PREMIUM = { kickbase: { base: 1, falling: 0, cap: 15 }, manager: { base: 8, falling: 5, cap: 25 } };
 // shortcut: Prozentsätze sind geschätzt, nicht aus gewonnenen/verlorenen Geboten gelernt; nachjustieren, sobald genug vorliegen
-function bidPrice(p, daily, buyTips) {
+function bidPrice(p, daily, buyTips, estimated = false) {
   const trend = Math.max(0, daily || 0) * 3 * 0.5;
   const demand = Math.min(4, 2 * buyTips);
-  const { base, cap } = PREMIUM[p.seller] || PREMIUM.kickbase;
+  const kind = PREMIUM[p.seller] || PREMIUM.kickbase, cap = kind.cap;
+  const base = daily < 0 ? kind.falling : kind.base;
   const premium = Math.min(cap, base + trend + demand);
   const why = [`${base} % Grundaufschlag${p.seller === "manager" ? ", weil ein Mitmanager verkauft" : ""}`];
   if (!p.seller) why.push("Anbieter noch nicht erfasst, wie Kickbase gerechnet; bei einem Mitmanager eher 8 % und mehr");
-  if (trend) why.push(`${pct(trend)} für den steigenden Marktwert (halber erwarteter 3-Tage-Gewinn)`);
+  if (trend) why.push(`${pct(trend)} für den steigenden Marktwert (${pct(daily)} pro Tag${estimated ? ", geschätzt" : ""}, davon der halbe 3-Tage-Gewinn)`);
+  else if (daily < 0) why.push(`vorsichtig, weil der Marktwert fällt${estimated ? "" : ` (${pct(daily)} pro Tag)`}`);
   else if (daily == null) why.push("Marktwerttrend noch unbekannt");
   if (demand) why.push(`+${demand} % weil Creator/Tipps ihn empfehlen und andere mitbieten`);
   if (base + trend + demand > cap) why.push(`gedeckelt bei ${cap} %`);
@@ -57,7 +60,37 @@ function bidPrice(p, daily, buyTips) {
   return { amount, pct: (amount / p.mv - 1) * 100, why: why.join(", ") };
 }
 
-function scorePlayers(market, signals, tips, now = Date.now()) {
+// Marktwerte sind in allen Ligen gleich. Deshalb darf der Verlauf eines Spielers (nur Marktwerte, sonst nichts) aus allen
+// eigenen Ligen kommen: {"Name|Verein": {Datum: Marktwert}}. "Seit gestern" liefert den Vortag gleich mit.
+function mvHistory(leagues) {
+  const h = {};
+  for (const lg of Object.values(leagues)) for (const s of lg.snapshots) for (const p of s.players) {
+    if (!p.team) continue;
+    const days = (h[`${p.name}|${p.team}`] ??= {});
+    days[s.date] ??= p.mv;
+    if (p.delta != null) days[new Date(Date.parse(s.date) - DAY).toISOString().slice(0, 10)] ??= p.mv - p.delta;
+  }
+  return h;
+}
+
+// % pro Tag bis zum Datum date: gegen den jüngsten Stand, der mindestens 3 Tage alt ist, sonst gegen den ältesten
+function changeUntil(days, date) {
+  const before = Object.keys(days || {}).filter((d) => d < date).sort();
+  if (!before.length || !days[date]) return null;
+  const from = before.findLast((d) => Date.parse(date) - Date.parse(d) >= 3 * DAY) || before[0];
+  const n = Math.round((Date.parse(date) - Date.parse(from)) / DAY);
+  const total = (days[date] / days[from] - 1) * 100;
+  return { total, days: n, daily: total / n };
+}
+
+// Nur der Pfeil nach oben ist bekannt: mittlerer Anstieg der 5 ähnlich teuersten Spieler, die gerade steigen
+function typicalRise(history, date, mv) {
+  const near = Object.values(history).map((d) => ({ mv: d[date], c: changeUntil(d, date) })).filter((x) => x.c?.daily > 0)
+    .sort((a, b) => Math.abs(Math.log(a.mv / mv)) - Math.abs(Math.log(b.mv / mv))).slice(0, 5).map((x) => x.c.daily).sort((a, b) => a - b);
+  return near.length ? near[near.length >> 1] : null;
+}
+
+function scorePlayers(market, signals, tips, now = Date.now(), leagues = { market }) {
   const snaps = market.snapshots;
   if (!snaps.length) return [];
   const last = snaps[snaps.length - 1];
@@ -65,12 +98,14 @@ function scorePlayers(market, signals, tips, now = Date.now()) {
   // Vergleichsstand: der jüngste Snapshot, der mindestens 3 Tage älter ist, sonst der älteste
   const base = [...snaps].reverse().find((s) => lastT - Date.parse(s.date) >= 3 * DAY) || snaps[0];
   const phase = phaseSignal(signals.phase);
+  const history = mvHistory(leagues);
   const winter = signals.phase?.type === "pause" && signals.phase.pause === "winterpause";
   const freshTips = tips.filter((t) => now - Date.parse(t.date) <= 7 * DAY);
 
   return last.players.map((p) => {
     const sig = [];
-    let daily = null; // Marktwerttrend in % pro Tag, null = unbekannt
+    let daily = null, estimated = false; // Marktwerttrend in % pro Tag, null = unbekannt
+    const other = changeUntil(history[`${p.name}|${p.team}`], last.date);
     const prev = base !== last && base.players.find((q) => q.name === p.name);
     if (prev) {
       const days = Math.round((lastT - Date.parse(base.date)) / DAY);
@@ -81,6 +116,17 @@ function scorePlayers(market, signals, tips, now = Date.now()) {
       const ch = (p.delta / (p.mv - p.delta)) * 100;
       daily = ch;
       sig.push({ label: `MW heute ${pct(ch)}`, pts: clamp(Math.round(ch * 12), -30, 30) });
+    } else if (other) {
+      daily = other.daily;
+      if (daily) sig.push({ label: `MW ${pct(other.total)} (${other.days} T)`, pts: clamp(Math.round(daily * 12), -30, 30) });
+    } else if (p.arrow === "up" || p.arrow === "down") {
+      estimated = true;
+      const rise = p.arrow === "up" ? typicalRise(history, last.date, p.mv) : null;
+      daily = p.arrow === "up" ? rise : -0.1; // beim Fallen zählt nur die Richtung
+      sig.push(p.arrow === "down" ? { label: "MW fällt ↘", pts: -5 }
+        // halbes Gewicht, weil nur die Richtung sicher ist
+        : { label: rise ? `MW steigt ↗ (ca. ${pct(rise)}/T)` : "MW steigt ↗", pts: rise ? clamp(Math.round(rise * 6), 1, 15) : 3,
+            why: "Der Pfeil in Kickbase zeigt nach oben. Die Höhe ist geschätzt, nach ähnlich teuren Spielern, die gerade steigen." });
     }
     if (STATUS_PTS[p.status]) sig.push({ label: `Status: ${p.status}`, pts: STATUS_PTS[p.status] });
 
@@ -97,7 +143,7 @@ function scorePlayers(market, signals, tips, now = Date.now()) {
     // Kaufempfehlungen wählt buyPicks() in kader.js aus, weil dafür Kader und Geld nötig sind
     const rec = p.own ? (score <= SELL_AT ? "Verkaufen" : "Halten") : null;
     const buyTips = [...(s.creators || []), ...myTips].filter((x) => x.kind === "buy").length;
-    const bid = p.own ? null : bidPrice(p, daily, buyTips);
+    const bid = p.own ? null : bidPrice(p, daily, buyTips, estimated);
     return { ...p, score, rec, bid, signals: sig.filter((x) => x.pts !== 0) };
   });
 }

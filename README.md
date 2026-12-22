@@ -33,6 +33,7 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt als Chips, welch
 ```
 - `own: true` bedeutet dein Kader, sonst Transfermarkt.
 - `pos`: TW, ABW, MF oder ANG.
+- `arrow`: up oder down, Richtung des Marktwerts laut Pfeil in der Liste.
 - `seller`: kickbase (Stern-Symbol, mit Restzeit) oder manager (Profilbild, ohne Restzeit). Keine Namen, die Seite ist öffentlich.
 - `status`: fit, angeschlagen, fraglich, aufbautraining, verletzt oder gesperrt.
 - `start`: sicher, wahrscheinlich, unsicher, unwahrscheinlich oder ausgeschlossen.
@@ -52,10 +53,14 @@ Nicht dabei sind Verletzte, Gesperrte, Spieler ohne Einsatzchance und Spieler, a
 
 ## Bietpreis (`score.js`, `bidPrice`)
 Jede Kaufempfehlung bekommt in jeder Liga einen Bietpreis:
-- Marktwert + Grundaufschlag: 1 %, wenn Kickbase verkauft, 8 %, wenn ein Mitmanager verkauft (`seller`)
+- Marktwert + Grundaufschlag: 1 %, wenn Kickbase verkauft, 8 %, wenn ein Mitmanager verkauft (`seller`); bei fallendem Marktwert nur 0 % bzw. 5 %
 - + die Hälfte des erwarteten Marktwertgewinns der nächsten 3 Tage
 - + 2 % je Creator-Kauftipp oder eigenem Tipp, höchstens 4 %
-- insgesamt höchstens 10 % (Mitmanager: 20 %), nie unter dem geforderten Preis, auf volle 1.000 € aufgerundet
+- insgesamt höchstens 15 % (Mitmanager: 25 %), nie unter dem geforderten Preis, auf volle 1.000 € aufgerundet
+
+Woher der Anstieg pro Tag kommt, in dieser Reihenfolge: frühere Tagesstände der Liga, „Seit gestern“, Marktwerte desselben Spielers aus
+deinen anderen Ligen (sie sind überall gleich, übernommen wird nur der Verlauf), sonst der Pfeil in der Liste (`arrow`). Zum Pfeil nach oben
+wird die Höhe geschätzt: mittlerer Anstieg der 5 ähnlich teuersten Spieler, die gerade steigen.
 
 Die Prozentsätze sind geschätzt, nicht aus gewonnenen und verlorenen Geboten gelernt.
 
