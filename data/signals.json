@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-22T18:38+00:00",
+ "generated": "2026-12-22T19:43+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
-  "days_to_restart": 17,
+  "days_to_restart": 16,
   "restart": "2027-01-08T19:30:00+00:00",
   "next_matchday": 15
  },
@@ -370,6 +370,18 @@
   ]
  },
  "players": {
+  "Nakuzola": {
+   "news": [
+    {
+     "source": "kicker Bundesliga News",
+     "title": "Der versteckte Nakuzola entpuppt sich als Mainzer Trumpf",
+     "url": "https://www.kicker.de/der-versteckte-nakuzola-entpuppt-sich-als-mainzer-trumpf-1282762/artikel#omrss",
+     "date": "2026-12-21",
+     "kind": "neutral",
+     "quote": "Der versteckte Nakuzola entpuppt sich als Mainzer Trumpf."
+    }
+   ]
+  },
   "Moreira": {
    "news": [
     {
@@ -1264,6 +1276,34 @@
     }
    ]
   },
+  "Rots": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Aslani, Rots, sogar aus meiner Sicht nicht verkehrt."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Ich halte Schlotterbeck, Mitrovic, der Drom, Rots und Wærmann."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Also, Ulreich ist tot, aber Amiri, Stanisic, Rots und Medina, Brudi."
+    }
+   ]
+  },
   "Rômulo": {
    "creators": [
     {
@@ -1469,6 +1509,18 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Machida, ey, ich habe Machida einfach übersehen."
+    }
+   ]
+  },
+  "Martel": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Und ich muss hoffen, ah, Martel spielt, ne?"
     }
    ]
   },
@@ -1697,18 +1749,6 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Hoffmeier Köhn Davraum."
-    }
-   ]
-  },
-  "Juranović": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
-     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Wir haben Zila, Juranovic, Konoplia, Kuruai ist nicht bad, Posche ist nicht baden, Rejani, Torunariga."
     }
    ]
   },
