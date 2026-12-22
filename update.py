@@ -9,6 +9,7 @@ Nur Standardbibliothek, damit der Job auf GitHub Actions ohne Installation läuf
 import json
 import re
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -162,13 +163,23 @@ def youtube_items(handle):
                "url": e.find(A + "link").get("href"), "date": datetime.fromisoformat(e.findtext(A + "published"))}
 
 
+# so schreiben die automatischen Untertitel manche Namen
+ALIASES = {"Díaz": ["dias"]}
+
+
+def fold(s):
+    """Akzente weg ("Pavlović" -> "Pavlovic"), Länge und Großschreibung bleiben: Untertitel schreiben Namen ohne Akzente."""
+    s = s.translate(str.maketrans("øØłŁđĐ", "oOlLdD"))
+    return "".join((unicodedata.normalize("NFD", c)[0] if c.isalpha() else c) for c in s)
+
+
 def name_patterns(names):
     # shortcut: Nachname allein zählt nur, wenn er eindeutig und >= 4 Zeichen ist; bei Fehltreffern Spitznamen-Liste ergänzen
-    last = Counter(n.split()[-1].lower() for n in names)
+    last = Counter(fold(n.split()[-1].lower()) for n in names)
     pats = {}
     for n in names:
-        keys = [n.lower()]
-        ln = n.split()[-1].lower()
+        keys = [fold(n.lower()), *ALIASES.get(n, [])]
+        ln = fold(n.split()[-1].lower())
         if len(ln) >= 4 and last[ln] == 1:
             keys.append(ln)
         pats[n] = re.compile(r"\b(" + "|".join(map(re.escape, keys)) + r")\b", re.IGNORECASE)
@@ -177,7 +188,7 @@ def name_patterns(names):
 
 def mentions(pat, sentence):
     """Nur großgeschriebene Treffer zählen: "Schick"/"SCHICK" ja, das Adjektiv "schick" nicht."""
-    return any(m.group(0)[0].isupper() for m in pat.finditer(sentence))
+    return any(m.group(0)[0].isupper() for m in pat.finditer(fold(sentence)))
 
 
 def classify(text, rules, default):

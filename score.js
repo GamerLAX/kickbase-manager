@@ -41,14 +41,24 @@ function grouped(entries, perKind, label, cap) {
 // Fällt der Marktwert, reicht weniger (falling); steigt er stark, darf das Gebot bis cap mitgehen.
 const PREMIUM = { kickbase: { base: 1, falling: 0, cap: 15 }, manager: { base: 8, falling: 5, cap: 25 } };
 // shortcut: Prozentsätze sind geschätzt, nicht aus gewonnenen/verlorenen Geboten gelernt; nachjustieren, sobald genug vorliegen
+// BIGBOYS: extrem beliebt und punktstark, da bieten viele mit. Beliebtheit = Marktwert, denn der entsteht aus der Nachfrage
+// aller Kickbase-Ligen; Leistung = Ø-Punkte. Vom Nutzer genannte Namen zählen immer, sonst entscheiden die Werte.
+// shortcut: feste Grenzen, passend zur Saison 26/27; anpassen, wenn das Marktwertniveau deutlich steigt oder fällt
+const BIGBOY_NAMES = ["Olise", "Kimmich", "Kane", "Díaz", "Diaz"];
+const BIGBOY_PREMIUM = { kickbase: { base: 10, falling: 8, cap: 25 }, manager: { base: 15, falling: 12, cap: 35 } };
+function isBigboy(p) {
+  return BIGBOY_NAMES.includes(p.name) || (p.mv >= 40e6 && (p.avg == null || p.avg >= 120)) || (p.mv >= 30e6 && p.avg >= 150);
+}
+
 function bidPrice(p, daily, buyTips, estimated = false) {
   const trend = Math.max(0, daily || 0) * 3 * 0.5;
   const demand = Math.min(4, 2 * buyTips);
-  const kind = PREMIUM[p.seller] || PREMIUM.kickbase, cap = kind.cap;
+  const big = isBigboy(p), table = big ? BIGBOY_PREMIUM : PREMIUM;
+  const kind = table[p.seller] || table.kickbase, cap = kind.cap;
   const base = daily < 0 ? kind.falling : kind.base;
   const premium = Math.min(cap, base + trend + demand);
-  const why = [`${base} % Grundaufschlag${p.seller === "manager" ? ", weil ein Mitmanager verkauft" : ""}`];
-  if (!p.seller) why.push("Anbieter noch nicht erfasst, wie Kickbase gerechnet; bei einem Mitmanager eher 8 % und mehr");
+  const why = [`${base} % Grundaufschlag${big ? ", weil er ein BIGBOY ist und viele mitbieten" : ""}${p.seller === "manager" ? `${big ? " und" : ","} weil ein Mitmanager verkauft` : ""}`];
+  if (!p.seller) why.push(`Anbieter noch nicht erfasst, wie Kickbase gerechnet; bei einem Mitmanager eher ${table.manager.base} % und mehr`);
   if (trend) why.push(`${pct(trend)} für den steigenden Marktwert (${pct(daily)} pro Tag${estimated ? ", geschätzt" : ""}, davon der halbe 3-Tage-Gewinn)`);
   else if (daily < 0) why.push(`vorsichtig, weil der Marktwert fällt${estimated ? "" : ` (${pct(daily)} pro Tag)`}`);
   else if (daily == null) why.push("Marktwerttrend noch unbekannt");
@@ -56,7 +66,8 @@ function bidPrice(p, daily, buyTips, estimated = false) {
   if (base + trend + demand > cap) why.push(`gedeckelt bei ${cap} %`);
   if (p.price > p.mv * (1 + premium / 100)) why.push("angehoben auf den geforderten Preis");
   // nie unter dem geforderten Preis, auf volle 1.000 € aufgerundet
-  const amount = Math.ceil(Math.max(p.mv * (1 + premium / 100), p.price || 0) / 1000) * 1000;
+  // erst auf ganze Euro runden, sonst macht ein Rechenrest aus 55.000.000 gleich 55.001.000
+  const amount = Math.ceil(Math.round(Math.max(p.mv * (1 + premium / 100), p.price || 0)) / 1000) * 1000;
   return { amount, pct: (amount / p.mv - 1) * 100, why: why.join(", ") };
 }
 
@@ -144,8 +155,8 @@ function scorePlayers(market, signals, tips, now = Date.now(), leagues = { marke
     const rec = p.own ? (score <= SELL_AT ? "Verkaufen" : "Halten") : null;
     const buyTips = [...(s.creators || []), ...myTips].filter((x) => x.kind === "buy").length;
     const bid = p.own ? null : bidPrice(p, daily, buyTips, estimated);
-    return { ...p, score, rec, bid, signals: sig.filter((x) => x.pts !== 0) };
+    return { ...p, score, rec, bid, bigboy: isBigboy(p), signals: sig.filter((x) => x.pts !== 0) };
   });
 }
 
-if (typeof module !== "undefined") module.exports = { scorePlayers, phaseSignal, bidPrice };
+if (typeof module !== "undefined") module.exports = { scorePlayers, phaseSignal, bidPrice, isBigboy };

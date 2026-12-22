@@ -58,5 +58,12 @@ assert.deepStrictEqual(labels, ["MW +10,0 % (2 T)", "", "MW +2,0 % (1 T)", "MW s
 assert.deepStrictEqual([t[3], t[1], t[4]].map((p) => p.bid.pct.toFixed(1)), ["8.5", "1.0", "0.0"]);  // steigt, unbekannt, fällt
 assert.ok(t[3].bid.why.includes("geschätzt"));
 assert.ok(!t.some((p) => p.own));                                        // aus der anderen Liga kommt nur der Verlauf, kein Spieler
+// BIGBOYS: beliebt (Marktwert) UND punktstark (Ø), genannte Namen immer; deutlich höherer Aufschlag
+const { isBigboy } = require("./score.js");
+const big = (mv, avg, name = "X") => isBigboy({ name, mv: mv * 1e6, avg });
+assert.deepStrictEqual([big(45, 155), big(36.5, 168), big(53, undefined), big(20, 90, "Kane")], [true, true, true, true]);
+assert.deepStrictEqual([big(36, 109), big(33.9, 141), big(9.6, 160), big(42, 80), big(33, undefined)], [false, false, false, false, false]);
+const bb = (seller, daily = 0, tips = 0) => bidPrice({ name: "Kane", mv: 50e6, seller }, daily, tips).amount / 50e6;
+assert.deepStrictEqual([bb("kickbase"), bb("manager"), bb("kickbase", -1), bb("kickbase", 2, 1), bb("manager", 20, 5)], [1.1, 1.15, 1.08, 1.15, 1.35]);
 assert.deepStrictEqual(scorePlayers({ snapshots: [] }, {}, []), []);
 console.log("ok");

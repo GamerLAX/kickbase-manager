@@ -117,8 +117,9 @@ function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
       extra.push({ label: `Gegner ${ease >= 1.02 ? "leicht" : ease <= 0.98 ? "schwer" : "mittel"}`, pts: limit((ease - 1) * 100, 15),
         why: `Nächste Spiele: ${next.map((g) => `${g.opp} (${g.home ? "heim" : "auswärts"})`).join(", ")}.` });
     }
+    if (p.bigboy) extra.push({ label: "⭐ BIGBOY", pts: 15, why: "Sehr beliebt und sehr punktstark. Solche Spieler kommen selten auf den Markt, deshalb bewusst deutlich über Wert bieten." });
     // Der Overpay an einen Mitmanager ist beim Weiterverkauf an Kickbase verloren und kostet deshalb Score
-    if (p.seller === "manager") extra.push({ label: `Mitmanager, Overpay ${signedPct(p.bid.pct)}`, pts: -Math.min(20, Math.round(p.bid.pct)),
+    if (p.seller === "manager") extra.push({ label: `Mitmanager, Overpay ${signedPct(p.bid.pct)}`, pts: -Math.min(p.bigboy ? 8 : 20, Math.round(p.bid.pct)), // der bewusste BIGBOY-Aufschlag zählt nicht als Nachteil
       why: "Von einem Mitmanager angeboten: Du musst stärker überbieten, und beim Verkauf an Kickbase bekommst du nur den Marktwert zurück." });
     const tooExpensive = free != null && p.bid.amount > free;
     // Bei leerem Konto gilt das für alle gleich und sagt nichts über die Reihenfolge

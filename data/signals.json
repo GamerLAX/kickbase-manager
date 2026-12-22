@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T18:07+00:00",
+ "generated": "2026-12-22T18:38+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -648,6 +648,50 @@
     }
    ]
   },
+  "Díaz": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Punkte waren unglaublich: Also Tom Bischof auch mit Assist 309, Dias 304, Stanisic 296 Rohpunkte, dann weißt du, wie dieses Spiel hier gelaufen ist."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ein Bischof mit 320, Dias hat wieder alle, die ihn gehalten haben, belohnt."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Stani Diaz 600 Punkte, geil."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Diaz."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Vor allem, wenn du auf Big Boy gehst, jeder hat eine andere Strategie, ja, aber wenn du einen Ulysee oder keine Ahnung einen Dias dir holst oder einen Kimmich, "
+    }
+   ]
+  },
   "Futkeu": {
    "creators": [
     {
@@ -897,6 +941,34 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Also, Ulreich ist tot, aber Amiri, Stanisic, Rots und Medina, Brudi."
+    }
+   ]
+  },
+  "Chaïbi": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Chaibi aus meiner Sicht sehr interessant."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "[räuspern] Ich habe Chaibi, Johnny und Ito."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Jesen hat Chaibi, Knauff."
     }
    ]
   },
@@ -1192,6 +1264,26 @@
     }
    ]
   },
+  "Rômulo": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Da kann auch 'nen Romulo starten, muss man dann abwägen."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Nkunku, Romulo lass die Finger von, kein Bock."
+    }
+   ]
+  },
   "Schlotterbeck": {
    "creators": [
     {
@@ -1301,6 +1393,18 @@
      "date": "2026-12-19",
      "kind": "mention",
      "quote": "Ja, kein Ebimbe, ne?"
+    }
+   ]
+  },
+  "García": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Widmer, Hack, Garcia, Medina, Tapsoba, okay."
     }
    ]
   },
@@ -1596,6 +1700,18 @@
     }
    ]
   },
+  "Juranović": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Wir haben Zila, Juranovic, Konoplia, Kuruai ist nicht bad, Posche ist nicht baden, Rejani, Torunariga."
+    }
+   ]
+  },
   "Kinzig": {
    "creators": [
     {
@@ -1665,6 +1781,26 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Ahof, Lerma, Lubic, Musiala, Nebel, Scherhand, Dennis und Tote Hose."
+    }
+   ]
+  },
+  "Pavlović": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "buy",
+     "quote": "Und natürlich Pavlovic [räuspern] habe ich zum richtigen Zeitpunkt gekauft und allgemein sehr wenig Verletzte gehabt."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Bischof wird, wenn überhaupt, spielen für Pavlovic."
     }
    ]
   },
@@ -1777,6 +1913,18 @@
      "date": "2026-12-22",
      "kind": "mention",
      "quote": "Weil in Romo darf man nicht unterschätzen, äh Baumgartner ist sowieso dann basically gesetzt und äh auch ein Titiyam Gomis wird da seine Einsätze bekommen."
+    }
+   ]
+  },
+  "Grønbæk": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Und äh noch dazu einen Albert Grönbæk und den Petkov."
     }
    ]
   }

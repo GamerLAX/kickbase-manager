@@ -69,6 +69,12 @@ assert h2["Max Raum"][0]["kind"] == "sell", h2
 assert "Patrik Schick" not in match_items([item("Das sieht schick aus")], p2, CREATOR_RULES, "mention", vote=True)
 
 
+# Akzente und Untertitel-Schreibweisen
+p3 = name_patterns(["Díaz", "Pavlović", "Grønbæk", "Müller"])
+h3 = match_items([item("Video", "Dias ist ein Nobrainer. Pavlovic verkaufen. Gronbæk läuft. Müller auch.")], p3, CREATOR_RULES, "mention", vote=True)
+assert {k: v[0]["kind"] for k, v in h3.items()} == {"Díaz": "buy", "Pavlović": "sell", "Grønbæk": "mention", "Müller": "mention"}, h3
+
+
 def test_transcripts():
     import transcripts as tr
     from youtube_transcript_api import _errors as yte

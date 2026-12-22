@@ -58,6 +58,12 @@ Jede Kaufempfehlung bekommt in jeder Liga einen Bietpreis:
 - + 2 % je Creator-Kauftipp oder eigenem Tipp, höchstens 4 %
 - insgesamt höchstens 15 % (Mitmanager: 25 %), nie unter dem geforderten Preis, auf volle 1.000 € aufgerundet
 
+**BIGBOYS** (`isBigboy`): sehr beliebt und sehr punktstark. Beliebtheit misst der Marktwert, Leistung die Ø-Punkte:
+- ab 40 Mio Marktwert und Ø 120, oder ab 30 Mio und Ø 150
+- Olise, Kimmich, Kane und Díaz zählen immer (`BIGBOY_NAMES`)
+- Grundaufschlag 10 % (Mitmanager: 15 %), bei fallendem Marktwert 8 % (12 %), höchstens 25 % (35 %)
+- +15 im Score, und vom Mitmanager-Overpay zählen höchstens 8 als Abzug
+
 Woher der Anstieg pro Tag kommt, in dieser Reihenfolge: frühere Tagesstände der Liga, „Seit gestern“, Marktwerte desselben Spielers aus
 deinen anderen Ligen (sie sind überall gleich, übernommen wird nur der Verlauf), sonst der Pfeil in der Liste (`arrow`). Zum Pfeil nach oben
 wird die Höhe geschätzt: mittlerer Anstieg der 5 ähnlich teuersten Spieler, die gerade steigen.

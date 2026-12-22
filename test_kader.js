@@ -68,6 +68,8 @@ b = pick([M("Leicht", "ABW", 90, 9, { team: "L" }), M("Schwer", "ABW", 90, 9, { 
 assert.strictEqual(b[0].name, "Leicht"); assert.strictEqual(b[0].score - b[1].score, 30);  // Gegner +15 / -15
 b = pick([M("Privat", "ABW", 90, 9, { seller: "manager", bid: { amount: 9720000, pct: 8 } }), M("Bank", "ABW", 90, 9, { seller: "kickbase" })]);
 assert.deepStrictEqual(names(b), ["Bank", "Privat"]); assert.strictEqual(b[0].score - b[1].score, 8);  // Overpay kostet Score
+b = pick([M("Star", "ABW", 90, 9, { bigboy: true, seller: "manager", bid: { amount: 1e7, pct: 15 } }), M("Normal", "ABW", 90, 9, { seller: "manager", bid: { amount: 1e7, pct: 15 } })]);
+assert.strictEqual(b[0].name, "Star"); assert.strictEqual(b[0].score - b[1].score, 22);  // +15 Bonus, nur 8 statt 15 Abzug
 b = pick([M("Teuer", "ABW", 90, 9), M("Passt", "ABW", 90, 9, { bid: { amount: 1e6 } })], 5e6);
 assert.strictEqual(b[0].name, "Passt"); assert.ok(b[1].tooExpensive);
 assert.strictEqual(pick([M("A", "ABW", 90, 9)], -5e6).length, 1);              // Konto im Minus: trotzdem Empfehlung
