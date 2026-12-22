@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T08:52+00:00",
+ "generated": "2026-12-22T09:43+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -107,14 +107,6 @@
      "quote": "David Raum 307 Rohpunkte und ich sage euch ehrlich, es ist eigentlich der Frechheit, dass der hier ohne Assist aus dem Spiel geht."
     },
     {
-     "source": "Kickbase Guide",
-     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
-     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
-     "date": "2026-12-18",
-     "kind": "mention",
-     "quote": "Was bei Viera auch so ein bisschen das Problem ist, die Arbeit gegen den Ball passt dann auch nicht so wirklich, äh oftmals einfach im leeren Raum drinnen gesta"
-    },
-    {
      "source": "Bredka",
      "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
      "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
@@ -181,150 +173,6 @@
      "date": "2026-12-18",
      "kind": "mention",
      "quote": "Brown Davis."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
-     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
-     "date": "2026-12-18",
-     "kind": "mention",
-     "quote": "Das heißt, man wird es wahrscheinlich verkapp mit Brown und Karl spielen."
-    }
-   ]
-  },
-  "Assignon": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
-     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
-     "date": "2026-12-18",
-     "kind": "mention",
-     "quote": "Ähm, denke dann eher ein Nathai als ein Assignon, weil Assignon letzte Woche seinen Shot bekommen hat und auch wenn er es nicht schlecht gemacht hat, darf man j"
-    }
-   ]
-  },
-  "Kimmich": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
-     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
-     "date": "2026-12-18",
-     "kind": "mention",
-     "quote": "Und Joshua Kimmich wird irgendwie an den Haaren gezerrt oder zieht jemand an den Haaren und kriegt dafür drei Spiele."
-    }
-   ]
-  },
-  "Maina": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
-     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
-     "date": "2026-12-18",
-     "kind": "mention",
-     "quote": "Gegner mit den Kölnern ebenfalls die ein oder andere Position, die ein bisschen vakant ist, hauptsächlich ob Johannsson rein rotieren könnte, entweder für den B"
-    }
-   ]
-  },
-  "Makengo": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
-     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
-     "date": "2026-12-18",
-     "kind": "mention",
-     "quote": "Die einzige vakante Position ist die Makengo-Position."
-    }
-   ]
-  },
-  "Müller": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
-     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
-     "date": "2026-12-18",
-     "kind": "mention",
-     "quote": "Ähm und dann ist halt die Frage, Vidovic, Müller, ob man da nochmal auf den Offensivpositionen ein bisschen austauscht."
-    }
-   ]
-  },
-  "Schlotterbeck": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
-     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
-     "date": "2026-12-18",
-     "kind": "mention",
-     "quote": "Schlotterbeck sollte reinkommen für Felix Nmecha."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Schlotterbeck, da kannst du den dennoch hervorheben oder einen Meyer, der hat auch noch gute Minuspunkte gemacht, gute Paraden vor allem, sonst wäre hier Leipzi"
-    },
-    {
-     "source": "Bredka",
-     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
-     "date": "2026-12-19",
-     "kind": "mention",
-     "quote": "Ich halte Schlotterbeck, Mitrovic, der Drom, Rots und Wærmann."
-    }
-   ]
-  },
-  "Wolf": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
-     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
-     "date": "2026-12-18",
-     "kind": "mention",
-     "quote": "Counterpart dann Marius Wolf, ähm könnte man auch mal mit einem Feller auf der Schiene gehen."
-    },
-    {
-     "source": "Bredka",
-     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
-     "date": "2026-12-19",
-     "kind": "mention",
-     "quote": "Ja, okay, Wolf spielt, ne?"
-    }
-   ]
-  },
-  "Zagadou": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Wer spielt am letzten Spieltag?! 🚨 Bundesliga Aufstellungs-Check | Kickbase",
-     "url": "https://www.youtube.com/watch?v=I7dYzEbpPdA",
-     "date": "2026-12-18",
-     "kind": "mention",
-     "quote": "Also fangen wir an mit Dan-Axel Zagadou."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Du hast vielleicht sogar noch einen Zagadou."
-    },
-    {
-     "source": "Bredka",
-     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
-     "date": "2026-12-19",
-     "kind": "mention",
-     "quote": "Ähm also was die Safety ist eigentlich, okay, Jakobs und Zagadou."
     }
    ]
   },
@@ -420,6 +268,26 @@
     }
    ]
   },
+  "Schlotterbeck": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Schlotterbeck, da kannst du den dennoch hervorheben oder einen Meyer, der hat auch noch gute Minuspunkte gemacht, gute Paraden vor allem, sonst wäre hier Leipzi"
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Ich halte Schlotterbeck, Mitrovic, der Drom, Rots und Wærmann."
+    }
+   ]
+  },
   "Stiller": {
    "creators": [
     {
@@ -429,6 +297,26 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Minus 50 von Baum und Stiller sieht auch noch in der letzten oder ja kurz vor Ende die gelb-rote."
+    }
+   ]
+  },
+  "Zagadou": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Du hast vielleicht sogar noch einen Zagadou."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Ähm also was die Safety ist eigentlich, okay, Jakobs und Zagadou."
     }
    ]
   },
@@ -465,6 +353,18 @@
      "date": "2026-12-19",
      "kind": "sell",
      "quote": "Hab Diaby und Posh verkauft, dafür Honorat und Prass gehalten."
+    }
+   ]
+  },
+  "Wolf": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Ja, okay, Wolf spielt, ne?"
     }
    ]
   },
