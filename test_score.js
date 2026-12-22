@@ -17,7 +17,7 @@ const signals = {
 const tips = [{ name: "C", kind: "sell", source: "TikTok", date: "2026-12-20" }, { name: "C", kind: "buy", source: "alt", date: "2026-11-01" }];
 const r = Object.fromEntries(scorePlayers(market, signals, tips, Date.parse("2026-12-21")).map((p) => [p.name, p]));
 
-assert.strictEqual(r.A.rec, "Kaufen");
+assert.strictEqual(r.A.rec, null);                                      // Auswahl macht buyPicks (test_kader.js)
 assert.deepStrictEqual(r.A.signals.map((s) => s.pts), [24, 15, 10]);   // Trend 2 %/T * 12, Creator (Winterpause 15), Neustart naht
 
 // Winterpause weit vor Neustart: kein Abzug, Creator-Kauf zählt 15; Länderspielpause weiter -6 und Creator 10
@@ -29,10 +29,10 @@ assert.deepStrictEqual(at({ type: "pause", pause: "lsp", days_to_restart: 12 }).
 assert.strictEqual(r.B.rec, "Verkaufen");
 assert.ok(r.B.signals.some((s) => s.label === "Status: verletzt"));
 assert.deepStrictEqual(r.C.signals.map((s) => s.label), ["MW heute +2,0 %", "Tipp: Verkauf (1)", "Neustart in 3 T"]); // alter Tipp ignoriert
-assert.strictEqual(r.C.rec, "Kaufen");                                  // 24 - 15 + 10 = 19
-// Bietpreis: an jeder Kaufempfehlung und nur dort
+assert.strictEqual(r.C.score, 19);                                      // 24 - 15 + 10
+// Bietpreis: an jedem Marktspieler, nicht am eigenen Kader
 const { bidPrice } = require("./score.js");
-for (const p of Object.values(r)) assert.strictEqual(!!p.bid, p.rec === "Kaufen", p.name);
+for (const p of Object.values(r)) assert.strictEqual(!!p.bid, !p.own, p.name);
 assert.strictEqual(r.A.bid.amount, 11236000);                           // 10,6 Mio + 1 % + 3 % (2 %/T) + 2 % Creator
 assert.strictEqual(bidPrice({ mv: 1000500 }, null, 0).amount, 1011000);  // Trend unbekannt: 1 %, auf 1.000 aufgerundet
 assert.strictEqual(bidPrice({ mv: 1e6 }, -3, 0).amount, 1010000);        // fallender Wert senkt nicht unter +1 %

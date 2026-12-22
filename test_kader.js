@@ -1,6 +1,6 @@
 // Selbsttest für kader.js: node test_kader.js
 const assert = require("node:assert");
-const { expectedPoints, bestLineup, sellPlan } = require("./kader.js");
+const { expectedPoints, bestLineup, sellPlan, buyPicks } = require("./kader.js");
 
 const P = (name, pos, avg, mv, extra = {}) => ({ name, pos, avg, mv: mv * 1e6, own: true, ...extra });
 const squad = [
@@ -48,4 +48,31 @@ const big = sellPlan(pts, -30e6, 0);
 assert.ok(big.loss > 0 && big.after >= 0 && big.sells.length <= 4);
 // Unerreichbar mit 4 Verkäufen
 assert.strictEqual(sellPlan(pts, -500e6, 0).sells, null);
+
+// Schätzung ohne Ø wächst mit der Wurzel: vierfacher Marktwert = doppelte Punkte, keine 400-Punkte-Spieler
+const est = expectedPoints([P("R", "MF", 60, 4), P("T", "MF", null, 16)]);
+assert.strictEqual(est[1].exp, 120);
+
+// Kaufempfehlungen: immer welche, nach Nutzen für den Kader, Gegner und Geld
+const M = (name, pos, avg, mv, extra = {}) => ({ name, pos, avg, mv: mv * 1e6, score: 0, signals: [], start: "sicher",
+  bid: { amount: mv * 1e6 }, ...extra });
+const mine = squad.map((p) => ({ ...p, score: 0, signals: [] }));
+const g = (ease) => [{ md: 15, opp: "X", home: true, ease }];
+const sig = { phase: { next_matchday: 15 }, fixtures: { L: g(1.15), S: g(0.85) } };
+const names = (ps) => ps.map((p) => p.name);
+const pick = (market, free = 100e6, bids = []) => buyPicks([...mine, ...market], { bids }, sig, free, Date.parse("2026-12-22"));
+let b = pick([M("Gut", "ABW", 90, 9), M("Schlecht", "ABW", 20, 9)]);
+assert.deepStrictEqual(names(b), ["Gut", "Schlecht"]);                         // auch schwache Auswahl liefert Empfehlungen
+assert.ok(b.every((p) => p.rec === "Kaufen" && p.bid));
+b = pick([M("Leicht", "ABW", 90, 9, { team: "L" }), M("Schwer", "ABW", 90, 9, { team: "S" })]);
+assert.strictEqual(b[0].name, "Leicht"); assert.strictEqual(b[0].score - b[1].score, 30);  // Gegner +15 / -15
+b = pick([M("Teuer", "ABW", 90, 9), M("Passt", "ABW", 90, 9, { bid: { amount: 1e6 } })], 5e6);
+assert.strictEqual(b[0].name, "Passt"); assert.ok(b[1].tooExpensive);
+assert.strictEqual(pick([M("A", "ABW", 90, 9)], -5e6).length, 1);              // Konto im Minus: trotzdem Empfehlung
+b = pick([M("V", "MF", 90, 9, { status: "verletzt" }), M("N", "MF", 90, 9, { start: "ausgeschlossen" }), M("Null", "MF", 0, 1),
+  M("Schon", "MF", 90, 9), M("Alt", "MF", 90, 9)], 1e8, [{ name: "Schon", amount: 1 }, { name: "Alt", amount: 1, expires_at: "2026-12-01T00:00:00" }]);
+assert.deepStrictEqual(names(b), ["Alt"]);                                     // nur abgelaufenes Gebot zählt nicht als Gebot
+b = pick([M("Ersatz", "TW", 84, 1, { start: null, points: 420 })]);            // 5 von 14 Einsätzen
+assert.strictEqual(b[0].exp, 30);
+assert.strictEqual(pick([1, 2, 3, 4, 5, 6, 7].map((i) => M("P" + i, "MF", 50 + i, 5))).length, 5);
 console.log("ok");

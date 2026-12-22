@@ -25,6 +25,16 @@ assert hits["Harry Kane"][0]["kind"] == "neutral", hits  # Verletzung im anderen
 assert "Thomas Müller" not in match_items([item("Müller verletzt")], pats, NEWS_RULES, "neutral")  # Nachname doppelt
 hits = match_items([item("Musiala jetzt verkaufen!"), item("Kane: Kauftipp der Woche")], pats, CREATOR_RULES, "mention")
 assert hits["Jamal Musiala"][0]["kind"] == "sell" and hits["Harry Kane"][0]["kind"] == "buy", hits
+# Gegner: schwacher Gegner zu Hause ist leicht, starker auswärts schwer; gespielte Spiele zählen nur für die Stärke
+from update import fixtures
+def game(md, day, h, a, res=None):
+    return {"matchDateTimeUTC": f"2027-01-{day:02}T14:30:00Z", "group": {"groupOrderID": md}, "matchIsFinished": res is not None,
+            "team1": {"teamId": h, "shortName": "H"}, "team2": {"teamId": a, "shortName": "A"},
+            "matchResults": [{"resultTypeID": 2, "pointsTeam1": res[0], "pointsTeam2": res[1]}] if res else []}
+fx = fixtures([game(1, 1, 40, 80, (3, 0)), game(3, 20, 80, 7), game(2, 10, 7, 80), game(4, 27, 40, 7)], T("2027-01-05T00:00"))
+assert [(g["md"], g["opp"], g["home"]) for g in fx["BVB"]] == [(2, "FCU", True), (3, "FCU", False), (4, "FCB", False)], fx
+assert fx["BVB"][0]["ease"] == 1.2 and fx["BVB"][2]["ease"] == 0.8, fx
+
 # Videos werden genau einmal gespeichert, alte fliegen raus, gezählt wird nur das Fenster
 import urllib.error
 import update

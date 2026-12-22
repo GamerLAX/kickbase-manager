@@ -2,7 +2,7 @@
 // Jedes Signal bleibt einzeln sichtbar (label, pts, links), damit die Empfehlung nachvollziehbar ist.
 const DAY = 864e5;
 const STATUS_PTS = { verletzt: -40, aufbautraining: -25, gesperrt: -30, angeschlagen: -15, fraglich: -15 };
-const BUY_AT = 10, SELL_AT = -10;
+const SELL_AT = -10;
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const pct = (x) => (x > 0 ? "+" : "") + x.toFixed(1).replace(".", ",") + " %";
 
@@ -89,9 +89,10 @@ function scorePlayers(market, signals, tips, now = Date.now()) {
     if (phase) sig.push(phase);
 
     const score = sig.reduce((a, x) => a + x.pts, 0);
-    const rec = p.own ? (score <= SELL_AT ? "Verkaufen" : "Halten") : score >= BUY_AT ? "Kaufen" : null;
+    // Kaufempfehlungen wählt buyPicks() in kader.js aus, weil dafür Kader und Geld nötig sind
+    const rec = p.own ? (score <= SELL_AT ? "Verkaufen" : "Halten") : null;
     const buyTips = [...(s.creators || []), ...myTips].filter((x) => x.kind === "buy").length;
-    const bid = rec === "Kaufen" ? bidPrice(p, daily, buyTips) : null;
+    const bid = p.own ? null : bidPrice(p, daily, buyTips);
     return { ...p, score, rec, bid, signals: sig.filter((x) => x.pts !== 0) };
   });
 }

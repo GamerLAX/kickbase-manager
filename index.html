@@ -186,7 +186,8 @@ function card(p) {
     <div class="top"><span class="name">${esc(p.name)}</span>${p.rec ? `<span class="pill ${esc(p.rec)}">${esc(p.rec)}</span>` : ""}</div>
     <div class="top"><span class="meta">${esc([p.team, p.pos].filter(Boolean).join(" · "))} · MW ${mio(p.mv)}${p.price ? ` · Preis ${mio(p.price)}` : ""}</span>
       <span class="score">Score ${p.score > 0 ? "+" : ""}${p.score}</span></div>
-    ${p.bid ? `<div class="bid">Biete <b>${eur(p.bid.amount)}</b> <span class="meta">(${pct(p.bid.pct)} zum Marktwert)</span></div>` : ""}
+    ${p.bid ? `<div class="bid">Biete <b>${eur(p.bid.amount)}</b> <span class="meta">(${pct(p.bid.pct)} zum Marktwert)${p.tooExpensive ? ' · <span class="neg">mehr als dein freies Geld</span>' : ""}</span></div>
+      <div class="meta">${dec(p.exp)} erwartete Punkte${p.next.length ? ` · nächste Gegner: ${esc(p.next.map((g) => `${g.opp} (${g.home ? "H" : "A"})`).join(", "))}` : ""}</div>` : ""}
     <div class="chips">${chips || '<span class="meta">keine Signale</span>'}</div>${detail}</div>`;
 }
 
@@ -317,14 +318,16 @@ function render() {
     `<option ${n === name ? "selected" : ""}>${esc(n)}</option>`).join("") || "<option>keine Liga</option>";
   const players = scorePlayers(league, signals, loadTips(), now);
   const last = league.snapshots.at(-1);
-  const buy = players.filter((p) => p.rec === "Kaufen").sort((a, b) => b.score - a.score).slice(0, 12);
   const squad = players.filter((p) => p.own).sort((a, b) => a.score - b.score);
   const exp = expectedPoints(squad, signals);
   const lu = bestLineup(exp);
 
   renderPending();
   renderLineup(exp, lu);
-  renderCalc(last, renderBids(name, league, players, now), exp, lu);
+  const activeBids = renderBids(name, league, players, now);
+  renderCalc(last, activeBids, exp, lu);
+  const free = last?.budget == null ? null : last.budget - activeBids.reduce((a, b) => a + b.amount, 0);
+  const buy = buyPicks(players, league, signals, free, now);
 
   document.getElementById("sub").textContent = last
     ? `${name}: Marktdaten vom ${de(last.date)}${last.budget != null ? ` · Kontostand ${eur(last.budget)}` : ""} · ${players.length} Spieler bewertet`
@@ -339,7 +342,9 @@ function render() {
     banners.push(`<div class="banner warn"><b>Marktdaten sind veraltet</b> (${de(last.date)}). Lade eine neue Aufnahme hoch.</div>`);
   document.getElementById("banners").innerHTML = banners.join("");
 
-  document.getElementById("buy").innerHTML = buy.map(card).join("") || '<p class="empty">Gerade keine klare Kaufempfehlung.</p>';
+  document.getElementById("buy").innerHTML = (buy.length && free != null ? `<p class="meta">Frei nach deinen Geboten: <b class="${free < 0 ? "neg" : "pos"}">${eur(free)}</b>.
+      ${free < 0 ? `${last.budget > 0 ? "Deine Gebote verplanen mehr, als du hast. Für weitere Käufe erst Gebote zurückziehen oder verkaufen." : "Vor jedem Kauf erst verkaufen."} Bis zum nächsten Spieltag musst du bei mindestens 0 € sein.` : ""} Die beste Wahl steht oben.</p>` : "")
+    + (buy.map(card).join("") || '<p class="empty">Kein passender Spieler auf dem erfassten Transfermarkt. Lade eine neue Aufnahme hoch.</p>');
   document.getElementById("squad").innerHTML = squad.map(card).join("") || '<p class="empty">Kader noch nicht erfasst.</p>';
   document.getElementById("names").innerHTML = players.map((p) => `<option value="${esc(p.name)}">`).join("");
   document.getElementById("tips").innerHTML = loadTips().map((t, i) =>

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T17:49+00:00",
+ "generated": "2026-12-22T18:07+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -7,7 +7,411 @@
   "restart": "2027-01-08T19:30:00+00:00",
   "next_matchday": 15
  },
+ "fixtures": {
+  "BVB": [
+   {
+    "md": 15,
+    "opp": "M05",
+    "home": true,
+    "ease": 1.06
+   },
+   {
+    "md": 16,
+    "opp": "KOE",
+    "home": false,
+    "ease": 0.98
+   },
+   {
+    "md": 17,
+    "opp": "SCF",
+    "home": true,
+    "ease": 0.95
+   }
+  ],
+  "M05": [
+   {
+    "md": 15,
+    "opp": "BVB",
+    "home": false,
+    "ease": 0.87
+   },
+   {
+    "md": 16,
+    "opp": "TSG",
+    "home": true,
+    "ease": 1.04
+   },
+   {
+    "md": 17,
+    "opp": "VfB",
+    "home": false,
+    "ease": 0.98
+   }
+  ],
+  "VfB": [
+   {
+    "md": 15,
+    "opp": "FCA",
+    "home": true,
+    "ease": 1.03
+   },
+   {
+    "md": 16,
+    "opp": "RBL",
+    "home": false,
+    "ease": 0.91
+   },
+   {
+    "md": 17,
+    "opp": "M05",
+    "home": true,
+    "ease": 1.06
+   }
+  ],
+  "FCA": [
+   {
+    "md": 15,
+    "opp": "VfB",
+    "home": false,
+    "ease": 0.98
+   },
+   {
+    "md": 16,
+    "opp": "BMG",
+    "home": true,
+    "ease": 1.16
+   },
+   {
+    "md": 17,
+    "opp": "HSV",
+    "home": false,
+    "ease": 0.98
+   }
+  ],
+  "TSG": [
+   {
+    "md": 15,
+    "opp": "SVE",
+    "home": true,
+    "ease": 1.04
+   },
+   {
+    "md": 16,
+    "opp": "M05",
+    "home": false,
+    "ease": 0.98
+   },
+   {
+    "md": 17,
+    "opp": "RBL",
+    "home": true,
+    "ease": 0.99
+   }
+  ],
+  "SVE": [
+   {
+    "md": 15,
+    "opp": "TSG",
+    "home": false,
+    "ease": 0.96
+   },
+   {
+    "md": 16,
+    "opp": "SGE",
+    "home": true,
+    "ease": 1.04
+   },
+   {
+    "md": 17,
+    "opp": "SVW",
+    "home": false,
+    "ease": 0.96
+   }
+  ],
+  "SGE": [
+   {
+    "md": 15,
+    "opp": "S04",
+    "home": true,
+    "ease": 1.1
+   },
+   {
+    "md": 16,
+    "opp": "SVE",
+    "home": false,
+    "ease": 0.96
+   },
+   {
+    "md": 17,
+    "opp": "FCB",
+    "home": true,
+    "ease": 0.96
+   }
+  ],
+  "S04": [
+   {
+    "md": 15,
+    "opp": "SGE",
+    "home": false,
+    "ease": 0.96
+   },
+   {
+    "md": 16,
+    "opp": "SVW",
+    "home": true,
+    "ease": 1.04
+   },
+   {
+    "md": 17,
+    "opp": "B04",
+    "home": false,
+    "ease": 0.86
+   }
+  ],
+  "KOE": [
+   {
+    "md": 15,
+    "opp": "SCF",
+    "home": true,
+    "ease": 0.95
+   },
+   {
+    "md": 16,
+    "opp": "BVB",
+    "home": true,
+    "ease": 0.95
+   },
+   {
+    "md": 17,
+    "opp": "SCP",
+    "home": false,
+    "ease": 1.02
+   }
+  ],
+  "SCF": [
+   {
+    "md": 15,
+    "opp": "KOE",
+    "home": false,
+    "ease": 0.98
+   },
+   {
+    "md": 16,
+    "opp": "HSV",
+    "home": true,
+    "ease": 1.06
+   },
+   {
+    "md": 17,
+    "opp": "BVB",
+    "home": false,
+    "ease": 0.87
+   }
+  ],
+  "SCP": [
+   {
+    "md": 15,
+    "opp": "RBL",
+    "home": true,
+    "ease": 0.99
+   },
+   {
+    "md": 16,
+    "opp": "FCU",
+    "home": false,
+    "ease": 1.07
+   },
+   {
+    "md": 17,
+    "opp": "KOE",
+    "home": true,
+    "ease": 1.06
+   }
+  ],
+  "RBL": [
+   {
+    "md": 15,
+    "opp": "SCP",
+    "home": false,
+    "ease": 1.02
+   },
+   {
+    "md": 16,
+    "opp": "VfB",
+    "home": true,
+    "ease": 1.06
+   },
+   {
+    "md": 17,
+    "opp": "TSG",
+    "home": false,
+    "ease": 0.96
+   }
+  ],
+  "BMG": [
+   {
+    "md": 15,
+    "opp": "FCB",
+    "home": true,
+    "ease": 0.96
+   },
+   {
+    "md": 16,
+    "opp": "FCA",
+    "home": false,
+    "ease": 0.95
+   },
+   {
+    "md": 17,
+    "opp": "FCU",
+    "home": true,
+    "ease": 1.15
+   }
+  ],
+  "FCB": [
+   {
+    "md": 15,
+    "opp": "BMG",
+    "home": false,
+    "ease": 1.08
+   },
+   {
+    "md": 16,
+    "opp": "B04",
+    "home": true,
+    "ease": 0.94
+   },
+   {
+    "md": 17,
+    "opp": "SGE",
+    "home": false,
+    "ease": 0.96
+   }
+  ],
+  "SVW": [
+   {
+    "md": 15,
+    "opp": "FCU",
+    "home": true,
+    "ease": 1.15
+   },
+   {
+    "md": 16,
+    "opp": "S04",
+    "home": false,
+    "ease": 1.02
+   },
+   {
+    "md": 17,
+    "opp": "SVE",
+    "home": true,
+    "ease": 1.04
+   }
+  ],
+  "FCU": [
+   {
+    "md": 15,
+    "opp": "SVW",
+    "home": false,
+    "ease": 0.96
+   },
+   {
+    "md": 16,
+    "opp": "SCP",
+    "home": true,
+    "ease": 1.1
+   },
+   {
+    "md": 17,
+    "opp": "BMG",
+    "home": false,
+    "ease": 1.08
+   }
+  ],
+  "HSV": [
+   {
+    "md": 15,
+    "opp": "B04",
+    "home": true,
+    "ease": 0.94
+   },
+   {
+    "md": 16,
+    "opp": "SCF",
+    "home": false,
+    "ease": 0.87
+   },
+   {
+    "md": 17,
+    "opp": "FCA",
+    "home": true,
+    "ease": 1.03
+   }
+  ],
+  "B04": [
+   {
+    "md": 15,
+    "opp": "HSV",
+    "home": false,
+    "ease": 0.98
+   },
+   {
+    "md": 16,
+    "opp": "FCB",
+    "home": false,
+    "ease": 0.88
+   },
+   {
+    "md": 17,
+    "opp": "S04",
+    "home": true,
+    "ease": 1.1
+   }
+  ]
+ },
  "players": {
+  "Moreira": {
+   "news": [
+    {
+     "source": "kicker Bundesliga News",
+     "title": "Prinzip Ketchup-Flasche: Moreiras Schritt aus der Falle",
+     "url": "https://www.kicker.de/prinzip-ketchup-flasche-moreiras-schritt-aus-der-falle-1282758/artikel#omrss",
+     "date": "2026-12-21",
+     "kind": "neutral",
+     "quote": "Neun Spieltage arbeitete Afonso Moreira erfolglos an seinem ersten Bundesliga-Treffer und hatte damit schwer zu kämpfen."
+    }
+   ],
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Moreira macht die wieder 270 Punkte schick."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Moreira, er hat Chabo, Diger."
+    }
+   ]
+  },
+  "Schmetgens": {
+   "news": [
+    {
+     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
+     "title": "Welche deutschen Talente sich zur Freude von Jürgen Klopp entfalten",
+     "url": "https://www.sportschau.de/fussball/bundesliga/welche-deutschen-talente-sich-zur-freude-von-juergen-klopp-entfalten,welche-deutschen-talente-sich-zur-freude-von-juergen-klopp-entfalten-100.html",
+     "date": "2026-12-22",
+     "kind": "neutral",
+     "quote": "Erst Younes Ebnoutalib und Wael Mohya, bald vielleicht Mick Schmetgens und Francis Onyeka: Jürgen Klopp schöpft in der Bundesliga aus einem größeren Talentpool "
+    }
+   ]
+  },
   "El Mala": {
    "news": [
     {
@@ -84,6 +488,102 @@
     }
    ]
   },
+  "Suzuki": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=HSbH8NG88Lg",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Icky, Fernandez, Grunbeck, Suzuki, Fairman, Fairman, for Joey Fairman Fernandez."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Suzuki trifft relativ früh zum Eins zu Null."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Suzuki."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Alle außer Suzuki."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ähm Also Suzuki, Führich oder Guirassy."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Ich gehe davon aus, wie ich ihn kenne, dass er noch Suzuki und Bahn nimmt."
+    }
+   ]
+  },
+  "Baumgartner": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "[musik] Alleine das Ding von Baumgartner und das Ding von äh Romelu, die wirklich das leere Tor nicht treffen."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Baumgartner, Gruda, Nusa, Henrik."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Also, Baumgartner, Fairmann, Gnabri checke ich alles."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Baumgartner auch interessant."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Weil in Romo darf man nicht unterschätzen, äh Baumgartner ist sowieso dann basically gesetzt und äh auch ein Titiyam Gomis wird da seine Einsätze bekommen."
+    }
+   ]
+  },
   "Bischof": {
    "creators": [
     {
@@ -157,6 +657,50 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Der einzige Unterschied ist, dass Futkeu ein klassisches Greuther Fürth Futkeu gespielt äh gespielt gemacht hat."
+    }
+   ]
+  },
+  "Kleindienst": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Sind sehr stark aus der Pause gekommen und belohnen sich dann auch in Form von Tim Kleindienst hier mit dem zwischenzeitlichen Eins zu Eins."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Kleindienst kommt endlich auch mal wieder in Fahrt und macht hier seinen Scorer."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Nee, Tim Kleindienst für 6,7."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Tim Kleindienst, Alexis Claude-Maurice und Chabot."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Wir haben hier zwar nicht das leichteste Matchup, aber wir haben einen Kleindienst, der sich im letzten Spiel gegen Schalke auf jeden Fall wieder angemeldet hat"
     }
    ]
   },
@@ -436,6 +980,70 @@
     }
    ]
   },
+  "Guirassy": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Guirassy dementsprechend, was soll er da machen?"
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Nusa und Guirassy beide Hattrick und gut ist."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ähm, Guirassy."
+    }
+   ]
+  },
+  "Nusa": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Baumgartner, Gruda, Nusa, Henrik."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Nusa und Guirassy beide Hattrick und gut ist."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Abdullaho weiß nicht Antonio Nusa Diger, es werden so viele 30 Millionen Spieler hier sein."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "sell",
+     "quote": "Karl für Nusa abgeben oder Kwanza für Futgoy?"
+    }
+   ]
+  },
   "Orban": {
    "creators": [
     {
@@ -472,6 +1080,34 @@
     }
    ]
   },
+  "Pieper": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "buy",
+     "quote": "Auf Pieper würde ich gehen, den einen würde ich mir einkiepen aus meiner Sicht mit einer der geilsten Keeper, die es aktuell in diesem Spiel gibt."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Ranatsch statt Pieper gestellt, der macht heute Tor und 200 plus."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Pieper halten, wenn ich den zugelost bekommen hätte, ja, würd ich machen."
+    }
+   ]
+  },
   "Posch": {
    "creators": [
     {
@@ -497,6 +1133,34 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Baku, Posch, Behrens."
+    }
+   ]
+  },
+  "Prömel": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Chabot könnte eine sehr sehr heiße Aktie auch werden und da muss man halt gucken, ob es Nartey, Prömel oder Spalv sein wird, aber ich würde mich definitiv auf d"
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Dicker, ich glaub, ich glaube, der hat Hustekick auf Prömel bekommen, ne?"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Jetzt ist die Frage, wird ein Prömel oder Nartey starten?"
     }
    ]
   },
@@ -616,6 +1280,18 @@
     }
    ]
   },
+  "Bensebaini": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Zimmer, Schick statt Bensebaini gestellt."
+    }
+   ]
+  },
   "Dina Ebimbe": {
    "creators": [
     {
@@ -625,6 +1301,38 @@
      "date": "2026-12-19",
      "kind": "mention",
      "quote": "Ja, kein Ebimbe, ne?"
+    }
+   ]
+  },
+  "Gruber": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Da Costa, Gruber, Posh."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Kapaldo Gruber Hansen Henriks stark Tabsoba auch Budget Killer."
+    }
+   ]
+  },
+  "Götze": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Cella, Götze, Stecker spielt."
     }
    ]
   },
@@ -660,6 +1368,54 @@
     }
    ]
   },
+  "Maza": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Maza Tor eingeleitet."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Wermann, Maza stimmt."
+    }
+   ]
+  },
+  "Medina": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Widmer, Hack, Garcia, Medina, Tapsoba, okay."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Also, Ulreich ist tot, aber Amiri, Stanisic, Rots und Medina, Brudi."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Bowie, Brackelmann, Hansen, Medina, Rote, Riason, Wöber, beste, Carasor, Keitel, Leimer, Reis, Deal."
+    }
+   ]
+  },
   "Prass": {
    "creators": [
     {
@@ -677,6 +1433,18 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Ich glaube, das wäre mir so ein bisschen zu heiß mit einem Prass und so."
+    }
+   ]
+  },
+  "Santos": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Kaio Santos Tor kann sein, ein Treffer wird geknallt."
     }
    ]
   },
@@ -760,6 +1528,26 @@
     }
    ]
   },
+  "Eggestein": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Wir haben ein Eggestein Diger."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Eggestein, Szoboszlai, Führich oder Guirassy als dritten Mann für Soft Reset mitnehmen?"
+    }
+   ]
+  },
   "Fleck": {
    "creators": [
     {
@@ -769,6 +1557,42 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Einfach den Kanal bis Sommer verfolgen, dann werde ich sauäufig sagen, jo, dann haben wir Fleck, Reit, Tanaka, Zimmerschied ist okay."
+    }
+   ]
+  },
+  "Friedrich": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Wir haben Agu, Banks, Becker, Koder, Friedrich, Möllerwolfe."
+    }
+   ]
+  },
+  "Hein": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Hein im Tor solide, aber ich würde mal ich würde total preferieren kein Goli zu haben."
+    }
+   ]
+  },
+  "Hoffmeier": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Hoffmeier Köhn Davraum."
     }
    ]
   },
@@ -929,6 +1753,18 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Ich finde Sano arbeitet auch sehr sehr viel."
+    }
+   ]
+  },
+  "Friedl": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Er hat sich für Minjey, Friedl und El Mala entschieden."
     }
    ]
   },

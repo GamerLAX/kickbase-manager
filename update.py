@@ -80,6 +80,36 @@ def matchdays(matches):
     return [(md, min(ts), max(ts)) for md, ts in sorted(days.items())]
 
 
+# OpenLigaDB-Vereins-ID -> Kürzel in Kickbase; nach Auf-/Abstieg ergänzen (fehlende stehen im Log)
+TEAMS = {40: "FCB", 1635: "RBL", 9: "S04", 7: "BVB", 100: "HSV", 91: "SGE", 175: "TSG", 16: "VfB", 198: "SVE", 6: "B04",
+         81: "M05", 65: "KOE", 134: "SVW", 31: "SCP", 112: "SCF", 95: "FCA", 87: "BMG", 80: "FCU"}
+
+
+def fixtures(matches, now, n=3):
+    """{Kürzel: die nächsten n Spiele mit Gegner und ease}. ease > 1 = leichter Gegner, aus dessen Punkten pro Spiel
+    in dieser Saison (Durchschnittsgegner = 1) plus Heimvorteil, begrenzt auf 0,8 bis 1,2."""
+    pts, games, nxt = Counter(), Counter(), {}
+    for m in matches:
+        final = next((r for r in m.get("matchResults", []) if r.get("resultTypeID") == 2), None)
+        if m.get("matchIsFinished") and final:
+            a, b = final["pointsTeam1"], final["pointsTeam2"]
+            for t, d in ((m["team1"]["teamId"], a - b), (m["team2"]["teamId"], b - a)):
+                games[t] += 1
+                pts[t] += 3 if d > 0 else d == 0
+    avg = sum(pts.values()) / sum(games.values()) if games else 0
+    for m in sorted(matches, key=lambda m: m["matchDateTimeUTC"]):
+        if m.get("matchIsFinished") or datetime.fromisoformat(m["matchDateTimeUTC"].replace("Z", "+00:00")) < now:
+            continue
+        h, a = m["team1"]["teamId"], m["team2"]["teamId"]
+        for team, opp, home in ((h, a, True), (a, h, False)):
+            strength = pts[opp] / games[opp] if games[opp] else avg
+            ease = 1 + 0.12 * (avg - strength) + (0.04 if home else -0.04)
+            nxt.setdefault(TEAMS.get(team, str(team)), []).append(
+                {"md": m["group"]["groupOrderID"], "opp": TEAMS.get(opp, m["team2" if home else "team1"].get("shortName", "?")),
+                 "home": home, "ease": round(min(1.2, max(0.8, ease)), 2)})
+    return {t: v[:n] for t, v in nxt.items()}
+
+
 def pause_kind(last_kickoff):
     return "winterpause" if last_kickoff.month == 12 else "lsp"
 
@@ -227,10 +257,16 @@ def main():
     store = json.loads(STORE.read_text("utf-8")) if STORE.exists() else {}
     names = sorted({p["name"] for lg in market["leagues"].values() for s in lg["snapshots"][-3:] for p in s["players"]})
     now = datetime.now(timezone.utc)
-    out = {"generated": now.isoformat(timespec="minutes"), "phase": None, "players": {}, "errors": []}
+    out = {"generated": now.isoformat(timespec="minutes"), "phase": None, "fixtures": {}, "players": {}, "errors": []}
 
     try:
-        out["phase"] = phase(matchdays(json.loads(get(OPENLIGADB.format(season(now))))), now)
+        matches = json.loads(get(OPENLIGADB.format(season(now))))
+        out["phase"] = phase(matchdays(matches), now)
+        out["fixtures"] = fixtures(matches, now)
+        missing = {p["team"] for lg in market["leagues"].values() for s in lg["snapshots"][-1:] for p in s["players"]
+                   if p.get("team") and p["team"] not in out["fixtures"]}
+        if missing:
+            log(f"Ohne Spielplan (Kürzel in TEAMS ergänzen?): {sorted(missing)}")
     except Exception as e:
         out["errors"].append(f"Spielplan: {e}")
         log(f"FEHLER Spielplan: {e}")

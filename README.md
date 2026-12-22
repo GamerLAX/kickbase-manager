@@ -38,6 +38,16 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt als Chips, welch
 - Ein Upload landet nur dann in einer Liga, wenn der gelesene Liga-Name genau zu einer bekannten Liga passt. Sonst kommt er in `pending`, und die Seite fragt nach.
 - Die Antwort schreibt die Seite in `data/answers.json`. Die Action `apply.yml` ordnet den Upload dann mit `inbox.py apply` zu.
 
+## Kaufempfehlungen (`kader.js`, `buyPicks`)
+Jede Liga zeigt immer die 5 sinnvollsten Spieler ihres erfassten Transfermarkts. Der Score ist die Summe aus:
+- Markt-Score: Marktwerttrend, Status, News, Creator, eigene Tipps
+- Startelf: 0,3 Punkte je erwartetem Punkt, um den der Spieler deine beste Elf verstärkt, höchstens 30
+- Preis-Leistung: erwartete Punkte gegen das Übliche für diesen Marktwert, ±20
+- Gegner: Stärke der nächsten 3 Gegner (deren Punkte pro Spiel) und Heimvorteil, ±15
+- −10, wenn das Gebot über deinem freien Geld liegt (Kontostand − Gebote)
+
+Nicht dabei sind Verletzte, Gesperrte, Spieler ohne Einsatzchance und Spieler, auf die du schon bietest. Die Gewichte sind geschätzt.
+
 ## Bietpreis (`score.js`, `bidPrice`)
 Jede Kaufempfehlung bekommt in jeder Liga einen Bietpreis:
 - Marktwert + 1 % Grundaufschlag

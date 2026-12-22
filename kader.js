@@ -10,15 +10,18 @@ const median = (xs) => {
   return s.length ? (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2 : null;
 };
 
+// Übliche Ø-Punkte je Wurzel-Million. Wurzel statt linear: 50 Mio bringen nicht zehnmal so viele Punkte wie 5 Mio.
+const pointsPerRoot = (ps) => median(ps.filter((p) => p.avg > 0 && p.mv).map((p) => p.avg / Math.sqrt(p.mv / 1e6)));
+
 // Erwartete Punkte = Ø-Punkte × Status × Startelf-Chance × News. Jeder Faktor landet als Begründung in "why".
 function expectedPoints(squad, signals = {}) {
   // ohne Ø-Punkte: aus dem Marktwert schätzen, im Verhältnis der Spieler, deren Ø bekannt ist
-  const ratio = median(squad.filter((p) => p.avg != null && p.mv).map((p) => p.avg / (p.mv / 1e6)));
+  const ratio = pointsPerRoot(squad);
   return squad.map((p) => {
     const why = [];
     let base;
     if (p.avg != null) { base = p.avg; why.push(`Ø ${dec(p.avg)} P`); }
-    else if (ratio != null) { base = r1((p.mv / 1e6) * ratio); why.push(`Ø geschätzt ${dec(base)} P (aus Marktwert)`); }
+    else if (ratio != null) { base = r1(Math.sqrt(p.mv / 1e6) * ratio); why.push(`Ø geschätzt ${dec(base)} P (aus Marktwert)`); }
     else { base = r1(p.mv / 1e6); why.push(`keine Ø-Punkte: Marktwert ${dec(base)} Mio als Ersatz`); }
     let f = 1;
     const st = p.status || "fit";
@@ -79,4 +82,47 @@ function sellPlan(squad, budget, bidSum) {
   return { saldo, need, ...best, after: saldo + best.proceeds };
 }
 
-if (typeof module !== "undefined") module.exports = { expectedPoints, bestLineup, sellPlan, FORMATIONS };
+// Kaufempfehlungen: immer die n sinnvollsten Marktspieler einer Liga. Zum Markt-Score aus score.js (Trend, Status, News,
+// Creator, Tipps) kommen Punkte für die eigene Startelf, Preis-Leistung, Gegner und freies Geld, jeweils als Chip sichtbar.
+// Ausgeschlossen: verletzt, gesperrt, spielt nicht, ohne erwartete Punkte, oder du bietest schon.
+// shortcut: Gewichte sind geschätzt; nachjustieren, wenn Spieltage und Marktwerte zeigen, welche Käufe sich gelohnt haben
+function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
+  const played = (signals.phase?.next_matchday || 1) - 1;
+  const bidding = new Set((league.bids || []).filter((b) => !b.expires_at || Date.parse(b.expires_at) > now).map((b) => b.name));
+  const all = expectedPoints(players, signals);
+  const own = all.filter((p) => p.own), before = bestLineup(own).total;
+  const usual = pointsPerRoot(all) || 0;
+  const limit = (x, m) => Math.max(-m, Math.min(m, Math.round(x)));
+  const picks = [];
+  for (const p of all) {
+    if (p.own || bidding.has(p.name) || ["verletzt", "gesperrt"].includes(p.status) || p.start === "ausgeschlossen") continue;
+    let { exp, why } = p;
+    if (p.start == null && p.avg > 0 && p.points > 0 && played > 0) {  // Startchance unbekannt: Einsätze als Anhaltspunkt
+      const games = Math.min(played, Math.round(p.points / p.avg));
+      exp = r1((exp * games) / played);
+      why = [...why, `Startchance unbekannt, ${games} von ${played} Einsätzen`];
+    }
+    if (exp <= 0) continue;
+    const extra = [];
+    const gain = r1(bestLineup([...own, { ...p, exp }]).total - before);
+    if (gain > 0) extra.push({ label: `Startelf +${dec(gain)} P`, pts: Math.min(30, Math.round(gain * 0.3)),
+      why: `Verstärkt deine Startelf um ${dec(gain)} erwartete Punkte (${dec(exp)} P: ${why.join(", ")}).` });
+    const normal = r1(usual * Math.sqrt(p.mv / 1e6));
+    extra.push({ label: `Preis-Leistung ${exp >= normal ? "gut" : "schwach"}`, pts: limit((exp - normal) * 0.3, 20),
+      why: `${dec(exp)} erwartete Punkte, für diesen Marktwert üblich sind ${dec(normal)}.` });
+    const next = signals.fixtures?.[p.team] || [];
+    if (next.length) {
+      const ease = next.reduce((a, g) => a + g.ease, 0) / next.length;
+      extra.push({ label: `Gegner ${ease >= 1.02 ? "leicht" : ease <= 0.98 ? "schwer" : "mittel"}`, pts: limit((ease - 1) * 100, 15),
+        why: `Nächste Spiele: ${next.map((g) => `${g.opp} (${g.home ? "heim" : "auswärts"})`).join(", ")}.` });
+    }
+    const tooExpensive = free != null && p.bid.amount > free;
+    // Bei leerem Konto gilt das für alle gleich und sagt nichts über die Reihenfolge
+    if (tooExpensive && free > 0) extra.push({ label: "über deinem freien Geld", pts: -10, why: "Dafür müsstest du vorher verkaufen oder Gebote zurückziehen." });
+    picks.push({ ...p, exp, rec: "Kaufen", tooExpensive, next, score: p.score + extra.reduce((a, x) => a + x.pts, 0),
+      signals: [...extra.filter((x) => x.pts !== 0), ...p.signals] });
+  }
+  return picks.sort((a, b) => b.score - a.score).slice(0, n);
+}
+
+if (typeof module !== "undefined") module.exports = { expectedPoints, bestLineup, sellPlan, buyPicks, FORMATIONS };
