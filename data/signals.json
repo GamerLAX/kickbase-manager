@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T12:07+00:00",
+ "generated": "2026-12-22T13:53+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -8,6 +8,36 @@
   "next_matchday": 15
  },
  "players": {
+  "El Mala": {
+   "news": [
+    {
+     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
+     "title": "Bundesliga: Köln und El Mala kontern den Mainzer Frühstart",
+     "url": "https://www.sportschau.de/fussball/bundesliga/koeln-und-el-mala-kontern-mainzer-fruehstart,video-bundesliga-1-fsv-mainz-05-1-fc-koeln-zusammenfassung-100.html",
+     "date": "2026-12-21",
+     "kind": "neutral",
+     "quote": "Bundesliga: Köln und El Mala kontern den Mainzer Frühstart."
+    }
+   ],
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ich fand Mainz auch in dieser Anfangsphase wirklich sehr solide, die haben es gut gespielt und ähm ja, das liegt dann einfach nur daran, dass Köln dann aktuell "
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "24 Millionen für einen El Mala bei solchen Matchups beim Reset, Preis-Leistung absolut schwach."
+    }
+   ]
+  },
   "Ayhan": {
    "news": [
     {
@@ -45,6 +75,34 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Ein Bischof mit 320, Dias hat wieder alle, die ihn gehalten haben, belohnt."
+    }
+   ]
+  },
+  "Diaby": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Patrick Schick funktioniert weiterhin, Ibo Mazar ist ein Freak und ähm ja, man über, also man geht hier sehr früh in Führung durch den klassischen Diaby Konter,"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Einen Diaby ist sehr, sehr interessant, einen Maatsen."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "sell",
+     "quote": "Hab Diaby und Posh verkauft, dafür Honorat und Prass gehalten."
     }
    ]
   },
@@ -136,6 +194,34 @@
     }
    ]
   },
+  "Tietz": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Das erste ist dann ein klassischer Konter, den Tietz dann nochmal veredelt und Piringer dann nochmal von der Bank mit dem zweiten Tor."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Amiri macht hier trotzdem knapp seine 100 Punkte, da Costa, Tietz, also die haben hier wirklich alle nicht verkehrt gepunktet."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Im Sturm, Becker, Tietz wieder, kein Hollerbach."
+    }
+   ]
+  },
   "Uno": {
    "creators": [
     {
@@ -165,6 +251,26 @@
      "date": "2026-12-18",
      "kind": "mention",
      "quote": "Brown Davis."
+    }
+   ]
+  },
+  "Amiri": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Amiri macht hier trotzdem knapp seine 100 Punkte, da Costa, Tietz, also die haben hier wirklich alle nicht verkehrt gepunktet."
+    },
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Gib Amiri bitte Scorer Garantie, hat letztes Mal gut geklappt."
     }
    ]
   },
@@ -312,6 +418,18 @@
     }
    ]
   },
+  "Arthur": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Oh nein, Arthur Bulu auch nicht da, ne?"
+    }
+   ]
+  },
   "Dina Ebimbe": {
    "creators": [
     {
@@ -321,6 +439,18 @@
      "date": "2026-12-19",
      "kind": "mention",
      "quote": "Ja, kein Ebimbe, ne?"
+    }
+   ]
+  },
+  "Ito": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "[räuspern] Ich habe Chaibi, Johnny und Ito."
     }
    ]
   },
@@ -345,6 +475,18 @@
      "date": "2026-12-19",
      "kind": "sell",
      "quote": "Hab Diaby und Posh verkauft, dafür Honorat und Prass gehalten."
+    }
+   ]
+  },
+  "Tigges": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "BUNDESLIGA WATCHALONG & AUFSTELLUNGEN EINSEHEN🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=jY7oaXh5Isw",
+     "date": "2026-12-19",
+     "kind": "mention",
+     "quote": "Oh mein Gott, Tigges 1-0."
     }
    ]
   },
