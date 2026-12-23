@@ -65,9 +65,10 @@ Untertitel von YouTube holst du nicht: YouTube sperrt Cloud-Server. Das macht de
 8. Kurze Zusammenfassung pro Liga: Spieler gelesen (davon im Kader, davon von Mitmanagern angeboten, davon mit Marktwert-Pfeil), Gebote, neue Gesichter, welche Stände auf Nachfrage warten, was wegen unklarer Werte fehlt, Fehler. Erfinde nichts.
 
 ## Wenn etwas scheitert
-Der Nutzer ist unterwegs und sieht Fehler nur über GitHub. Lege deshalb EIN Issue an, aber nur, wenn noch kein offenes mit demselben Titel existiert:
+Der Nutzer ist unterwegs und sieht Fehler nur über GitHub und Push-Nachrichten. Lege deshalb EIN Issue an, aber nur, wenn noch kein offenes mit demselben Titel existiert:
 - Offene Titel: gh api "repos/GamerLAX/kickbase-manager/issues?state=open" --jq '.[].title'
 - Anlegen: gh api repos/GamerLAX/kickbase-manager/issues -f title="⚠️ Auswertung: Fehler in der Cloud" -F body=@/tmp/kb-fehler.md
 - Inhalt: welcher Schritt, die Fehlermeldung, was der Nutzer tun kann. Das Repo ist öffentlich: keine Schlüssel, keine Namen von Mitmanagern, kein Kontostand.
 - "gh issue" funktioniert in der Cloud nicht, deshalb "gh api".
+Schicke zusätzlich eine kurze Push-Nachricht aufs Handy (Werkzeug PushNotification, falls vorhanden), auch wenn schon das Issue scheitert.
 Umgehe keine Sperre. Wird ein Befehl abgelehnt, melde das und höre auf.

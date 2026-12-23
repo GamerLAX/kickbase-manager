@@ -8,14 +8,14 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt unter „Begrün
 | Winterpause / Länderspielpause | Spielplan von OpenLigaDB | Alle 30 Minuten per GitHub Actions |
 | News, Ausfälle, Startelf | RSS von kicker und Sportschau (`config.json`) | Alle 30 Minuten |
 | YouTube-Creator | RSS der Kanäle in `config.json` → `youtube`, jedes Video einmal in `data/creator_videos.json` | Alle 30 Minuten |
-| Untertitel der Creator-Videos | `transcripts.py` auf deinem PC (YouTube blockiert GitHub), einmal pro Video in `data/transcripts.json` | mit der Auswerte-Aufgabe, alle 10 Minuten |
+| Untertitel der Creator-Videos | `transcripts.py` auf deinem PC (YouTube blockiert GitHub), einmal pro Video in `data/transcripts.json` | nur mit der PC-Aufgabe; pausiert, solange die Cloud auswertet |
 | Spielergesichter | aus deinen Aufnahmen ausgeschnitten, nur im privaten Repo (`faces.json`) | mit jeder Auswertung |
 | TikTok und andere Tipps | Eingabefeld auf der Seite (nur im Browser gespeichert) | Sofort |
 
 ## Tagesablauf
 1. Nach 22 Uhr auf der Seite unter „Markt und Kader hochladen“ eine Bildschirmaufnahme oder Screenshots hochladen.
    Sie landen im privaten Repo `kickbase-uploads` (Ordner `inbox/`).
-2. Eine geplante Claude-Aufgabe prüft jede Stunde den Eingang:
+2. Eine Aufgabe in der Claude-Cloud prüft jede Stunde den Eingang (Auftrag: `cloud/auswerten.md`), auch bei ausgeschaltetem PC:
    1. `inbox.py fetch` zieht Standbilder aus den Videos.
    2. Claude liest die Werte ab.
    3. `inbox.py add` prüft sie und trägt sie in `data/market.json` ein.

@@ -128,7 +128,7 @@
       <p>Bildschirmaufnahme oder Screenshots, am besten nach 22 Uhr und langsam scrollen: Transfers → Kauf, Gebote und Verkauf
         (mit Kontostand), dazu den <b>ganzen Kader</b>. Für die Aufstellung die Spielerseiten mit Ø-Punkten und Startelf-Chance öffnen.</p>
       <p class="meta">Der Liga-Name oben muss zu sehen sein. Die App ordnet den Upload selbst der Liga zu und fragt nach, wenn sie unsicher ist.
-        Mehrere Ligen in einem Video gehen auch. Die Auswertung läuft alle 10 Minuten, wenn dein PC mit der Claude-App an ist.
+        Mehrere Ligen in einem Video gehen auch. Die Auswertung läuft einmal pro Stunde, kurz nach der vollen Stunde, auch wenn dein PC aus ist.
         Höchstens 500 MB und etwa 2 Minuten pro Video.</p>
       <div id="tokenBox">
         <form id="tokenForm">
@@ -625,7 +625,7 @@ document.getElementById("upForm").addEventListener("submit", async (e) => {
   try {
     await upload([...document.getElementById("files").files]);
     e.target.reset();
-    upStatus("✓ Hochgeladen. Die Auswertung startet in den nächsten 10 Minuten, wenn dein PC an ist.");
+    upStatus("✓ Hochgeladen. Die Auswertung startet kurz nach der nächsten vollen Stunde, auch wenn dein PC aus ist.");
   } catch (err) { upStatus("✗ " + err.message); }
   btn.disabled = false;
 });
