@@ -1,6 +1,6 @@
 // Selbsttest für kader.js: node test_kader.js
 const assert = require("node:assert");
-const { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, teamPreview, teamDiff } = require("./kader.js");
+const { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, teamPreview, teamDiff, berlinTime, berlinMs } = require("./kader.js");
 
 const P = (name, pos, avg, mv, extra = {}) => ({ name, pos, avg, mv: mv * 1e6, own: true, ...extra });
 const squad = [
@@ -136,4 +136,10 @@ md = matchdayPlan(small, [bid("TWgeb", "TW", 60, 4), bid("Luxus", "MF", 95, 40)]
 const vp = teamPreview(small, 9e6, md.keep, md.buys, [...md.sells, ...md.trim]);
 assert.deepStrictEqual([vp.lineup.gaps, vp.lineup.total, vp.money], [md.gaps, md.total, md.after]);
 assert.strictEqual(teamPreview(small, null, [geb]).money, null);                // Kontostand unbekannt bleibt unbekannt
+// Deutsche Zeit, egal wo das Gerät steht. Auch mit TZ=America/New_York und TZ=Asia/Bangkok laufen lassen.
+assert.strictEqual(berlinTime(Date.UTC(2026, 11, 22, 21, 5, 9)), "2026-12-22T22:05:09");   // Winterzeit
+assert.strictEqual(berlinTime(Date.UTC(2026, 11, 22, 23, 0, 0)), "2026-12-23T00:00:00");   // Mitternacht ist 00, nicht 24
+assert.strictEqual(berlinMs("2026-12-23T18:08:48"), Date.UTC(2026, 11, 23, 17, 8, 48));
+assert.strictEqual(berlinMs("2026-07-01T12:00:00"), Date.UTC(2026, 6, 1, 10));             // Sommerzeit
+assert.strictEqual(berlinMs("2026-12-23T18:08:48+00:00"), Date.UTC(2026, 11, 23, 18, 8, 48));
 console.log("ok");

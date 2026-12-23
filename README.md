@@ -13,7 +13,7 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt unter „Begrün
 | TikTok und andere Tipps | Eingabefeld auf der Seite (nur im Browser gespeichert) | Sofort |
 
 ## Tagesablauf
-1. Nach 22 Uhr auf der Seite unter „Markt und Kader hochladen“ eine Bildschirmaufnahme oder Screenshots hochladen.
+1. Nach 22 Uhr deutscher Zeit auf der Seite unter „Markt und Kader hochladen“ eine Bildschirmaufnahme oder Screenshots hochladen.
    Sie landen im privaten Repo `kickbase-uploads` (Ordner `inbox/`).
 2. Eine Aufgabe in der Claude-Cloud startet bei jedem Upload und prüft zusätzlich jede Stunde den Eingang (Auftrag: `cloud/auswerten.md`), auch bei ausgeschaltetem PC:
    1. `inbox.py fetch` zieht Standbilder aus den Videos.

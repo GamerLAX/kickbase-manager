@@ -53,7 +53,7 @@ def market_day(t):
 
 
 def uploaded_at(name):
-    # Die Seite benennt Uploads "2026-12-21T22-35-10_..." nach der Ortszeit des Hochladens
+    # Die Seite benennt Uploads "2026-12-21T22-35-10_..." nach der deutschen Zeit des Hochladens
     try:
         return datetime.strptime(name[:19], "%Y-%m-%dT%H-%M-%S")
     except ValueError:

@@ -8,6 +8,14 @@ const SQUAD_LIMIT = 16;
 const r1 = (x) => Math.round(x * 10) / 10;
 const dec = (x) => String(x).replace(".", ",");
 const signedPct = (x) => (x > 0 ? "+" : "") + x.toFixed(1).replace(".", ",") + " %";
+// Kickbase rechnet in deutscher Zeit (Marktwerte um 22 Uhr). Deshalb nie die Uhr des Geräts nehmen, sie kann im Urlaub anders gehen.
+const BERLIN = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", dateStyle: "short", timeStyle: "medium" });
+const berlinTime = (t) => { const [Y, M, D, h, m, s] = BERLIN.format(t).match(/\d+/g); return `${Y}-${M}-${D}T${h}:${m}:${s}`; };
+const berlinMs = (iso) => {  // "2026-12-23T18:08:48" ohne Zeitzone ist deutsche Zeit
+  if (/(Z|[+-]\d\d:\d\d)$/.test(iso)) return Date.parse(iso);
+  const utc = Date.parse(iso + "Z");
+  return utc - (Date.parse(berlinTime(utc) + "Z") - utc);
+};
 const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b);
   return s.length ? (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2 : null;
@@ -169,7 +177,7 @@ function teamDiff(a, b) {
 // shortcut: Gewichte sind geschätzt; nachjustieren, wenn Spieltage und Marktwerte zeigen, welche Käufe sich gelohnt haben
 function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
   const played = (signals.phase?.next_matchday || 1) - 1;
-  const bidding = new Set((league.bids || []).filter((b) => !b.expires_at || Date.parse(b.expires_at) > now).map((b) => b.name));
+  const bidding = new Set((league.bids || []).filter((b) => !b.expires_at || berlinMs(b.expires_at) > now).map((b) => b.name));
   const all = expectedPoints(players, signals);
   const own = all.filter((p) => p.own), current = bestLineup(own), before = current.total;
   const usual = pointsPerRoot(all) || 0;
@@ -213,4 +221,4 @@ function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
   return picks.sort((a, b) => b.score - a.score).slice(0, n);
 }
 
-if (typeof module !== "undefined") module.exports = { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, teamPreview, teamDiff, playerKey, FORMATIONS };
+if (typeof module !== "undefined") module.exports = { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };

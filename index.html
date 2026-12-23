@@ -125,7 +125,7 @@
   <div class="below">
     <section>
       <h2>Markt und Kader hochladen</h2>
-      <p>Bildschirmaufnahme oder Screenshots, am besten nach 22 Uhr und langsam scrollen: Transfers → Kauf, Gebote und Verkauf
+      <p>Bildschirmaufnahme oder Screenshots, am besten nach 22 Uhr deutscher Zeit und langsam scrollen: Transfers → Kauf, Gebote und Verkauf
         (mit Kontostand), dazu den <b>ganzen Kader</b>. Für die Aufstellung die Spielerseiten mit Ø-Punkten und Startelf-Chance öffnen.</p>
       <p class="meta">Der Liga-Name oben muss zu sehen sein. Die App ordnet den Upload selbst der Liga zu und fragt nach, wenn sie unsicher ist.
         Mehrere Ligen in einem Video gehen auch. Die Auswertung startet direkt nach dem Hochladen und dauert meist wenige Minuten, auch wenn dein PC aus ist.
@@ -181,7 +181,7 @@ const safeUrl = (u) => (/^https?:\/\//.test(u || "") ? u : null);
 const sign = (v) => (v < 0 ? "−" : "");
 const mio = (v, digits = 2) => sign(v) + Math.abs(v / 1e6).toLocaleString("de-DE", { maximumFractionDigits: digits }) + " Mio €";
 const eur = (v) => sign(v) + Math.abs(Math.round(v)).toLocaleString("de-DE") + " €";
-const de = (d) => new Date(d).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+const de = (d) => new Date(d).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "Europe/Berlin" });
 const loadTips = () => JSON.parse(localStorage.getItem("kb_tips") || "[]");
 const saveTips = (t) => localStorage.setItem("kb_tips", JSON.stringify(t));
 let market = { leagues: {}, pending: [] }, signals = {};
@@ -192,7 +192,7 @@ const leagueNames = () => Object.keys(market.leagues || {});
 const currentLeague = () => { const n = leagueNames(), s = localStorage.getItem("kb_league"); return n.includes(s) ? s : n[0]; };
 const timeLeft = (iso, now) => {
   if (!iso) return "Restzeit unbekannt";
-  const ms = Date.parse(iso) - now;
+  const ms = berlinMs(iso) - now;
   if (ms <= 0) return "abgelaufen";
   const h = Math.floor(ms / 36e5), m = Math.round((ms % 36e5) / 6e4);
   return `noch ${h ? h + " h " : ""}${m} min`;
@@ -447,7 +447,7 @@ function render() {
   const exp = expectedPoints(squad, signals), all = expectedPoints(players, signals);
   const lu = bestLineup(exp);
 
-  const bids = (league.bids || []).map((b) => ({ ...b, expired: !!b.expires_at && Date.parse(b.expires_at) <= now, player: all.find((p) => !p.own && p.name === b.name) }));
+  const bids = (league.bids || []).map((b) => ({ ...b, expired: !!b.expires_at && berlinMs(b.expires_at) <= now, player: all.find((p) => !p.own && p.name === b.name) }));
   const running = bids.filter((b) => !b.expired), activeBids = running.filter((b) => isOn(keyOf("bid", name, b)));
   const free = budget == null ? null : budget - running.reduce((a, b) => a + b.amount, 0);
   // Reihenfolge hängt nicht von deiner Auswahl ab, damit die Liste beim Anhaken nicht springt
@@ -493,7 +493,7 @@ function render() {
   $("tips").innerHTML = loadTips().map((t, i) =>
     `<div class="tip"><span><b>${esc(t.name)}</b> ${t.kind === "buy" ? "kaufen" : "verkaufen"}, ${esc(t.source)}, ${de(t.date)}</span>
      <button class="link" data-del="${i}" aria-label="Tipp zu ${esc(t.name)} löschen">Löschen</button></div>`).join("");
-  $("foot").innerHTML = `News und Creator zuletzt aktualisiert: ${signals.generated ? new Date(signals.generated).toLocaleString("de-DE") : "–"}`
+  $("foot").innerHTML = `News und Creator zuletzt aktualisiert: ${signals.generated ? new Date(signals.generated).toLocaleString("de-DE", { timeZone: "Europe/Berlin" }) + " (deutsche Zeit)" : "–"}`
     + (signals.errors?.length ? `<br>Fehler beim letzten Lauf: ${signals.errors.map(esc).join(", ")}` : "")
     + "<br>Empfehlungen sind Heuristiken, keine Garantie.";
   for (const d of document.querySelectorAll("details[data-d]")) d.open = open.has(d.dataset.d);
@@ -545,8 +545,7 @@ async function gh(path, method = "GET", body) {
 const base64 = (file) => new Promise((ok, fail) => {
   const fr = new FileReader(); fr.onload = () => ok(fr.result.split(",")[1]); fr.onerror = fail; fr.readAsDataURL(file);
 });
-const stamp = () => { const d = new Date(), p = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`; };
+const stamp = () => berlinTime(Date.now()).replaceAll(":", "-");  // daraus wird der Marktwert-Tag (22-Uhr-Regel)
 const upStatus = (t) => { document.getElementById("upStatus").textContent = t; };
 
 async function upload(files) {

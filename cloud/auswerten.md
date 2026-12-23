@@ -13,7 +13,7 @@ Untertitel von YouTube holst du nicht: YouTube sperrt Cloud-Server. Das macht de
    - Kommt "inbox" darin nicht vor: mit "Kein neuer Upload" beenden, nichts weiter tun.
    - Schlägt der Befehl fehl: siehe "Wenn etwas scheitert".
    - Sonst ffmpeg bereitstellen, falls es fehlt: command -v ffmpeg || (apt-get update -qq && apt-get install -y -qq ffmpeg)
-   - Dann python3 inbox.py fetch ausführen. Ausgabe als JSON: head, market_day, files, images.
+   - Dann TZ=Europe/Berlin python3 inbox.py fetch ausführen. Ausgabe als JSON: head, market_day, files, images.
 
 3. Jedes Bild aus images mit dem Read-Werkzeug ansehen. Es sind Screenshots oder Standbilder (1 pro Sekunde, 900 px breit) aus der Kickbase-App.
    So sieht die App aus:
@@ -37,7 +37,7 @@ Untertitel von YouTube holst du nicht: YouTube sperrt Cloud-Server. Das macht de
                  "status": "fit|angeschlagen|fraglich|aufbautraining|verletzt|gesperrt", "start": "sicher|wahrscheinlich|unsicher|unwahrscheinlich|ausgeschlossen" (nur falls sichtbar),
                  "own": true|false, "seller": "kickbase|manager" (nur Spieler auf KAUF), "price": <geforderter Preis, falls anders als mv>}],
     "bids": [{"name": "...", "amount": <ganze Zahl>, "expires_at": "<Uploadzeit + Restzeit als ISO, z. B. 2026-12-21T19:28:00>"}]}
-   - Die Uploadzeit steht am Anfang des Dateinamens (z. B. 2026-12-21T16-57-45 = 21.12.2026 16:57:45 Ortszeit). Damit aus der Restzeit expires_at ausrechnen.
+   - Die Uploadzeit steht am Anfang des Dateinamens (z. B. 2026-12-21T16-57-45 = 21.12.2026 16:57:45 deutsche Zeit). Damit aus der Restzeit expires_at ausrechnen, ohne Zeitzonen-Angabe. Die Uhr in den Bildern und die Zeit hinten im Dateinamen können aus einer anderen Zeitzone stammen: nie verwenden.
    - "bids" NUR angeben, wenn du die Gebote dieser Liga gesehen hast (Reiter GEBOTE oder grüne Gebote auf KAUF). Sonst den Schlüssel weglassen.
    - Felder ohne sicheren Wert weglassen. mv ist Pflicht, Spieler ohne lesbaren Marktwert weglassen.
    - Wenn du bei einem Bild nicht weißt, zu welcher Liga es gehört: seine Spieler in einen eigenen Tagesstand mit "league": null.
