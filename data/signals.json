@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T22:33+00:00",
+ "generated": "2026-12-23T23:30+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -508,82 +508,6 @@
     }
    ]
   },
-  "El Mala": {
-   "news": [
-    {
-     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
-     "title": "Bundesliga: Köln und El Mala kontern den Mainzer Frühstart",
-     "url": "https://www.sportschau.de/fussball/bundesliga/koeln-und-el-mala-kontern-mainzer-fruehstart,video-bundesliga-1-fsv-mainz-05-1-fc-koeln-zusammenfassung-100.html",
-     "date": "2026-12-21",
-     "kind": "neutral",
-     "quote": "Bundesliga: Köln und El Mala kontern den Mainzer Frühstart."
-    }
-   ],
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Ich fand Mainz auch in dieser Anfangsphase wirklich sehr solide, die haben es gut gespielt und ähm ja, das liegt dann einfach nur daran, dass Köln dann aktuell "
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "24 Millionen für einen El Mala bei solchen Matchups beim Reset, Preis-Leistung absolut schwach."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Er hat sich für Minjey, Friedl und El Mala entschieden."
-    }
-   ]
-  },
-  "Ayhan": {
-   "news": [
-    {
-     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
-     "title": "Bundesliga: Schalke bricht den Heimfluch gegen Gladbach",
-     "url": "https://www.sportschau.de/fussball/bundesliga/schalke-bricht-heimfluch-gegen-gladbach,video-bundesliga-fc-schalke-04-borussia-moenchengladbach-zusammenfassung-100.html",
-     "date": "2026-12-21",
-     "kind": "neutral",
-     "quote": "Mertcan Ayhan erzielt in der Nachspielzeit den entscheidenden Treffer."
-    },
-    {
-     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
-     "title": "90+4! Schalke feiert Last-Minute-Sieg gegen Gladbach",
-     "url": "https://www.sportschau.de/regional/wdr/wdr-904-schalke-feiert-last-minute-sieg-gegen-gladbach-100.html",
-     "date": "2026-12-21",
-     "kind": "neutral",
-     "quote": "Der FC Schalke hat nicht nur sein erstes Heimtor in dieser Saison erzielt, tief in der Nachspielzeit gelang Mertcan Ayhan sogar der Siegtreffer gegen Gladbach."
-    }
-   ],
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "bei Ruben, er hat mit John Ayhan jemanden, der geil steigen wird über die nächsten Wochen und mit Fonzy Davies einen richtig coolen Pick gezogen."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Und hier haben wir einen Mergim Ayhan für aktuell 5 Millionen."
-    }
-   ]
-  },
   "Suzuki": {
    "creators": [
     {
@@ -833,6 +757,34 @@
      "date": "2026-12-22",
      "kind": "mention",
      "quote": "Vor allem, wenn du auf Big Boy gehst, jeder hat eine andere Strategie, ja, aber wenn du einen Ulysee oder keine Ahnung einen Dias dir holst oder einen Kimmich, "
+    }
+   ]
+  },
+  "El Mala": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ich fand Mainz auch in dieser Anfangsphase wirklich sehr solide, die haben es gut gespielt und ähm ja, das liegt dann einfach nur daran, dass Köln dann aktuell "
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "24 Millionen für einen El Mala bei solchen Matchups beim Reset, Preis-Leistung absolut schwach."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Er hat sich für Minjey, Friedl und El Mala entschieden."
     }
    ]
   },
@@ -1913,6 +1865,26 @@
      "date": "2026-12-21",
      "kind": "sell",
      "quote": "Ich glaub, ich verkauf Wolf, Diger."
+    }
+   ]
+  },
+  "Ayhan": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "bei Ruben, er hat mit John Ayhan jemanden, der geil steigen wird über die nächsten Wochen und mit Fonzy Davies einen richtig coolen Pick gezogen."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Und hier haben wir einen Mergim Ayhan für aktuell 5 Millionen."
     }
    ]
   },
