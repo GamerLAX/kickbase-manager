@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T19:41+00:00",
+ "generated": "2026-12-23T22:33+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -370,6 +370,44 @@
   ]
  },
  "players": {
+  "Grüll": {
+   "news": [
+    {
+     "source": "kicker Bundesliga News",
+     "title": "Grüll und Werder: Im Gleichschritt aus dem Tritt geraten",
+     "url": "https://www.kicker.de/gruell-und-werder-im-gleichschritt-aus-dem-tritt-geraten-1283866/artikel#omrss",
+     "date": "2026-12-23",
+     "kind": "neutral",
+     "quote": "Grüll und Werder: Im Gleichschritt aus dem Tritt geraten."
+    }
+   ],
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Grüll wäre sehr sehr interessant aus meiner Sicht wieder."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "so ein so ein Grüll in Dagim, die habe ich so sehr prominent im Kopf."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Natürlich liefert er jetzt keine Rohpunkte oder eine Scorer wie einen Füllkrug oder einen Grüll, kostet dementsprechend aber auch viel weniger und der man sinkt"
+    }
+   ]
+  },
   "Musiala": {
    "news": [
     {
@@ -389,6 +427,60 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Musiala für 10."
+    }
+   ]
+  },
+  "Anton": {
+   "news": [
+    {
+     "source": "kicker Bundesliga News",
+     "title": "Winterpause verlängert: DFB sperrt Anton nach Tätlichkeit",
+     "url": "https://www.kicker.de/winterpause-verlaengert-dfb-sperrt-anton-nach-taetlichkeit-1282795/artikel#omrss",
+     "date": "2026-12-22",
+     "kind": "injury",
+     "quote": "Winterpause verlängert: DFB sperrt Anton nach Tätlichkeit."
+    },
+    {
+     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
+     "title": "Dortmunds Waldemar Anton für drei Spiele gesperrt",
+     "url": "https://www.sportschau.de/regional/wdr/wdr-dortmunds-waldemar-anton-fuer-drei-spiele-gesperrt-100.html",
+     "date": "2026-12-22",
+     "kind": "injury",
+     "quote": "Dortmunds Waldemar Anton für drei Spiele gesperrt."
+    }
+   ],
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Dann sieht Waldemar Anton die straight rote Karte wegen einer Tätlichkeit und dann war das Spiel hier komplett gegessen."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Was soll man machen, wenn Anton da einfach mal äh ja kurz wieder Ich weiß nicht, was in dieser Saison abgeht."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Wir haben Waldem Anton über 30."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Was geht Anton?"
     }
    ]
   },
@@ -1432,18 +1524,6 @@
     }
    ]
   },
-  "Duric": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
-     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Na, Kastrop, Duric, Ibrahimovic, Inasio, Kraus und Stahlmach."
-    }
-   ]
-  },
   "Eggestein": {
    "creators": [
     {
@@ -1524,30 +1604,6 @@
     }
    ]
   },
-  "Kinzig": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
-     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Und gut, dann gehen wir rein und starten das ganze mit deinem Torwart den guten Kinzig."
-    }
-   ]
-  },
-  "Konoplia": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
-     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Wir haben Zila, Juranovic, Konoplia, Kuruai ist nicht bad, Posche ist nicht baden, Rejani, Torunariga."
-    }
-   ]
-  },
   "Köhn": {
    "creators": [
     {
@@ -1577,18 +1633,6 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Ja, Kübler sehr geil."
-    }
-   ]
-  },
-  "Makengo": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
-     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Dann haben wir Long, [gelächter] dann haben wir Leschon Kühe, wir haben Makengo leider als kleiner Budget Fresser und Pratis in der Verteidigung, aber eigentlic"
     }
    ]
   },
@@ -1720,6 +1764,26 @@
     }
    ]
   },
+  "Karazor": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Karazor könnte interessant werden für den Preis."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Kommen wir zum nächsten Spieler und da haben wir einen Atakan Karazor."
+    }
+   ]
+  },
   "Kimmich": {
    "creators": [
     {
@@ -1745,6 +1809,18 @@
      "date": "2026-12-22",
      "kind": "mention",
      "quote": "Vor allem, wenn du auf Big Boy gehst, jeder hat eine andere Strategie, ja, aber wenn du einen Ulysee oder keine Ahnung einen Dias dir holst oder einen Kimmich, "
+    }
+   ]
+  },
+  "Lynen": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Warte mal, kostet Lynen noch unter fünf?"
     }
    ]
   },
@@ -1804,18 +1880,6 @@
     }
    ]
   },
-  "Sano": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Ich finde Sano arbeitet auch sehr sehr viel."
-    }
-   ]
-  },
   "Skarke": {
    "creators": [
     {
@@ -1825,6 +1889,18 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Skarke Ey, Voussi, das geht mir ein bisschen zu schnell."
+    }
+   ]
+  },
+  "Skhiri": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Skhiri, Wimmer, ja, der Rest ist tot."
     }
    ]
   },
@@ -1873,6 +1949,18 @@
      "date": "2026-12-22",
      "kind": "mention",
      "quote": "Und äh noch dazu einen Albert Grönbæk und den Petkov."
+    }
+   ]
+  },
+  "Hložek": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Und dann kommen wir auch schon zum nächsten und zum letzten Spieler und hier haben wir einen Adam Hlozek."
     }
    ]
   }
