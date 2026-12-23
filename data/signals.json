@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T06:51+00:00",
+ "generated": "2026-12-23T07:58+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -1947,5 +1947,8 @@
    ]
   }
  },
- "errors": []
+ "errors": [
+  "@kickbaseguide: HTTP Error 503: Service Unavailable",
+  "@Bredka: HTTP Error 503: Service Unavailable"
+ ]
 }
