@@ -1,4 +1,4 @@
-# Auftrag: Markt-Aufnahmen auswerten (Claude-Cloud, stündlich)
+# Auftrag: Markt-Aufnahmen auswerten (Claude-Cloud, nach jedem Upload und stündlich)
 
 Du wertest hochgeladene Kickbase-Bildschirmaufnahmen und Screenshots aus und trägst die Werte pro Liga in die Kickbase-Manager-Seite ein. Arbeite ohne Rückfragen, auf Deutsch, und führe nur die Schritte unten aus.
 
@@ -55,10 +55,13 @@ Untertitel von YouTube holst du nicht: YouTube sperrt Cloud-Server. Das macht de
    - Im Zweifel kein Gesicht: die Seite zeigt dann Initialen. Gespeichert werden die Gesichter erst mit Schritt 7.
 
 6. Prüfen und speichern, direkt auf main (kein claude/-Branch, die Seite wird aus main gebaut):
+   Es kann ein zweiter Lauf gleichzeitig arbeiten (Start durch den Upload und stündlicher Start). Deshalb zuerst noch einmal: gh api repos/GamerLAX/kickbase-uploads/contents --jq '.[].name'
+   Fehlt "inbox" jetzt, hat der andere Lauf den Upload schon gespeichert: git checkout -q -- data/market.json, mit "Schon von einem anderen Lauf ausgewertet" beenden. Das ist kein Fehler, kein Issue.
    node test_score.js && node test_kader.js
    git add data/market.json
    git -c user.name=GamerLAX -c user.email=noreply@users.noreply.github.com commit -m "Marktdaten <market_day>"
    git pull --rebase -q && git push -q origin main
+   Scheitert das, weil der andere Lauf data/market.json gerade geändert hat: git rebase --abort (falls nötig), git fetch -q origin, git reset -q --hard origin/main, dann inbox.py add mit derselben Datei und diesen Schritt genau einmal wiederholen. Hat sich danach nichts geändert ("nothing to commit"), weiter mit Schritt 7.
 
 7. Erst wenn der Push geklappt hat: python3 inbox.py clear <head aus Schritt 2>   (leert den Eingang und speichert dabei die Gesichter)
 
