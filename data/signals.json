@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T10:42+00:00",
+ "generated": "2026-12-23T11:37+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -379,6 +379,18 @@
      "date": "2026-12-23",
      "kind": "lineup",
      "quote": "Teuchert vor Zweitliga-Rückkehr - Schalke gibt Porath ab."
+    }
+   ]
+  },
+  "Ebnoutalib": {
+   "news": [
+    {
+     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
+     "title": "Welche deutschen Talente sich zur Freude von Jürgen Klopp entfalten",
+     "url": "https://www.sportschau.de/fussball/bundesliga/welche-deutschen-talente-sich-zur-freude-von-juergen-klopp-entfalten,welche-deutschen-talente-sich-zur-freude-von-juergen-klopp-entfalten-100.html",
+     "date": "2026-12-22",
+     "kind": "neutral",
+     "quote": "Erst Younes Ebnoutalib und Wael Mohya, bald vielleicht Mick Schmetgens und Francis Onyeka: Jürgen Klopp schöpft in der Bundesliga aus einem größeren Talentpool "
     }
    ]
   },
@@ -1650,6 +1662,30 @@
     }
    ]
   },
+  "Batz": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Okay, bisher nur Batz."
+    }
+   ]
+  },
+  "Chandler": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Av Grand Chandler, Lemke, Potulski, Mazurot 6,8 nicht bad geil gepunktet."
+    }
+   ]
+  },
   "Chuki": {
    "creators": [
     {
@@ -1775,6 +1811,26 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Hoffmeier Köhn Davraum."
+    }
+   ]
+  },
+  "Kübler": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Wir haben Robert Andrich, Olivier Demn, Kübler, Masida ist nicht bad."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ja, Kübler sehr geil."
     }
    ]
   },
@@ -1919,6 +1975,18 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Ich finde Sano arbeitet auch sehr sehr viel."
+    }
+   ]
+  },
+  "Skarke": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Skarke Ey, Voussi, das geht mir ein bisschen zu schnell."
     }
    ]
   },
