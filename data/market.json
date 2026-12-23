@@ -2157,23 +2157,404 @@
        "own": true
       }
      ]
+    },
+    {
+     "date": "2026-12-22",
+     "budget": 66355273,
+     "players": [
+      {
+       "name": "Blaswich",
+       "team": "B04",
+       "pos": "TW",
+       "mv": 500000,
+       "start": "ausgeschlossen",
+       "own": true,
+       "avg": 0,
+       "points": 0,
+       "delta": 0
+      },
+      {
+       "name": "Schwolow",
+       "team": "M05",
+       "pos": "TW",
+       "mv": 500000,
+       "start": "ausgeschlossen",
+       "own": true,
+       "avg": 116,
+       "points": 582,
+       "delta": 0
+      },
+      {
+       "name": "Wójcik",
+       "team": "SVW",
+       "pos": "ABW",
+       "mv": 2314798,
+       "start": "ausgeschlossen",
+       "own": true,
+       "arrow": "up",
+       "points": 322,
+       "delta": 275000
+      },
+      {
+       "name": "van den Berg",
+       "team": "KOE",
+       "pos": "ABW",
+       "mv": 500000,
+       "start": "ausgeschlossen",
+       "own": true,
+       "avg": 0,
+       "points": 0,
+       "delta": 0
+      },
+      {
+       "name": "Darvich",
+       "team": "SVE",
+       "pos": "MF",
+       "mv": 619784,
+       "start": "ausgeschlossen",
+       "own": true,
+       "arrow": "up",
+       "points": 209,
+       "delta": 113000
+      },
+      {
+       "name": "Højlund",
+       "team": "SGE",
+       "pos": "MF",
+       "mv": 502219,
+       "start": "unsicher",
+       "own": true,
+       "arrow": "up",
+       "points": 68,
+       "delta": 2000
+      },
+      {
+       "name": "Maza",
+       "team": "B04",
+       "pos": "MF",
+       "mv": 36565791,
+       "start": "sicher",
+       "own": true,
+       "arrow": "up",
+       "avg": 153,
+       "points": 1989,
+       "delta": 110000,
+       "status": "angeschlagen"
+      },
+      {
+       "name": "Suzuki",
+       "team": "SCF",
+       "pos": "MF",
+       "mv": 23059032,
+       "start": "sicher",
+       "own": true,
+       "arrow": "up",
+       "points": 1490,
+       "delta": 168000
+      },
+      {
+       "name": "Danfa",
+       "team": "BMG",
+       "pos": "ANG",
+       "mv": 500000,
+       "start": "ausgeschlossen",
+       "own": true,
+       "avg": -21,
+       "points": -21,
+       "delta": 0
+      },
+      {
+       "name": "Kade",
+       "team": "FCA",
+       "pos": "ANG",
+       "mv": 17735650,
+       "start": "sicher",
+       "own": true,
+       "arrow": "up",
+       "avg": 101,
+       "points": 1110,
+       "delta": 122000
+      },
+      {
+       "name": "Sylla",
+       "team": "S04",
+       "pos": "ANG",
+       "mv": 3673421,
+       "start": "sicher",
+       "own": true,
+       "arrow": "up",
+       "points": 229,
+       "delta": 213000
+      },
+      {
+       "name": "Koné",
+       "team": "RBL",
+       "pos": "ABW",
+       "mv": 1036310,
+       "start": "ausgeschlossen",
+       "own": false,
+       "arrow": "down",
+       "avg": 42,
+       "points": 125,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Schmetgens",
+       "team": "SVW",
+       "pos": "ABW",
+       "mv": 4674958,
+       "start": "unsicher",
+       "own": false,
+       "arrow": "up",
+       "avg": 45,
+       "points": 534,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Batz",
+       "team": "BMG",
+       "pos": "TW",
+       "mv": 11303232,
+       "start": "sicher",
+       "own": false,
+       "arrow": "up",
+       "avg": 133,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Jaquez",
+       "team": "VfB",
+       "pos": "ABW",
+       "mv": 7032417,
+       "start": "unsicher",
+       "own": false,
+       "arrow": "down",
+       "avg": 92,
+       "points": 550,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Díaz",
+       "team": "FCB",
+       "pos": "ANG",
+       "mv": 45158878,
+       "start": "sicher",
+       "own": false,
+       "arrow": "up",
+       "avg": 155,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Røssing-Lelesiit",
+       "team": "HSV",
+       "pos": "ANG",
+       "mv": 4552681,
+       "start": "unsicher",
+       "own": false,
+       "arrow": "down",
+       "avg": 42,
+       "points": 380,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Chaïbi",
+       "team": "SGE",
+       "pos": "MF",
+       "mv": 17729745,
+       "start": "sicher",
+       "own": false,
+       "arrow": "up",
+       "avg": 112,
+       "points": 1338,
+       "status": "angeschlagen",
+       "seller": "kickbase"
+      },
+      {
+       "name": "Chandler",
+       "team": "SGE",
+       "pos": "ABW",
+       "mv": 500000,
+       "start": "ausgeschlossen",
+       "own": false,
+       "avg": 6,
+       "points": 12,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Kömür",
+       "team": "FCA",
+       "pos": "MF",
+       "mv": 1965744,
+       "start": "unwahrscheinlich",
+       "own": false,
+       "arrow": "down",
+       "avg": 43,
+       "points": 562,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Uno",
+       "team": "BMG",
+       "pos": "MF",
+       "mv": 4489358,
+       "start": "wahrscheinlich",
+       "own": false,
+       "arrow": "up",
+       "avg": 41,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Zagadou",
+       "team": "VfB",
+       "pos": "ABW",
+       "mv": 4296243,
+       "start": "unsicher",
+       "own": false,
+       "arrow": "up",
+       "avg": 67,
+       "points": 134,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Diaby",
+       "team": "B04",
+       "pos": "ANG",
+       "mv": 20631803,
+       "start": "sicher",
+       "own": false,
+       "arrow": "up",
+       "avg": 97,
+       "points": 1064,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Burke",
+       "team": "FCU",
+       "pos": "ANG",
+       "mv": 1748035,
+       "start": "unsicher",
+       "own": false,
+       "arrow": "down",
+       "avg": 11,
+       "points": 102,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Amoako",
+       "team": "HSV",
+       "pos": "MF",
+       "mv": 500000,
+       "start": "ausgeschlossen",
+       "own": false,
+       "avg": 21,
+       "points": 107,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Prömel",
+       "team": "VfB",
+       "pos": "MF",
+       "mv": 11871626,
+       "start": "unsicher",
+       "own": false,
+       "arrow": "down",
+       "avg": 76,
+       "points": 1059,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Svensson",
+       "team": "BVB",
+       "pos": "ABW",
+       "mv": 16952527,
+       "start": "sicher",
+       "own": false,
+       "arrow": "up",
+       "avg": 95,
+       "points": 1134,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Olschowsky",
+       "team": "BMG",
+       "pos": "TW",
+       "mv": 500000,
+       "start": "ausgeschlossen",
+       "own": false,
+       "avg": 0,
+       "points": 0,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Kleindienst",
+       "team": "BMG",
+       "pos": "ANG",
+       "mv": 7076009,
+       "start": "sicher",
+       "own": false,
+       "arrow": "up",
+       "avg": 27,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Topp",
+       "team": "SVW",
+       "pos": "ANG",
+       "mv": 500000,
+       "start": "ausgeschlossen",
+       "own": false,
+       "avg": 0,
+       "points": 0,
+       "status": "angeschlagen",
+       "seller": "kickbase"
+      },
+      {
+       "name": "Hranác",
+       "team": "TSG",
+       "pos": "ABW",
+       "mv": 3499456,
+       "start": "ausgeschlossen",
+       "own": false,
+       "arrow": "up",
+       "avg": 46,
+       "points": 321,
+       "seller": "manager"
+      },
+      {
+       "name": "Schlotterbeck",
+       "team": "BVB",
+       "pos": "ABW",
+       "mv": 33872326,
+       "start": "sicher",
+       "own": false,
+       "arrow": "up",
+       "avg": 141,
+       "points": 1691,
+       "seller": "manager"
+      }
+     ]
     }
    ],
    "bids": [
     {
-     "name": "Højlund",
-     "amount": 550000,
-     "expires_at": "2026-12-22T21:35:24"
-    },
-    {
-     "name": "Nusa",
-     "amount": 38000000,
-     "expires_at": "2026-12-23T04:59:24"
+     "name": "Batz",
+     "amount": 12321999,
+     "expires_at": "2026-12-23T15:41:48"
     },
     {
      "name": "Díaz",
      "amount": 49695000,
-     "expires_at": "2026-12-23T17:59:24"
+     "expires_at": "2026-12-23T18:08:48"
+    },
+    {
+     "name": "Uno",
+     "amount": 4489358,
+     "expires_at": "2026-12-24T00:08:48"
+    },
+    {
+     "name": "Kleindienst",
+     "amount": 9111111,
+     "expires_at": "2026-12-25T03:08:48"
     }
    ]
   },
