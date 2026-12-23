@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T13:53+00:00",
+ "generated": "2026-12-23T15:41+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -370,18 +370,6 @@
   ]
  },
  "players": {
-  "Porath": {
-   "news": [
-    {
-     "source": "kicker Bundesliga News",
-     "title": "Teuchert vor Zweitliga-Rückkehr - Schalke gibt Porath ab",
-     "url": "https://www.kicker.de/transferticker-953155/artikel#omrss",
-     "date": "2026-12-23",
-     "kind": "lineup",
-     "quote": "Teuchert vor Zweitliga-Rückkehr - Schalke gibt Porath ab."
-    }
-   ]
-  },
   "Ebnoutalib": {
    "news": [
     {
@@ -959,34 +947,6 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "[musik] Ähm, What the സെtu Uno auch mit einem guten Spiel."
-    }
-   ]
-  },
-  "Brown": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Konferenz Watchalong 🔥 Alle Kickbase Punkte live!",
-     "url": "https://www.youtube.com/watch?v=h3tQPi9o38E",
-     "date": "2026-12-19",
-     "kind": "mention",
-     "quote": "So far safe brown Brown."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
-     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Ne Brown."
-    },
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Hab Brown und Amiri zum Reset bekommen."
     }
    ]
   },
@@ -1831,6 +1791,26 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Okay, bisher nur Batz."
+    }
+   ]
+  },
+  "Brown": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ne Brown."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Hab Brown und Amiri zum Reset bekommen."
     }
    ]
   },
