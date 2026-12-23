@@ -15,7 +15,7 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt unter „Begrün
 ## Tagesablauf
 1. Nach 22 Uhr auf der Seite unter „Markt und Kader hochladen“ eine Bildschirmaufnahme oder Screenshots hochladen.
    Sie landen im privaten Repo `kickbase-uploads` (Ordner `inbox/`).
-2. Eine Aufgabe in der Claude-Cloud prüft jede Stunde den Eingang (Auftrag: `cloud/auswerten.md`), auch bei ausgeschaltetem PC:
+2. Eine Aufgabe in der Claude-Cloud startet bei jedem Upload und prüft zusätzlich jede Stunde den Eingang (Auftrag: `cloud/auswerten.md`), auch bei ausgeschaltetem PC:
    1. `inbox.py fetch` zieht Standbilder aus den Videos.
    2. Claude liest die Werte ab.
    3. `inbox.py add` prüft sie und trägt sie in `data/market.json` ein.
@@ -95,11 +95,11 @@ Die Prozentsätze sind geschätzt, nicht aus gewonnenen und verlorenen Geboten g
 
 ## Kanal-Wächter (neue YouTube-Videos)
 - Kanäle stehen in `channels.txt`, ein Link pro Zeile. Ein neuer Kanal wird beim ersten Lauf nur eingelesen, seine alten Videos werden nicht gemeldet.
-- Alle 3 Stunden läuft eine geplante Aufgabe in der Claude-App:
-  1. `watch.py` findet neue Uploads und sortiert Shorts, Videos unter 3 Minuten, Premieren, Trailer und Videos ohne Fußball-Thema aus.
+- Um 12, 17 und 21 Uhr läuft eine Aufgabe in der Claude-Cloud (Auftrag: `cloud/waechter.md`):
+  1. `watch.py --store` liest die neuen Uploads aus `data/creator_videos.json` und sortiert Shorts, Videos unter 3 Minuten, Premieren, Trailer und Videos ohne Fußball-Thema aus.
   2. Claude bewertet die übrigen Videos inhaltlich und meldet relevante als GitHub-Issue.
   3. Danach wird der Stand in `data/seen.json` gespeichert.
-- Die Aufgabe läuft nur, wenn der PC und die Claude-App an sind. Verpasste Läufe holt sie beim nächsten Start nach.
+- Der PC muss dafür nicht an sein. Die frühere Aufgabe in der Claude-App ist pausiert.
 
 ## Lokal ansehen und testen
 ```
