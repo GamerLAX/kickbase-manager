@@ -4241,8 +4241,219 @@
     },
     {
      "date": "2026-12-23",
-     "budget": -12568948,
+     "budget": -30680059,
      "players": [
+      {
+       "team": "BMG",
+       "pos": "ANG",
+       "avg": -21,
+       "points": -21,
+       "delta": 0,
+       "name": "Danfa",
+       "mv": 500000,
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "team": "KOE",
+       "pos": "ABW",
+       "avg": 0,
+       "points": 0,
+       "delta": 0,
+       "name": "van den Berg",
+       "mv": 500000,
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "team": "B04",
+       "pos": "TW",
+       "avg": 0,
+       "points": 0,
+       "delta": 0,
+       "name": "Blaswich",
+       "mv": 500000,
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "team": "M05",
+       "pos": "TW",
+       "avg": 116,
+       "points": 582,
+       "delta": 17000,
+       "name": "Schwolow",
+       "mv": 517984,
+       "arrow": "up",
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "team": "FCB",
+       "pos": "ANG",
+       "avg": 155,
+       "points": 1546,
+       "delta": 113000,
+       "start": "sicher",
+       "name": "Díaz",
+       "mv": 45272330,
+       "arrow": "up",
+       "own": true
+      },
+      {
+       "team": "SVE",
+       "pos": "MF",
+       "avg": 26,
+       "points": 209,
+       "delta": 259000,
+       "name": "Darvich",
+       "mv": 879063,
+       "arrow": "up",
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "pos": "MF",
+       "avg": 47,
+       "points": 470,
+       "name": "Dina Ebimbe",
+       "mv": 1027498,
+       "arrow": "down",
+       "status": "verletzt",
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "pos": "ABW",
+       "avg": 46,
+       "points": 321,
+       "name": "Hranác",
+       "mv": 3499456,
+       "arrow": "up",
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "manager"
+      },
+      {
+       "pos": "ABW",
+       "avg": 141,
+       "points": 1691,
+       "start": "sicher",
+       "name": "Schlotterbeck",
+       "mv": 33872326,
+       "arrow": "up",
+       "own": false,
+       "seller": "manager"
+      },
+      {
+       "pos": "ABW",
+       "avg": 23,
+       "points": 114,
+       "name": "Nakuzola",
+       "mv": 514685,
+       "arrow": "up",
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "pos": "ABW",
+       "avg": 36,
+       "points": 36,
+       "name": "Oermann",
+       "mv": 500000,
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "pos": "ABW",
+       "avg": 112,
+       "points": 1574,
+       "start": "unsicher",
+       "name": "Brown",
+       "mv": 25759027,
+       "arrow": "up",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Ruoppi",
+       "pos": "MF",
+       "mv": 500000,
+       "avg": 28,
+       "points": 85,
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "pos": "MF",
+       "avg": 42,
+       "points": 333,
+       "name": "Castro-Montes",
+       "mv": 522667,
+       "arrow": "up",
+       "status": "aufbautraining",
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "name": "Obermair",
+       "pos": "MF",
+       "mv": 9283271,
+       "arrow": "up",
+       "avg": 84,
+       "points": 1090,
+       "start": "sicher",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "pos": "TW",
+       "avg": 118,
+       "points": 1647,
+       "start": "sicher",
+       "name": "Dahmen",
+       "mv": 15476846,
+       "arrow": "up",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "pos": "MF",
+       "avg": 50,
+       "points": 555,
+       "start": "unsicher",
+       "name": "Vieira",
+       "mv": 9349341,
+       "arrow": "down",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "pos": "MF",
+       "avg": 48,
+       "points": 674,
+       "name": "Leweling",
+       "mv": 9851861,
+       "arrow": "down",
+       "start": "unwahrscheinlich",
+       "own": false,
+       "seller": "kickbase"
+      },
+      {
+       "pos": "TW",
+       "avg": 0,
+       "points": 0,
+       "name": "Olschowsky",
+       "mv": 500000,
+       "start": "ausgeschlossen",
+       "own": false,
+       "seller": "kickbase"
+      },
       {
        "team": "BMG",
        "pos": "TW",
@@ -4256,54 +4467,12 @@
        "arrow": "up"
       },
       {
-       "team": "B04",
-       "pos": "TW",
-       "avg": 0,
-       "points": 0,
-       "delta": 0,
-       "name": "Blaswich",
-       "mv": 500000,
-       "own": true
-      },
-      {
-       "team": "M05",
-       "pos": "TW",
-       "avg": 116,
-       "points": 582,
-       "delta": 17000,
-       "name": "Schwolow",
-       "mv": 517984,
-       "own": true,
-       "arrow": "up"
-      },
-      {
        "team": "SVW",
        "pos": "ABW",
        "points": 322,
        "delta": 293000,
        "name": "Wójcik",
        "mv": 2608199,
-       "own": true,
-       "arrow": "up"
-      },
-      {
-       "team": "KOE",
-       "pos": "ABW",
-       "avg": 0,
-       "points": 0,
-       "delta": 0,
-       "name": "van den Berg",
-       "mv": 500000,
-       "own": true
-      },
-      {
-       "team": "SVE",
-       "pos": "MF",
-       "avg": 26,
-       "points": 209,
-       "delta": 259000,
-       "name": "Darvich",
-       "mv": 879063,
        "own": true,
        "arrow": "up"
       },
@@ -4343,34 +4512,12 @@
        "arrow": "up"
       },
       {
-       "team": "BMG",
-       "pos": "ANG",
-       "avg": -21,
-       "points": -21,
-       "delta": 0,
-       "name": "Danfa",
-       "mv": 500000,
-       "own": true
-      },
-      {
        "pos": "ANG",
        "avg": 97,
        "start": "sicher",
        "name": "Diaby",
        "mv": 20815924,
        "delta": 184000,
-       "own": true,
-       "arrow": "up"
-      },
-      {
-       "team": "FCB",
-       "pos": "ANG",
-       "avg": 155,
-       "points": 1546,
-       "delta": 113000,
-       "start": "sicher",
-       "name": "Díaz",
-       "mv": 45272330,
        "own": true,
        "arrow": "up"
       },
@@ -4396,254 +4543,6 @@
        "mv": 3947166,
        "own": true,
        "arrow": "up"
-      },
-      {
-       "pos": "ABW",
-       "avg": 95,
-       "points": 1134,
-       "start": "sicher",
-       "name": "Svensson",
-       "mv": 17027463,
-       "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
-      },
-      {
-       "pos": "MF",
-       "avg": 123,
-       "points": 1471,
-       "start": "sicher",
-       "name": "Gruda",
-       "mv": 27112794,
-       "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
-      },
-      {
-       "pos": "TW",
-       "avg": 99,
-       "points": 1391,
-       "start": "sicher",
-       "name": "Baumann",
-       "mv": 12585061,
-       "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
-      },
-      {
-       "pos": "ANG",
-       "avg": 0,
-       "points": 0,
-       "name": "Pfeiffer",
-       "mv": 500000,
-       "own": false,
-       "seller": "kickbase"
-      },
-      {
-       "pos": "MF",
-       "avg": 116,
-       "points": 1388,
-       "start": "sicher",
-       "name": "Grüll",
-       "mv": 21330980,
-       "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
-      },
-      {
-       "pos": "MF",
-       "avg": 50,
-       "points": 555,
-       "start": "unsicher",
-       "name": "Vieira",
-       "mv": 9349341,
-       "own": false,
-       "seller": "kickbase",
-       "arrow": "down"
-      },
-      {
-       "name": "Leweling",
-       "mv": 9851861,
-       "own": false,
-       "seller": "kickbase",
-       "pos": "MF",
-       "avg": 48,
-       "points": 674,
-       "arrow": "down"
-      },
-      {
-       "pos": "TW",
-       "avg": 0,
-       "points": 0,
-       "name": "Olschowsky",
-       "mv": 500000,
-       "own": false,
-       "seller": "kickbase"
-      },
-      {
-       "pos": "MF",
-       "avg": 42,
-       "points": 333,
-       "name": "Castro-Montes",
-       "mv": 522667,
-       "own": false,
-       "seller": "kickbase",
-       "arrow": "up",
-       "status": "aufbautraining"
-      },
-      {
-       "name": "Dahmen",
-       "mv": 15476846,
-       "own": false,
-       "seller": "kickbase",
-       "pos": "TW",
-       "avg": 118,
-       "points": 1647,
-       "arrow": "up",
-       "start": "sicher"
-      },
-      {
-       "pos": "ANG",
-       "avg": 27,
-       "start": "sicher",
-       "name": "Kleindienst",
-       "mv": 7343824,
-       "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
-      },
-      {
-       "pos": "ANG",
-       "avg": 0,
-       "points": 0,
-       "name": "Topp",
-       "mv": 500000,
-       "own": false,
-       "seller": "kickbase",
-       "status": "angeschlagen"
-      },
-      {
-       "name": "Brown",
-       "mv": 25759027,
-       "own": false,
-       "seller": "kickbase",
-       "pos": "ABW",
-       "avg": 112,
-       "points": 1574,
-       "arrow": "up",
-       "start": "unsicher"
-      },
-      {
-       "pos": "MF",
-       "avg": 61,
-       "points": 792,
-       "start": "sicher",
-       "name": "El-Faouzi",
-       "mv": 7183609,
-       "own": false,
-       "seller": "kickbase",
-       "arrow": "up"
-      },
-      {
-       "name": "Chuki",
-       "mv": 9785340,
-       "own": false,
-       "seller": "kickbase",
-       "pos": "MF",
-       "avg": 67,
-       "points": 932,
-       "arrow": "up"
-      },
-      {
-       "name": "Nakuzola",
-       "mv": 514685,
-       "own": false,
-       "seller": "kickbase",
-       "pos": "ABW",
-       "avg": 23,
-       "points": 114,
-       "arrow": "up"
-      },
-      {
-       "name": "Oermann",
-       "mv": 500000,
-       "own": false,
-       "seller": "kickbase",
-       "pos": "ABW",
-       "avg": 36,
-       "points": 36
-      },
-      {
-       "pos": "MF",
-       "avg": 24,
-       "points": 121,
-       "name": "Bachmann",
-       "mv": 500000,
-       "own": false,
-       "seller": "kickbase"
-      },
-      {
-       "name": "Konstantelias",
-       "mv": 1249622,
-       "own": false,
-       "seller": "kickbase",
-       "pos": "MF",
-       "avg": 181,
-       "points": 181,
-       "arrow": "up",
-       "status": "verletzt"
-      },
-      {
-       "name": "Dina Ebimbe",
-       "mv": 1027498,
-       "own": false,
-       "seller": "kickbase",
-       "pos": "MF",
-       "avg": 47,
-       "points": 470,
-       "arrow": "down",
-       "status": "verletzt"
-      },
-      {
-       "pos": "ABW",
-       "avg": 46,
-       "points": 321,
-       "name": "Hranác",
-       "mv": 3499456,
-       "own": false,
-       "seller": "manager",
-       "arrow": "up"
-      },
-      {
-       "pos": "ABW",
-       "avg": 141,
-       "points": 1691,
-       "start": "sicher",
-       "name": "Schlotterbeck",
-       "mv": 33872326,
-       "own": false,
-       "seller": "manager",
-       "arrow": "up"
-      },
-      {
-       "name": "Labrović",
-       "mv": 500000,
-       "own": false,
-       "seller": "manager",
-       "pos": "TW",
-       "avg": 0,
-       "points": 0
-      },
-      {
-       "name": "Can",
-       "mv": 2000000,
-       "own": false,
-       "seller": "manager",
-       "pos": "ABW",
-       "avg": 0,
-       "points": 0,
-       "arrow": "up",
-       "status": "aufbautraining"
       }
      ]
     }
