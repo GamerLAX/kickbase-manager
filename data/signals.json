@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T06:52+00:00",
+ "generated": "2026-12-24T08:54+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -430,60 +430,6 @@
     }
    ]
   },
-  "Anton": {
-   "news": [
-    {
-     "source": "kicker Bundesliga News",
-     "title": "Winterpause verlängert: DFB sperrt Anton nach Tätlichkeit",
-     "url": "https://www.kicker.de/winterpause-verlaengert-dfb-sperrt-anton-nach-taetlichkeit-1282795/artikel#omrss",
-     "date": "2026-12-22",
-     "kind": "injury",
-     "quote": "Winterpause verlängert: DFB sperrt Anton nach Tätlichkeit."
-    },
-    {
-     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
-     "title": "Dortmunds Waldemar Anton für drei Spiele gesperrt",
-     "url": "https://www.sportschau.de/regional/wdr/wdr-dortmunds-waldemar-anton-fuer-drei-spiele-gesperrt-100.html",
-     "date": "2026-12-22",
-     "kind": "injury",
-     "quote": "Dortmunds Waldemar Anton für drei Spiele gesperrt."
-    }
-   ],
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Dann sieht Waldemar Anton die straight rote Karte wegen einer Tätlichkeit und dann war das Spiel hier komplett gegessen."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Was soll man machen, wenn Anton da einfach mal äh ja kurz wieder Ich weiß nicht, was in dieser Saison abgeht."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
-     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Wir haben Waldem Anton über 30."
-    },
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Was geht Anton?"
-    }
-   ]
-  },
   "Ebnoutalib": {
    "news": [
     {
@@ -872,6 +818,34 @@
     }
    ]
   },
+  "Querfeld": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Flanke von Bonucci, verlängert von Querfeld an den langen Pfosten."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Wird Querfeld einen Scorer machen?"
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Wir haben Bredlo, Baum, Becker, Bernardo, STF, Makingo, Querfeld."
+    }
+   ]
+  },
   "Raum": {
    "creators": [
     {
@@ -977,6 +951,18 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Also, Ulreich ist tot, aber Amiri, Stanisic, Rots und Medina, Brudi."
+    }
+   ]
+  },
+  "Burkardt": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Und ansonsten, ja, Burkardt sehr interessant."
     }
    ]
   },
@@ -1089,6 +1075,38 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Ähm, Guirassy."
+    }
+   ]
+  },
+  "Heuer Fernandes": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ich glaube, stand wäre Heuer Fernandes in der Startelf, dann hätte der wahrscheinlich hier auch seine 100 150 Punkte gemacht und dann wäre ich definitiv hier be"
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Dann haben wir Malte Feuer Fernandes im Tor 12,1 Millionen ist okay ist nicht bad, aber gibt viele Torhüter, deswegen ist es nicht so big."
+    }
+   ]
+  },
+  "Jeltsch": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Bisschen auf einen Chabot oder einen Jeltsch, wobei da die Sache auch nicht mal safe ist."
     }
    ]
   },
@@ -1476,6 +1494,18 @@
     }
    ]
   },
+  "Duric": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Na, Kastrop, Duric, Ibrahimovic, Inasio, Kraus und Stahlmach."
+    }
+   ]
+  },
   "Eggestein": {
    "creators": [
     {
@@ -1585,6 +1615,30 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Ja, Kübler sehr geil."
+    }
+   ]
+  },
+  "Lerma": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ahof, Lerma, Lubic, Musiala, Nebel, Scherhand, Dennis und Tote Hose."
+    }
+   ]
+  },
+  "Makengo": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Dann haben wir Long, [gelächter] dann haben wir Leschon Kühe, wir haben Makengo leider als kleiner Budget Fresser und Pratis in der Verteidigung, aber eigentlic"
     }
    ]
   },
@@ -1713,6 +1767,18 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Gosens, Jakic hast du noch."
+    }
+   ]
+  },
+  "Jung": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Jung kann auch weg."
     }
    ]
   },
@@ -1937,8 +2003,5 @@
    ]
   }
  },
- "errors": [
-  "@kickbaseguide: HTTP Error 503: Service Unavailable",
-  "@Bredka: HTTP Error 503: Service Unavailable"
- ]
+ "errors": []
 }
