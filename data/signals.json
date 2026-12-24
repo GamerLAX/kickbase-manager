@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T14:43+00:00",
+ "generated": "2026-12-24T15:41+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -370,44 +370,6 @@
   ]
  },
  "players": {
-  "Grüll": {
-   "news": [
-    {
-     "source": "kicker Bundesliga News",
-     "title": "Grüll und Werder: Im Gleichschritt aus dem Tritt geraten",
-     "url": "https://www.kicker.de/gruell-und-werder-im-gleichschritt-aus-dem-tritt-geraten-1283866/artikel#omrss",
-     "date": "2026-12-23",
-     "kind": "neutral",
-     "quote": "Grüll und Werder: Im Gleichschritt aus dem Tritt geraten."
-    }
-   ],
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Grüll wäre sehr sehr interessant aus meiner Sicht wieder."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
-     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "so ein so ein Grüll in Dagim, die habe ich so sehr prominent im Kopf."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Natürlich liefert er jetzt keine Rohpunkte oder eine Scorer wie einen Füllkrug oder einen Grüll, kostet dementsprechend aber auch viel weniger und der man sinkt"
-    }
-   ]
-  },
   "Musiala": {
    "news": [
     {
@@ -459,6 +421,44 @@
      "date": "2026-12-22",
      "kind": "neutral",
      "quote": "Erst Younes Ebnoutalib und Wael Mohya, bald vielleicht Mick Schmetgens und Francis Onyeka: Jürgen Klopp schöpft in der Bundesliga aus einem größeren Talentpool "
+    }
+   ]
+  },
+  "El Mala": {
+   "news": [
+    {
+     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
+     "title": "El Mala geht voran - Acht-Millionen-Mann außen vor",
+     "url": "https://www.sportschau.de/regional/wdr/wdr-el-mala-geht-voran-acht-millionen-mann-aussen-vor-100.html",
+     "date": "2026-12-24",
+     "kind": "neutral",
+     "quote": "El Mala geht voran - Acht-Millionen-Mann außen vor."
+    }
+   ],
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
+     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ich fand Mainz auch in dieser Anfangsphase wirklich sehr solide, die haben es gut gespielt und ähm ja, das liegt dann einfach nur daran, dass Köln dann aktuell "
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "24 Millionen für einen El Mala bei solchen Matchups beim Reset, Preis-Leistung absolut schwach."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Er hat sich für Minjey, Friedl und El Mala entschieden."
     }
    ]
   },
@@ -711,34 +711,6 @@
      "date": "2026-12-22",
      "kind": "mention",
      "quote": "Vor allem, wenn du auf Big Boy gehst, jeder hat eine andere Strategie, ja, aber wenn du einen Ulysee oder keine Ahnung einen Dias dir holst oder einen Kimmich, "
-    }
-   ]
-  },
-  "El Mala": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Ich fand Mainz auch in dieser Anfangsphase wirklich sehr solide, die haben es gut gespielt und ähm ja, das liegt dann einfach nur daran, dass Köln dann aktuell "
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "24 Millionen für einen El Mala bei solchen Matchups beim Reset, Preis-Leistung absolut schwach."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Er hat sich für Minjey, Friedl und El Mala entschieden."
     }
    ]
   },
