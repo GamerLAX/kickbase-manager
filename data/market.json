@@ -4245,6 +4245,56 @@
      "players": [
       {
        "team": "BMG",
+       "pos": "TW",
+       "avg": 133,
+       "points": 934,
+       "delta": 121000,
+       "start": "sicher",
+       "name": "Batz",
+       "mv": 11424407,
+       "arrow": "up",
+       "own": true
+      },
+      {
+       "team": "M05",
+       "pos": "TW",
+       "avg": 116,
+       "points": 582,
+       "delta": 17000,
+       "start": "ausgeschlossen",
+       "name": "Schwolow",
+       "mv": 517984,
+       "arrow": "up",
+       "own": true
+      },
+      {
+       "name": "Svensson",
+       "team": "BVB",
+       "pos": "ABW",
+       "mv": 17027463,
+       "delta": 74000,
+       "arrow": "up",
+       "avg": 95,
+       "points": 1134,
+       "status": "fit",
+       "start": "sicher",
+       "own": true
+      },
+      {
+       "team": "SVW",
+       "pos": "ABW",
+       "points": 322,
+       "delta": 293000,
+       "name": "Wójcik",
+       "mv": 2608199,
+       "arrow": "up",
+       "avg": 46,
+       "status": "fit",
+       "start": "ausgeschlossen",
+       "own": true
+      },
+      {
+       "team": "BMG",
        "pos": "ANG",
        "avg": -21,
        "points": -21,
@@ -4277,18 +4327,6 @@
        "own": true
       },
       {
-       "team": "M05",
-       "pos": "TW",
-       "avg": 116,
-       "points": 582,
-       "delta": 17000,
-       "name": "Schwolow",
-       "mv": 517984,
-       "arrow": "up",
-       "start": "ausgeschlossen",
-       "own": true
-      },
-      {
        "team": "FCB",
        "pos": "ANG",
        "avg": 155,
@@ -4311,6 +4349,74 @@
        "arrow": "up",
        "start": "ausgeschlossen",
        "own": true
+      },
+      {
+       "team": "SGE",
+       "pos": "MF",
+       "points": 68,
+       "delta": 129000,
+       "start": "unsicher",
+       "name": "Højlund",
+       "mv": 631891,
+       "own": true,
+       "arrow": "up"
+      },
+      {
+       "team": "B04",
+       "pos": "MF",
+       "points": 1989,
+       "delta": 124000,
+       "start": "sicher",
+       "name": "Maza",
+       "mv": 36690738,
+       "own": true,
+       "arrow": "up",
+       "status": "angeschlagen"
+      },
+      {
+       "team": "SCF",
+       "pos": "MF",
+       "avg": 115,
+       "points": 1490,
+       "delta": 189000,
+       "start": "sicher",
+       "name": "Suzuki",
+       "mv": 23248636,
+       "own": true,
+       "arrow": "up"
+      },
+      {
+       "pos": "ANG",
+       "avg": 97,
+       "start": "sicher",
+       "name": "Diaby",
+       "mv": 20815924,
+       "delta": 184000,
+       "own": true,
+       "arrow": "up"
+      },
+      {
+       "team": "FCA",
+       "pos": "ANG",
+       "avg": 101,
+       "points": 1110,
+       "delta": 153000,
+       "start": "sicher",
+       "name": "Kade",
+       "mv": 17889487,
+       "own": true,
+       "arrow": "up"
+      },
+      {
+       "team": "S04",
+       "pos": "ANG",
+       "points": 229,
+       "delta": 273000,
+       "start": "sicher",
+       "name": "Sylla",
+       "mv": 3947166,
+       "own": true,
+       "arrow": "up"
       },
       {
        "pos": "MF",
@@ -4453,96 +4559,6 @@
        "start": "ausgeschlossen",
        "own": false,
        "seller": "kickbase"
-      },
-      {
-       "team": "BMG",
-       "pos": "TW",
-       "avg": 133,
-       "points": 934,
-       "delta": 121000,
-       "start": "sicher",
-       "name": "Batz",
-       "mv": 11424407,
-       "own": true,
-       "arrow": "up"
-      },
-      {
-       "team": "SVW",
-       "pos": "ABW",
-       "points": 322,
-       "delta": 293000,
-       "name": "Wójcik",
-       "mv": 2608199,
-       "own": true,
-       "arrow": "up"
-      },
-      {
-       "team": "SGE",
-       "pos": "MF",
-       "points": 68,
-       "delta": 129000,
-       "start": "unsicher",
-       "name": "Højlund",
-       "mv": 631891,
-       "own": true,
-       "arrow": "up"
-      },
-      {
-       "team": "B04",
-       "pos": "MF",
-       "points": 1989,
-       "delta": 124000,
-       "start": "sicher",
-       "name": "Maza",
-       "mv": 36690738,
-       "own": true,
-       "arrow": "up",
-       "status": "angeschlagen"
-      },
-      {
-       "team": "SCF",
-       "pos": "MF",
-       "avg": 115,
-       "points": 1490,
-       "delta": 189000,
-       "start": "sicher",
-       "name": "Suzuki",
-       "mv": 23248636,
-       "own": true,
-       "arrow": "up"
-      },
-      {
-       "pos": "ANG",
-       "avg": 97,
-       "start": "sicher",
-       "name": "Diaby",
-       "mv": 20815924,
-       "delta": 184000,
-       "own": true,
-       "arrow": "up"
-      },
-      {
-       "team": "FCA",
-       "pos": "ANG",
-       "avg": 101,
-       "points": 1110,
-       "delta": 153000,
-       "start": "sicher",
-       "name": "Kade",
-       "mv": 17889487,
-       "own": true,
-       "arrow": "up"
-      },
-      {
-       "team": "S04",
-       "pos": "ANG",
-       "points": 229,
-       "delta": 273000,
-       "start": "sicher",
-       "name": "Sylla",
-       "mv": 3947166,
-       "own": true,
-       "arrow": "up"
       }
      ]
     }
