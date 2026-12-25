@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T15:36+00:00",
+ "generated": "2026-12-25T16:37+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -435,14 +435,6 @@
      "date": "2026-12-24",
      "kind": "neutral",
      "quote": "Anfang 2026 kam Younes Ebnoutalib aus der zweiten Liga."
-    },
-    {
-     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
-     "title": "Neue für Klopp? Die Bundesliga strotzt vor deutschen Talenten",
-     "url": "https://www.sportschau.de/fussball/bundesliga/welche-deutschen-talente-sich-zur-freude-von-juergen-klopp-entfalten,welche-deutschen-talente-sich-zur-freude-von-juergen-klopp-entfalten-100.html",
-     "date": "2026-12-22",
-     "kind": "neutral",
-     "quote": "Erst Younes Ebnoutalib und Wael Mohya, bald vielleicht Mick Schmetgens und Francis Onyeka: Jürgen Klopp schöpft in der Bundesliga aus einem größeren Talentpool "
     }
    ]
   },
@@ -465,18 +457,6 @@
      "date": "2026-12-22",
      "kind": "mention",
      "quote": "Er hat sich für Minjey, Friedl und El Mala entschieden."
-    }
-   ]
-  },
-  "Schmetgens": {
-   "news": [
-    {
-     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
-     "title": "Neue für Klopp? Die Bundesliga strotzt vor deutschen Talenten",
-     "url": "https://www.sportschau.de/fussball/bundesliga/welche-deutschen-talente-sich-zur-freude-von-juergen-klopp-entfalten,welche-deutschen-talente-sich-zur-freude-von-juergen-klopp-entfalten-100.html",
-     "date": "2026-12-22",
-     "kind": "neutral",
-     "quote": "Erst Younes Ebnoutalib und Wael Mohya, bald vielleicht Mick Schmetgens und Francis Onyeka: Jürgen Klopp schöpft in der Bundesliga aus einem größeren Talentpool "
     }
    ]
   },
