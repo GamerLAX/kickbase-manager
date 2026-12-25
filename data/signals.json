@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-25T18:37+00:00",
+ "generated": "2026-12-25T19:38+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
-  "days_to_restart": 14,
+  "days_to_restart": 13,
   "restart": "2027-01-08T19:30:00+00:00",
   "next_matchday": 15
  },
@@ -440,654 +440,6 @@
     }
    ]
   },
-  "Baum": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Ja, okay, der sollte sogar safe spielen, ne, statt Ja, okay, Baum ist ja nicht da."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Kannst hier oder muss hier nicht, oder besser gesagt, darf sie sogar nicht die besten Punkte erwarten, aber ich sehe die Wahrscheinlichkeit halt sehr sehr hoch,"
-    }
-   ]
-  },
-  "Baumann": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Baumann kommt auch auf die Scout-Liste."
-    }
-   ]
-  },
-  "Baumgartner": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Baumgartner auch interessant."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Weil in Romo darf man nicht unterschätzen, äh Baumgartner ist sowieso dann basically gesetzt und äh auch ein Titiyam Gomis wird da seine Einsätze bekommen."
-    }
-   ]
-  },
-  "Behrens": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Baku, Posch, Behrens."
-    }
-   ]
-  },
-  "Bischof": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "sell",
-     "quote": "Sollte ich Gruba, Pinkert, Karl oder Bischof verkaufen?"
-    }
-   ]
-  },
-  "Brackelmann": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Rieder, Brackelmann, Simpson, Pussi und Buts."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Bowie, Brackelmann, Hansen, Medina, Rote, Riason, Wöber, beste, Carasor, Keitel, Leimer, Reis, Deal."
-    }
-   ]
-  },
-  "Brown": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Hab Brown und Amiri zum Reset bekommen."
-    }
-   ]
-  },
-  "Castrop": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Castrop kann interessant sein."
-    }
-   ]
-  },
-  "Chaïbi": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Jesen hat Chaibi, Knauff."
-    }
-   ]
-  },
-  "Diaby": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Diaby ist auch super."
-    }
-   ]
-  },
-  "Díaz": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Diaz."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Vor allem, wenn du auf Big Boy gehst, jeder hat eine andere Strategie, ja, aber wenn du einen Ulysee oder keine Ahnung einen Dias dir holst oder einen Kimmich, "
-    }
-   ]
-  },
-  "Fellhauer": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "sell",
-     "quote": "Ich habe Fellhauer für 12 Millionen am Mitmanager verkauft."
-    }
-   ]
-  },
-  "Füllkrug": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Füllkrug Füllkrug eintüten und Elhanus mit Wermann tauschen."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Natürlich liefert er jetzt keine Rohpunkte oder eine Scorer wie einen Füllkrug oder einen Grüll, kostet dementsprechend aber auch viel weniger und der man sinkt"
-    }
-   ]
-  },
-  "Gnabry": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Ey, aber jetzt mal ehrlich, Gnabry war, ne?"
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Ich glaube nämlich eher nicht, weil, ich habe das auch gestern gesagt, mein oberstes Ziel in dieser Verlosung war Bryan Gruda, sowas wie Chris Fürich, El Hanour"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "buy",
-     "quote": "Overpay kannst du auf jeden Fall machen ohne Bedenken mit die größte Kaufempfehlung in diesem Video und Preis-Leistung muss ich ja sowieso nicht erwähnen, dass "
-    }
-   ]
-  },
-  "Gosens": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Gosens, Jakic hast du noch."
-    }
-   ]
-  },
-  "Gruda": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Gruda sowieso."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Ich glaube nämlich eher nicht, weil, ich habe das auch gestern gesagt, mein oberstes Ziel in dieser Verlosung war Bryan Gruda, sowas wie Chris Fürich, El Hanour"
-    }
-   ]
-  },
-  "Guirassy": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Ähm, Guirassy."
-    }
-   ]
-  },
-  "Gutiérrez": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Gutierrez ist zu Fall, genau."
-    }
-   ]
-  },
-  "Jung": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Jung kann auch weg."
-    }
-   ]
-  },
-  "Karazor": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Karazor könnte interessant werden für den Preis."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Kommen wir zum nächsten Spieler und da haben wir einen Atakan Karazor."
-    }
-   ]
-  },
-  "Kimmich": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Kimmich, Dicker."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Es gibt wenige Mannschaften, die da komplett nicht auf Rotation setzen, aber ihr müsst auf jeden Fall drauf achten, dass ihr nicht den Fehler macht, den ich let"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Vor allem, wenn du auf Big Boy gehst, jeder hat eine andere Strategie, ja, aber wenn du einen Ulysee oder keine Ahnung einen Dias dir holst oder einen Kimmich, "
-    }
-   ]
-  },
-  "Kübler": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Ja, Kübler sehr geil."
-    }
-   ]
-  },
-  "Lynen": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Warte mal, kostet Lynen noch unter fünf?"
-    }
-   ]
-  },
-  "Machida": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Machida, ey, ich habe Machida einfach übersehen."
-    }
-   ]
-  },
-  "Maza": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Wermann, Maza stimmt."
-    }
-   ]
-  },
-  "Medina": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Also, Ulreich ist tot, aber Amiri, Stanisic, Rots und Medina, Brudi."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Bowie, Brackelmann, Hansen, Medina, Rote, Riason, Wöber, beste, Carasor, Keitel, Leimer, Reis, Deal."
-    }
-   ]
-  },
-  "Mittelstädt": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Mein Mitmanager hat Mittelstädt bekommen."
-    }
-   ]
-  },
-  "Moreira": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Moreira, er hat Chabo, Diger."
-    }
-   ]
-  },
-  "Nusa": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "sell",
-     "quote": "Karl für Nusa abgeben oder Kwanza für Futgoy?"
-    }
-   ]
-  },
-  "Pavlović": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Bischof wird, wenn überhaupt, spielen für Pavlovic."
-    }
-   ]
-  },
-  "Petkov": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Grünbeck, Tapsoba, Petkov."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Und äh noch dazu einen Albert Grönbæk und den Petkov."
-    }
-   ]
-  },
-  "Pieper": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Pieper halten, wenn ich den zugelost bekommen hätte, ja, würd ich machen."
-    }
-   ]
-  },
-  "Posch": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Baku, Posch, Behrens."
-    }
-   ]
-  },
-  "Prömel": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Dicker, ich glaub, ich glaube, der hat Hustekick auf Prömel bekommen, ne?"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Jetzt ist die Frage, wird ein Prömel oder Nartey starten?"
-    }
-   ]
-  },
-  "Rieder": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Rieder, Brackelmann, Simpson, Pussi und Buts."
-    }
-   ]
-  },
-  "Rohr": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Bischof, Ose und Rohr bekommen."
-    }
-   ]
-  },
-  "Rots": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Also, Ulreich ist tot, aber Amiri, Stanisic, Rots und Medina, Brudi."
-    }
-   ]
-  },
-  "Rômulo": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Nkunku, Romulo lass die Finger von, kein Bock."
-    }
-   ]
-  },
-  "Schick": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Habe Schick, Hansen, Kabak und Matip als einzige Gute."
-    }
-   ]
-  },
-  "Schlotterbeck": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Schlotterbeck, der gute Schloddi."
-    }
-   ]
-  },
-  "Skarke": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Skarke Ey, Voussi, das geht mir ein bisschen zu schnell."
-    }
-   ]
-  },
-  "Skhiri": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Skhiri, Wimmer, ja, der Rest ist tot."
-    }
-   ]
-  },
-  "Suzuki": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Ähm Also Suzuki, Führich oder Guirassy."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Ich gehe davon aus, wie ich ihn kenne, dass er noch Suzuki und Bahn nimmt."
-    }
-   ]
-  },
-  "Weiser": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Weiser, glaube ich, nach Winterpause wieder back."
-    }
-   ]
-  },
   "Ayhan": {
    "creators": [
     {
@@ -1108,6 +460,62 @@
     }
    ]
   },
+  "Baumgartner": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Weil in Romo darf man nicht unterschätzen, äh Baumgartner ist sowieso dann basically gesetzt und äh auch ein Titiyam Gomis wird da seine Einsätze bekommen."
+    }
+   ]
+  },
+  "Brackelmann": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Bowie, Brackelmann, Hansen, Medina, Rote, Riason, Wöber, beste, Carasor, Keitel, Leimer, Reis, Deal."
+    }
+   ]
+  },
+  "Gnabry": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Ich glaube nämlich eher nicht, weil, ich habe das auch gestern gesagt, mein oberstes Ziel in dieser Verlosung war Bryan Gruda, sowas wie Chris Fürich, El Hanour"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "buy",
+     "quote": "Overpay kannst du auf jeden Fall machen ohne Bedenken mit die größte Kaufempfehlung in diesem Video und Preis-Leistung muss ich ja sowieso nicht erwähnen, dass "
+    }
+   ]
+  },
+  "Gruda": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Ich glaube nämlich eher nicht, weil, ich habe das auch gestern gesagt, mein oberstes Ziel in dieser Verlosung war Bryan Gruda, sowas wie Chris Fürich, El Hanour"
+    }
+   ]
+  },
   "Grønbæk": {
    "creators": [
     {
@@ -1117,6 +525,26 @@
      "date": "2026-12-22",
      "kind": "mention",
      "quote": "Und äh noch dazu einen Albert Grönbæk und den Petkov."
+    }
+   ]
+  },
+  "Kimmich": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Es gibt wenige Mannschaften, die da komplett nicht auf Rotation setzen, aber ihr müsst auf jeden Fall drauf achten, dass ihr nicht den Fehler macht, den ich let"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Vor allem, wenn du auf Big Boy gehst, jeder hat eine andere Strategie, ja, aber wenn du einen Ulysee oder keine Ahnung einen Dias dir holst oder einen Kimmich, "
     }
    ]
   },
@@ -1140,6 +568,42 @@
     }
    ]
   },
+  "Medina": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Bowie, Brackelmann, Hansen, Medina, Rote, Riason, Wöber, beste, Carasor, Keitel, Leimer, Reis, Deal."
+    }
+   ]
+  },
+  "Petkov": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Und äh noch dazu einen Albert Grönbæk und den Petkov."
+    }
+   ]
+  },
+  "Suzuki": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Ich gehe davon aus, wie ich ihn kenne, dass er noch Suzuki und Bahn nimmt."
+    }
+   ]
+  },
   "Adam": {
    "creators": [
     {
@@ -1152,6 +616,42 @@
     }
    ]
   },
+  "Baum": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Kannst hier oder muss hier nicht, oder besser gesagt, darf sie sogar nicht die besten Punkte erwarten, aber ich sehe die Wahrscheinlichkeit halt sehr sehr hoch,"
+    }
+   ]
+  },
+  "Díaz": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Vor allem, wenn du auf Big Boy gehst, jeder hat eine andere Strategie, ja, aber wenn du einen Ulysee oder keine Ahnung einen Dias dir holst oder einen Kimmich, "
+    }
+   ]
+  },
+  "Füllkrug": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Natürlich liefert er jetzt keine Rohpunkte oder eine Scorer wie einen Füllkrug oder einen Grüll, kostet dementsprechend aber auch viel weniger und der man sinkt"
+    }
+   ]
+  },
   "Hložek": {
    "creators": [
     {
@@ -1161,6 +661,30 @@
      "date": "2026-12-22",
      "kind": "mention",
      "quote": "Und dann kommen wir auch schon zum nächsten und zum letzten Spieler und hier haben wir einen Adam Hlozek."
+    }
+   ]
+  },
+  "Karazor": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Kommen wir zum nächsten Spieler und da haben wir einen Atakan Karazor."
+    }
+   ]
+  },
+  "Prömel": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Jetzt ist die Frage, wird ein Prömel oder Nartey starten?"
     }
    ]
   }
