@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T09:41+00:00",
+ "generated": "2026-12-25T11:34+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -370,6 +370,36 @@
   ]
  },
  "players": {
+  "Raum": {
+   "news": [
+    {
+     "source": "kicker Bundesliga News",
+     "title": "Kritik am Bayer-Kader? Rolfes: \"Erinnert mich ein wenig an den Herbst 2022\"",
+     "url": "https://www.kicker.de/kritik-am-bayer-kader-rolfes-erinnert-mich-ein-wenig-an-den-herbst-2022-1282438/artikel#omrss",
+     "date": "2026-12-25",
+     "kind": "neutral",
+     "quote": "Und wirft drei Namen für die Nationalelf der Zukunft in den Raum."
+    }
+   ],
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "buy",
+     "quote": "Wie gesagt, safe ist es definitiv nicht, aber auf Castello, Orban und Raum, das sind wirklich für mich auch absolute Nobrainer in der Verteidigung."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "doch sagen: \"Ey, ich gebe David Raum ab und behalte, weil ich würde das literally machen.\" Ernsthaft, ich würde Raum, ich würde auf Raum scheißen, weil den darf"
+    }
+   ]
+  },
   "Musiala": {
    "news": [
     {
@@ -392,16 +422,20 @@
     }
    ]
   },
-  "Ebnoutalib": {
+  "Ryerson": {
    "news": [
     {
      "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
-     "title": "Neue für Klopp? Die Bundesliga strotzt vor deutschen Talenten",
-     "url": "https://www.sportschau.de/fussball/bundesliga/welche-deutschen-talente-sich-zur-freude-von-juergen-klopp-entfalten,welche-deutschen-talente-sich-zur-freude-von-juergen-klopp-entfalten-100.html",
-     "date": "2026-12-22",
+     "title": "Borussia Dortmund in der Einzelkritik: Kobel glänzt, Ryerson enttäuscht",
+     "url": "https://www.sportschau.de/regional/wdr/wdr-kobel-glaenzt-ryerson-enttaeuscht-100.html",
+     "date": "2026-12-25",
      "kind": "neutral",
-     "quote": "Erst Younes Ebnoutalib und Wael Mohya, bald vielleicht Mick Schmetgens und Francis Onyeka: Jürgen Klopp schöpft in der Bundesliga aus einem größeren Talentpool "
-    },
+     "quote": "Borussia Dortmund in der Einzelkritik: Kobel glänzt, Ryerson enttäuscht."
+    }
+   ]
+  },
+  "Ebnoutalib": {
+   "news": [
     {
      "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
      "title": "Younes Ebnoutalibs Eintracht-Jahr: Die Heldenreise",
@@ -409,11 +443,7 @@
      "date": "2026-12-24",
      "kind": "neutral",
      "quote": "Anfang 2026 kam Younes Ebnoutalib aus der zweiten Liga."
-    }
-   ]
-  },
-  "Schmetgens": {
-   "news": [
+    },
     {
      "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
      "title": "Neue für Klopp? Die Bundesliga strotzt vor deutschen Talenten",
@@ -437,14 +467,6 @@
    ],
    "creators": [
     {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Ich fand Mainz auch in dieser Anfangsphase wirklich sehr solide, die haben es gut gespielt und ähm ja, das liegt dann einfach nur daran, dass Köln dann aktuell "
-    },
-    {
      "source": "Bredka",
      "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
      "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
@@ -462,6 +484,18 @@
     }
    ]
   },
+  "Schmetgens": {
+   "news": [
+    {
+     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
+     "title": "Neue für Klopp? Die Bundesliga strotzt vor deutschen Talenten",
+     "url": "https://www.sportschau.de/fussball/bundesliga/welche-deutschen-talente-sich-zur-freude-von-juergen-klopp-entfalten,welche-deutschen-talente-sich-zur-freude-von-juergen-klopp-entfalten-100.html",
+     "date": "2026-12-22",
+     "kind": "neutral",
+     "quote": "Erst Younes Ebnoutalib und Wael Mohya, bald vielleicht Mick Schmetgens und Francis Onyeka: Jürgen Klopp schöpft in der Bundesliga aus einem größeren Talentpool "
+    }
+   ]
+  },
   "Suzuki": {
    "creators": [
     {
@@ -471,14 +505,6 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Icky, Fernandez, Grunbeck, Suzuki, Fairman, Fairman, for Joey Fairman Fernandez."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Suzuki trifft relativ früh zum Eins zu Null."
     },
     {
      "source": "Bredka",
@@ -506,44 +532,8 @@
     }
    ]
   },
-  "Adam": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Er wurde ja auch in Chancen reingespielt und wie gesagt, für mich war das auch der der One to Watch, unter anderem diese Woche mit Adam Szalai zusammen, ja auf "
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
-     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Wir haben Teister Linger, Michael Gregorit und Adam Lich."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Und dann kommen wir auch schon zum nächsten und zum letzten Spieler und hier haben wir einen Adam Hlozek."
-    }
-   ]
-  },
   "Baum": {
    "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Wir haben natürlich auch noch nicht über die Elias Baum rote Karte geredet, die macht natürlich auch einen großen Unterschied in diesem Spiel und ist dann wahrs"
-    },
     {
      "source": "Bredka",
      "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
@@ -581,14 +571,6 @@
   "Baumgartner": {
    "creators": [
     {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "[musik] Alleine das Ding von Baumgartner und das Ding von äh Romelu, die wirklich das leere Tor nicht treffen."
-    },
-    {
      "source": "Bredka",
      "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
      "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
@@ -625,14 +607,6 @@
   "Bischof": {
    "creators": [
     {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Punkte waren unglaublich: Also Tom Bischof auch mit Assist 309, Dias 304, Stanisic 296 Rohpunkte, dann weißt du, wie dieses Spiel hier gelaufen ist."
-    },
-    {
      "source": "Bredka",
      "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
      "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
@@ -652,14 +626,6 @@
   },
   "Brackelmann": {
    "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Grgic, wie gesagt, natürlich mit dem Tor noch, Jüba Bar mit überragenden Punkten, Brackelmann mit überragenden Punkten, also die Augsburger weiterhin auch gerad"
-    },
     {
      "source": "Bredka",
      "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
@@ -694,290 +660,6 @@
     }
    ]
   },
-  "Diaby": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Patrick Schick funktioniert weiterhin, Ibo Mazar ist ein Freak und ähm ja, man über, also man geht hier sehr früh in Führung durch den klassischen Diaby Konter,"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Einen Diaby ist sehr, sehr interessant, einen Maatsen."
-    },
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Diaby ist auch super."
-    }
-   ]
-  },
-  "Díaz": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Punkte waren unglaublich: Also Tom Bischof auch mit Assist 309, Dias 304, Stanisic 296 Rohpunkte, dann weißt du, wie dieses Spiel hier gelaufen ist."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Ein Bischof mit 320, Dias hat wieder alle, die ihn gehalten haben, belohnt."
-    },
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Diaz."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Vor allem, wenn du auf Big Boy gehst, jeder hat eine andere Strategie, ja, aber wenn du einen Ulysee oder keine Ahnung einen Dias dir holst oder einen Kimmich, "
-    }
-   ]
-  },
-  "Futkeu": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Der einzige Unterschied ist, dass Futkeu ein klassisches Greuther Fürth Futkeu gespielt äh gespielt gemacht hat."
-    }
-   ]
-  },
-  "Kleindienst": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Sind sehr stark aus der Pause gekommen und belohnen sich dann auch in Form von Tim Kleindienst hier mit dem zwischenzeitlichen Eins zu Eins."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Kleindienst kommt endlich auch mal wieder in Fahrt und macht hier seinen Scorer."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
-     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Nee, Tim Kleindienst für 6,7."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Tim Kleindienst, Alexis Claude-Maurice und Chabot."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Wir haben hier zwar nicht das leichteste Matchup, aber wir haben einen Kleindienst, der sich im letzten Spiel gegen Schalke auf jeden Fall wieder angemeldet hat"
-    }
-   ]
-  },
-  "Meyer": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Ähm, Meyer hält die noch mal gut im Spiel hier und dann Riason mit einer super unsympathischen Situation."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Schlotterbeck, da kannst du den dennoch hervorheben oder einen Meyer, der hat auch noch gute Minuspunkte gemacht, gute Paraden vor allem, sonst wäre hier Leipzi"
-    }
-   ]
-  },
-  "Mittelstädt": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Und äh dann muss Maximilian Mittelstädt, der mit Abstand beste Spieler der Hinrunde her und macht ein unglaubliches Traumtor."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "buy",
-     "quote": "Mittelstädt für mich absoluter Nobrainer, auf den würde ich 100 prozentig gehen."
-    },
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Mein Mitmanager hat Mittelstädt bekommen."
-    }
-   ]
-  },
-  "Querfeld": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Flanke von Bonucci, verlängert von Querfeld an den langen Pfosten."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Wird Querfeld einen Scorer machen?"
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
-     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Wir haben Bredlo, Baum, Becker, Bernardo, STF, Makingo, Querfeld."
-    }
-   ]
-  },
-  "Raum": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "David Raum 307 Rohpunkte und ich sage euch ehrlich, es ist eigentlich der Frechheit, dass der hier ohne Assist aus dem Spiel geht."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "buy",
-     "quote": "Wie gesagt, safe ist es definitiv nicht, aber auf Castello, Orban und Raum, das sind wirklich für mich auch absolute Nobrainer in der Verteidigung."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
-     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "doch sagen: \"Ey, ich gebe David Raum ab und behalte, weil ich würde das literally machen.\" Ernsthaft, ich würde Raum, ich würde auf Raum scheißen, weil den darf"
-    }
-   ]
-  },
-  "Schick": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Patrick Schick funktioniert weiterhin, Ibo Mazar ist ein Freak und ähm ja, man über, also man geht hier sehr früh in Führung durch den klassischen Diaby Konter,"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Also mein Gegner hat Schick."
-    },
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Habe Schick, Hansen, Kabak und Matip als einzige Gute."
-    }
-   ]
-  },
-  "Tietz": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Das erste ist dann ein klassischer Konter, den Tietz dann nochmal veredelt und Piringer dann nochmal von der Bank mit dem zweiten Tor."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Amiri macht hier trotzdem knapp seine 100 Punkte, da Costa, Tietz, also die haben hier wirklich alle nicht verkehrt gepunktet."
-    }
-   ]
-  },
-  "Uno": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Bundesliga Rückblick 14 🏆 Alle Punkte & Kaufempfehlungen!",
-     "url": "https://www.youtube.com/watch?v=omAyQhHEnOA",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "[musik] Ähm, What the സെtu Uno auch mit einem guten Spiel."
-    }
-   ]
-  },
   "Burkardt": {
    "creators": [
     {
@@ -1007,6 +689,54 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Jesen hat Chaibi, Knauff."
+    }
+   ]
+  },
+  "Diaby": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Einen Diaby ist sehr, sehr interessant, einen Maatsen."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Diaby ist auch super."
+    }
+   ]
+  },
+  "Díaz": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ein Bischof mit 320, Dias hat wieder alle, die ihn gehalten haben, belohnt."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Diaz."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Vor allem, wenn du auf Big Boy gehst, jeder hat eine andere Strategie, ja, aber wenn du einen Ulysee oder keine Ahnung einen Dias dir holst oder einen Kimmich, "
     }
    ]
   },
@@ -1182,6 +912,74 @@
     }
    ]
   },
+  "Kleindienst": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Kleindienst kommt endlich auch mal wieder in Fahrt und macht hier seinen Scorer."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Nee, Tim Kleindienst für 6,7."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Tim Kleindienst, Alexis Claude-Maurice und Chabot."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Wir haben hier zwar nicht das leichteste Matchup, aber wir haben einen Kleindienst, der sich im letzten Spiel gegen Schalke auf jeden Fall wieder angemeldet hat"
+    }
+   ]
+  },
+  "Meyer": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Schlotterbeck, da kannst du den dennoch hervorheben oder einen Meyer, der hat auch noch gute Minuspunkte gemacht, gute Paraden vor allem, sonst wäre hier Leipzi"
+    }
+   ]
+  },
+  "Mittelstädt": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "buy",
+     "quote": "Mittelstädt für mich absoluter Nobrainer, auf den würde ich 100 prozentig gehen."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Mein Mitmanager hat Mittelstädt bekommen."
+    }
+   ]
+  },
   "Moreira": {
    "creators": [
     {
@@ -1354,6 +1152,26 @@
     }
    ]
   },
+  "Querfeld": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Wird Querfeld einen Scorer machen?"
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Wir haben Bredlo, Baum, Becker, Bernardo, STF, Makingo, Querfeld."
+    }
+   ]
+  },
   "Rohr": {
    "creators": [
     {
@@ -1414,6 +1232,26 @@
     }
    ]
   },
+  "Schick": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Also mein Gegner hat Schick."
+    },
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Habe Schick, Hansen, Kabak und Matip als einzige Gute."
+    }
+   ]
+  },
   "Schlotterbeck": {
    "creators": [
     {
@@ -1431,6 +1269,18 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Schlotterbeck, der gute Schloddi."
+    }
+   ]
+  },
+  "Tietz": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Amiri macht hier trotzdem knapp seine 100 Punkte, da Costa, Tietz, also die haben hier wirklich alle nicht verkehrt gepunktet."
     }
    ]
   },
@@ -1463,6 +1313,26 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Du hast vielleicht sogar noch einen Zagadou."
+    }
+   ]
+  },
+  "Adam": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
+     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Wir haben Teister Linger, Michael Gregorit und Adam Lich."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Und dann kommen wir auch schon zum nächsten und zum letzten Spieler und hier haben wir einen Adam Hlozek."
     }
    ]
   },
