@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T07:59+00:00",
+ "generated": "2026-12-25T09:41+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -1170,6 +1170,18 @@
     }
    ]
   },
+  "Karaman": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ansonsten Karaman ist es okay."
+    }
+   ]
+  },
   "Moreira": {
    "creators": [
     {
@@ -1487,18 +1499,6 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Okay, bisher nur Batz."
-    }
-   ]
-  },
-  "Binder": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
-     "url": "https://www.youtube.com/watch?v=0Pt4mLzyCs8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Da haben wir einen Ahen Binder, einen Müller, Engstler."
     }
    ]
   },
@@ -1826,6 +1826,18 @@
     }
    ]
   },
+  "Gutiérrez": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Gutierrez ist zu Fall, genau."
+    }
+   ]
+  },
   "Jung": {
    "creators": [
     {
@@ -1939,6 +1951,18 @@
      "date": "2026-12-22",
      "kind": "mention",
      "quote": "Bowie, Brackelmann, Hansen, Medina, Rote, Riason, Wöber, beste, Carasor, Keitel, Leimer, Reis, Deal."
+    }
+   ]
+  },
+  "Rieder": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Rieder, Brackelmann, Simpson, Pussi und Buts."
     }
    ]
   },
