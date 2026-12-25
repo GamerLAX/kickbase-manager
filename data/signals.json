@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T12:41+00:00",
+ "generated": "2026-12-25T15:36+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -477,34 +477,6 @@
      "date": "2026-12-22",
      "kind": "neutral",
      "quote": "Erst Younes Ebnoutalib und Wael Mohya, bald vielleicht Mick Schmetgens und Francis Onyeka: Jürgen Klopp schöpft in der Bundesliga aus einem größeren Talentpool "
-    }
-   ]
-  },
-  "Suzuki": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase TEAMAUSLOSUNG Live! 🔥 Alle Teams meiner Ligen!",
-     "url": "https://www.youtube.com/watch?v=HSbH8NG88Lg",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Icky, Fernandez, Grunbeck, Suzuki, Fairman, Fairman, for Joey Fairman Fernandez."
-    },
-    {
-     "source": "Bredka",
-     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
-     "date": "2026-12-21",
-     "kind": "mention",
-     "quote": "Ähm Also Suzuki, Führich oder Guirassy."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Ich gehe davon aus, wie ich ihn kenne, dass er noch Suzuki und Bahn nimmt."
     }
    ]
   },
@@ -1525,6 +1497,26 @@
      "date": "2026-12-21",
      "kind": "mention",
      "quote": "Skhiri, Wimmer, ja, der Rest ist tot."
+    }
+   ]
+  },
+  "Suzuki": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "WIR RESETEN MEINE LIGA !AUSLOSUNG!🔥 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=KyLVokKH-X8",
+     "date": "2026-12-21",
+     "kind": "mention",
+     "quote": "Ähm Also Suzuki, Führich oder Guirassy."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Ich gehe davon aus, wie ich ihn kenne, dass er noch Suzuki und Bahn nimmt."
     }
    ]
   },
