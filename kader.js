@@ -272,6 +272,11 @@ function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
 const leagueBids = (league, all, now) => (league.bids || []).map((b) => ({ ...b, expired: !!b.expires_at && berlinMs(b.expires_at) <= now,
   player: all.find((p) => !p.own && p.name === b.name) }));
 
+// Ganzer Transfermarkt: picks = buyPicks(…, Infinity), max = höchster Bietpreis in Mio €
+const MARKET_SORT = { score: (p) => p.score, points: (p) => p.exp, price: (p) => -p.bid.amount, value: (p) => p.exp / p.bid.amount, rise: (p) => p.daily ?? -Infinity };
+const filterMarket = (picks, { pos = "", max = 0, sort = "score" } = {}) => picks.filter((p) => (!pos || p.pos === pos) && (!+max || p.bid.amount <= max * 1e6))
+  .sort((a, b) => { const x = MARKET_SORT[sort](a), y = MARKET_SORT[sort](b); return x === y ? 0 : y - x; });
+
 // Verkaufs-Fahrplan: Wann bringt ein Verkauf am meisten? Kickbase zahlt genau den Marktwert, also lohnt Warten, solange er steigt.
 // Letzter guter Zeitpunkt ist nach dem letzten Marktwert-Update (22 Uhr) vor dem Anpfiff, danach steigt nichts mehr.
 // sells = Verkäufe aus dem Plan. Dazu kommen Bankspieler, deren Marktwert fällt. BIGBOYS gehen nur, wenn der Plan es verlangt.
@@ -315,4 +320,4 @@ function leagueStatus(players, league, signals, now = Date.now()) {
   return { ...s, best, times, step: steps.length ? steps.join(". ") + "." : "Alles bereit für den Spieltag." };
 }
 
-if (typeof module !== "undefined") module.exports = { sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };
+if (typeof module !== "undefined") module.exports = { filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };

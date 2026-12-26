@@ -75,6 +75,8 @@ Jede Liga zeigt immer die 5 sinnvollsten Spieler ihres erfassten Transfermarkts.
 - Mitmanager: Abzug in Höhe des Overpays in Prozent, höchstens −20, weil Kickbase beim Verkauf nur den Marktwert zahlt
 - −10, wenn das Gebot über deinem freien Geld liegt (Kontostand − Gebote)
 
+„Ganzer Markt“ zeigt alle bewerteten Spieler mit Filter nach Position und Preis (`filterMarket`). Die Auswahl gilt auch beim Wechsel der Liga.
+
 Nicht dabei sind Verletzte, Gesperrte, Spieler ohne Einsatzchance und Spieler, auf die du schon bietest. Die Gewichte sind geschätzt.
 
 ## Tauschen (`kader.js`, `swapPicks`)

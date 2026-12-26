@@ -1,6 +1,6 @@
 // Selbsttest für kader.js: node test_kader.js
 const assert = require("node:assert");
-const { sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, berlinTime, berlinMs } = require("./kader.js");
+const { filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, berlinTime, berlinMs } = require("./kader.js");
 
 const P = (name, pos, avg, mv, extra = {}) => ({ name, pos, avg, mv: mv * 1e6, own: true, ...extra });
 const squad = [
@@ -107,6 +107,12 @@ assert.deepStrictEqual(names(b), ["Alt"]);                                     /
 b = pick([M("Ersatz", "TW", 84, 1, { start: null, points: 420 })]);            // 5 von 14 Einsätzen
 assert.strictEqual(b[0].exp, 30);
 assert.strictEqual(pick([1, 2, 3, 4, 5, 6, 7].map((i) => M("P" + i, "MF", 50 + i, 5))).length, 5);
+
+// Ganzer Markt: filtern und sortieren, unbekannter Trend steht hinten
+const mk = [["A", "TW", 10, 60, 1, 5], ["B", "MF", 30, 90, 20, null], ["C", "MF", 20, 50, 2, 9]].map(([name, pos, score, exp, mio, daily]) => ({ name, pos, score, exp, daily, bid: { amount: mio * 1e6 } }));
+const fm = (f) => names(filterMarket(mk, f)).join("");
+assert.deepStrictEqual([fm(), fm({ pos: "MF" }), fm({ max: "2" }), fm({ max: "0" }), fm({ sort: "price" }), fm({ sort: "points" }), fm({ sort: "value" }), fm({ sort: "rise" })],
+  ["BCA", "BC", "CA", "BCA", "ACB", "BAC", "ACB", "CAB"]);
 
 // Plan zur vollen Startelf: laufende Gebote zuerst, dann passende Käufe im Rahmen des Geldes
 const cand = (name, pos, exp, bid, extra = {}) => ({ name, pos, exp, bid: { amount: bid * 1e6 }, ...extra });

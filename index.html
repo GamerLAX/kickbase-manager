@@ -128,7 +128,14 @@
       <section><h2>Wann verkaufen?</h2><div id="when"></div></section>
       <section><h2>Tauschen</h2><div id="swaps"></div></section>
       <section><h2>Laufende Gebote</h2><div id="bids"></div></section>
-      <section><h2>Kaufen</h2><div id="buy"></div></section>
+      <section id="buySection"><h2>Kaufen</h2>
+        <div class="bar"><div class="view"><button data-buy="top" aria-pressed="true">Empfehlungen</button><button data-buy="all" aria-pressed="false">Ganzer Markt</button></div></div>
+        <div id="filters" class="btns" hidden>
+          <select data-filter="pos" aria-label="Position"><option value="">Alle Positionen</option><option value="TW">Torwart</option><option value="ABW">Abwehr</option><option value="MF">Mittelfeld</option><option value="ANG">Angriff</option></select>
+          <select data-filter="max" aria-label="Höchster Bietpreis"><option value="0">Jeder Preis</option><option value="3">bis 3 Mio €</option><option value="8">bis 8 Mio €</option><option value="15">bis 15 Mio €</option><option value="30">bis 30 Mio €</option></select>
+          <select data-filter="sort" aria-label="Sortierung"><option value="score">Beste Empfehlung zuerst</option><option value="points">Meiste Punkte zuerst</option><option value="price">Günstigste zuerst</option><option value="value">Meiste Punkte pro Euro</option><option value="rise">Stärkster Marktwert-Anstieg</option></select>
+        </div>
+        <div id="buy"></div></section>
       <section><h2>Konto</h2><div id="calc"></div></section>
       <section><h2>Verkaufen oder halten</h2><div id="squad"></div></section>
     </div>
@@ -218,6 +225,8 @@ const isOn = (key) => choice.get(key) ?? key.startsWith("bid|");
 let view = "plan";     // Spielfeld zeigt "plan" (mit Auswahl) oder "today" (dein Kader jetzt)
 let shown = null;      // zuletzt gezeigte Vorschau
 let change = null;     // { title, before }: letzter Klick und das Team davor
+let onlyTop = true;    // Kaufen zeigt nur die Empfehlungen (true) oder den ganzen Markt
+const filter = { pos: "", max: 0, sort: "score" };
 let planned = null;    // Vorschlag aus "Plan bis zum Spieltag"
 
 // Führt eine Änderung aus und hält die angeklickte Stelle auf dem Bildschirm fest, obwohl sich darüber etwas ändert
@@ -567,10 +576,12 @@ function render() {
   $("banners").innerHTML = banners.join("");
 
   // Die 5 besten, dazu alle aus dem Plan und alle, die du schon angefasst hast (sonst ließen sie sich nicht wieder anhaken)
-  const buy = ranked.filter((p, i) => i < 5 || wanted.includes(playerKey(p)) || choice.has(keyOf("buy", name, p)));
-  $("buy").innerHTML = (buy.length && budget != null ? `<p>Der Betrag ist dein Bietpreis, die beste Wahl steht oben. ${plan.money < 0
+  const buy = onlyTop ? ranked.filter((p, i) => i < 5 || wanted.includes(playerKey(p)) || choice.has(keyOf("buy", name, p))) : filterMarket(ranked, filter);
+  const total = players.filter((p) => !p.own).length, buyRows = buy.map((p) => buyItem(p, name, plan.money)).join("");
+  $("buy").innerHTML = (buy.length && budget != null ? `<p>Der Betrag ist dein Bietpreis${onlyTop || filter.sort === "score" ? ", die beste Wahl steht oben" : ""}. ${plan.money < 0
       ? `Mit deiner Auswahl fehlen dir <b class="neg">${eur(-plan.money)}</b>. Verkaufe erst oder zieh Gebote zurück.` : `Mit deiner Auswahl sind noch <b>${eur(plan.money)}</b> frei.`}</p>` : "")
-    + (buy.map((p) => buyItem(p, name, plan.money)).join("") || "<p>Kein passender Spieler auf dem erfassten Transfermarkt. Lade eine neue Aufnahme hoch.</p>");
+    + (onlyTop || !ranked.length ? "" : `<p class="meta">${buy.length} von ${total} Spielern auf dem erfassten Markt.${total > ranked.length ? ` Verletzte, Gesperrte, Spieler ohne Einsatzchance und solche, auf die du schon bietest, fehlen hier (${total - ranked.length}).` : ""}</p>${buy.length ? "" : "<p>Kein Spieler passt zu diesem Filter.</p>"}`)
+    + (ranked.length ? buyRows : "<p>Kein passender Spieler auf dem erfassten Transfermarkt. Lade eine neue Aufnahme hoch.</p>");
   const recOf = (p) => leaving.has(playerKey(p)) ? "Plan" : p.rec;
   const group = (rec, title) => { const ps = squad.filter((p) => recOf(p) === rec); return ps.length ? `<h3>${title} (${ps.length})</h3>${ps.map((p) => squadItem(p, name)).join("")}` : ""; };
   $("squad").innerHTML = squad.length ? `<p class="meta">Angehakt heißt: Du verkaufst den Spieler zum Marktwert an Kickbase.</p>${group("Plan", "Laut Plan bis zum Spieltag verkaufen")}${group("Verkaufen", "Verkaufen empfohlen")}${group("Halten", "Halten")}` : "<p>Kader noch nicht erfasst.</p>";
@@ -583,6 +594,16 @@ function render() {
     + "<br>Empfehlungen sind Heuristiken, keine Garantie.";
   for (const d of document.querySelectorAll("details[data-d]")) d.open = open.has(d.dataset.d);
 }
+
+$("buySection").addEventListener("click", (e) => {
+  const v = e.target.dataset.buy;
+  if (!v) return;
+  onlyTop = v === "top";
+  $("filters").hidden = onlyTop;
+  for (const b of $("buySection").querySelectorAll("[data-buy]")) b.setAttribute("aria-pressed", b === e.target);
+  render();
+});
+$("filters").addEventListener("change", (e) => { filter[e.target.dataset.filter] = e.target.value; render(); });
 
 // Alle Häkchen und Knöpfe der Vorschau
 const KIND_TEXT = { bid: ["Gebot auf", "zählt wieder", "zurückgezogen"], buy: ["Kauf von", "angehakt", "abgehakt"], sell: ["Verkauf von", "angehakt", "abgehakt"] };
