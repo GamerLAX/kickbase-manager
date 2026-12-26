@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T09:29+00:00",
+ "generated": "2026-12-26T11:05+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -392,6 +392,16 @@
      "kind": "neutral",
      "quote": "Tahs Kritik wegen Musiala: Bayern-Bosse \"könnten sich entschuldigen\"."
     }
+   ],
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Musiala hat sich dann direkt auch wieder nach einem Spiel verletzt."
+    }
    ]
   },
   "Ryerson": {
@@ -421,152 +431,12 @@
   "Ayhan": {
    "creators": [
     {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "bei Ruben, er hat mit John Ayhan jemanden, der geil steigen wird über die nächsten Wochen und mit Fonzy Davies einen richtig coolen Pick gezogen."
-    },
-    {
      "source": "Bredka",
      "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
      "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
      "date": "2026-12-22",
      "kind": "mention",
      "quote": "Und hier haben wir einen Mergim Ayhan für aktuell 5 Millionen."
-    }
-   ]
-  },
-  "Baumgartner": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Weil in Romo darf man nicht unterschätzen, äh Baumgartner ist sowieso dann basically gesetzt und äh auch ein Titiyam Gomis wird da seine Einsätze bekommen."
-    }
-   ]
-  },
-  "Gnabry": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Ich glaube nämlich eher nicht, weil, ich habe das auch gestern gesagt, mein oberstes Ziel in dieser Verlosung war Bryan Gruda, sowas wie Chris Fürich, El Hanour"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "buy",
-     "quote": "Overpay kannst du auf jeden Fall machen ohne Bedenken mit die größte Kaufempfehlung in diesem Video und Preis-Leistung muss ich ja sowieso nicht erwähnen, dass "
-    }
-   ]
-  },
-  "Gruda": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Ich glaube nämlich eher nicht, weil, ich habe das auch gestern gesagt, mein oberstes Ziel in dieser Verlosung war Bryan Gruda, sowas wie Chris Fürich, El Hanour"
-    }
-   ]
-  },
-  "Grønbæk": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Und äh noch dazu einen Albert Grönbæk und den Petkov."
-    }
-   ]
-  },
-  "Kimmich": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Es gibt wenige Mannschaften, die da komplett nicht auf Rotation setzen, aber ihr müsst auf jeden Fall drauf achten, dass ihr nicht den Fehler macht, den ich let"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Vor allem, wenn du auf Big Boy gehst, jeder hat eine andere Strategie, ja, aber wenn du einen Ulysee oder keine Ahnung einen Dias dir holst oder einen Kimmich, "
-    }
-   ]
-  },
-  "Kleindienst": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Tim Kleindienst, Alexis Claude-Maurice und Chabot."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Wir haben hier zwar nicht das leichteste Matchup, aber wir haben einen Kleindienst, der sich im letzten Spiel gegen Schalke auf jeden Fall wieder angemeldet hat"
-    }
-   ]
-  },
-  "Medina": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Bowie, Brackelmann, Hansen, Medina, Rote, Riason, Wöber, beste, Carasor, Keitel, Leimer, Reis, Deal."
-    }
-   ]
-  },
-  "Petkov": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Und äh noch dazu einen Albert Grönbæk und den Petkov."
-    }
-   ]
-  },
-  "Suzuki": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein STARTERTEAM für die Rückrunde! 😱 | Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=1hxIBg9PlZE",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Ich gehe davon aus, wie ich ihn kenne, dass er noch Suzuki und Bahn nimmt."
     }
    ]
   },
@@ -579,6 +449,14 @@
      "date": "2026-12-22",
      "kind": "mention",
      "quote": "Kannst hier oder muss hier nicht, oder besser gesagt, darf sie sogar nicht die besten Punkte erwarten, aber ich sehe die Wahrscheinlichkeit halt sehr sehr hoch,"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
+     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Bei dem gehe ich auf Matchups und natürlich auch, weil Baum die Rote gesehen hat."
     }
    ]
   },
@@ -591,6 +469,22 @@
      "date": "2026-12-22",
      "kind": "mention",
      "quote": "Vor allem, wenn du auf Big Boy gehst, jeder hat eine andere Strategie, ja, aber wenn du einen Ulysee oder keine Ahnung einen Dias dir holst oder einen Kimmich, "
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
+     "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Also, da kann man auch mit sehr, sehr, sehr, sehr wenig Geld, vor allem wenn ihr euch einen Kimmich, Olise, Diaz, was auch immer mitnehmt und ihr braucht noch g"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
+     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
+     "date": "2026-12-24",
+     "kind": "sell",
+     "quote": "Und genau dann fällst du in dieses Loch rein, wo du dir denkst, okay, scheiße, jetzt muss ich irgendwas verkaufen, damit ich auf einen Dias bieten kann, damit i"
     }
    ]
   },
@@ -603,6 +497,26 @@
      "date": "2026-12-22",
      "kind": "mention",
      "quote": "Natürlich liefert er jetzt keine Rohpunkte oder eine Scorer wie einen Füllkrug oder einen Grüll, kostet dementsprechend aber auch viel weniger und der man sinkt"
+    }
+   ]
+  },
+  "Gnabry": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "buy",
+     "quote": "Overpay kannst du auf jeden Fall machen ohne Bedenken mit die größte Kaufempfehlung in diesem Video und Preis-Leistung muss ich ja sowieso nicht erwähnen, dass "
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
+     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "einen Gnabry, ja?"
     }
    ]
   },
@@ -627,6 +541,266 @@
      "date": "2026-12-22",
      "kind": "mention",
      "quote": "Kommen wir zum nächsten Spieler und da haben wir einen Atakan Karazor."
+    }
+   ]
+  },
+  "Kimmich": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Vor allem, wenn du auf Big Boy gehst, jeder hat eine andere Strategie, ja, aber wenn du einen Ulysee oder keine Ahnung einen Dias dir holst oder einen Kimmich, "
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "buy",
+     "quote": "Ja, aber ich weiß nicht, das [musik] ähm mit mit mit Kimmich war dann auch noch mal ziemlich kacke, aber im Nachhinein, gut, mein Gott, dann hatte ich halt 60 M"
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
+     "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Und wenn euer Team für diese englische Woche nicht sitzt, dann seid ihr basically Und äh ich habe das letztes Jahr zu spüren bekommen, weil ich zum Beispiel Jos"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
+     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Das sind halt keine Spieler wie 'nen Kimmich, den du dir holst oder 'nen Schlotterbeck oder 'nen Uduokhai oder wen auch immer, Mittelstädt."
+    }
+   ]
+  },
+  "Kleindienst": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Wir haben hier zwar nicht das leichteste Matchup, aber wir haben einen Kleindienst, der sich im letzten Spiel gegen Schalke auf jeden Fall wieder angemeldet hat"
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Ich habe jetzt auch wieder Kleindienst und so."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
+     "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Wenn wir ganz ehrlich sind, 'n Kleindienst ist 0,0 einzigartig."
+    }
+   ]
+  },
+  "Bischof": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Ähm, ja und dann hatte ich immer noch mehr Kohle, dann wurde es irgendwann Tom Bischof."
+    }
+   ]
+  },
+  "Caci": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Anthony Caci habe ich leider vor seinen Scorern abgegeben."
+    }
+   ]
+  },
+  "García": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Ansonsten wird es auch genug Mittelklasse Big Boys geben, wie einen Maxi Mittelstädt, einen Garcia, einen Maatsen, you name it."
+    }
+   ]
+  },
+  "Ljubičić": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Wenn ich überlege, dass ich mir vielleicht einen Ljubicic, einen Schäfer, einen Bensebair, zwei 500 K Spieler und vielleicht noch einen Hansen oder so mitgenomm"
+    }
+   ]
+  },
+  "Mittelstädt": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Ansonsten wird es auch genug Mittelklasse Big Boys geben, wie einen Maxi Mittelstädt, einen Garcia, einen Maatsen, you name it."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
+     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Das sind halt keine Spieler wie 'nen Kimmich, den du dir holst oder 'nen Schlotterbeck oder 'nen Uduokhai oder wen auch immer, Mittelstädt."
+    }
+   ]
+  },
+  "Philipp": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Ich glaube Philipp Sander?"
+    }
+   ]
+  },
+  "Pieper": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Auch solche Sachen wie Pieper mitgenommen."
+    }
+   ]
+  },
+  "Pieringer": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Kleindienst und Pieringer Doppelsturm, das ist halt dogshit."
+    }
+   ]
+  },
+  "Poulsen": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Natürlich ist es bei mir auch gut gelaufen mit sowas wie 'nem Yussuf Poulsen und so weiter, aber ich habe das erste Mal in, boah, jetzt muss ich überlegen, seit"
+    }
+   ]
+  },
+  "Schlotterbeck": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "in der Woche habe ich dann auf Randon und Schlotterbeck mitgenommen, wo es eigentlich hieß, der fällt noch zwei Wochen aus."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
+     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Das sind halt keine Spieler wie 'nen Kimmich, den du dir holst oder 'nen Schlotterbeck oder 'nen Uduokhai oder wen auch immer, Mittelstädt."
+    }
+   ]
+  },
+  "Svensson": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "buy",
+     "quote": "Ja, aber ich weiß nicht, das [musik] ähm mit mit mit Kimmich war dann auch noch mal ziemlich kacke, aber im Nachhinein, gut, mein Gott, dann hatte ich halt 60 M"
+    }
+   ]
+  },
+  "Zagadou": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Also gerade der Top-Steiger ist Dan Axel Zagadou mit 250 K."
+    }
+   ]
+  },
+  "Chuki": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
+     "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Deswegen, um noch mal zurück zur Kickbase-Liste zu gehen, die drei für mich am interessantesten sind Dinçi, Reher und äh Chuki, weil die einfach beide oder alle"
+    }
+   ]
+  },
+  "Querfeld": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
+     "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
+     "date": "2026-12-24",
+     "kind": "buy",
+     "quote": "Querfeld muss jetzt nicht unbedingt sein, ihr könnt auch, wenn ihr noch mehr sparen wollt und auch das die Prämisse von mir eben verfolgen wollt, keine fallende"
+    }
+   ]
+  },
+  "Skarke": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
+     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "ein Skarke, den habe ich halt zugelost bekommen, war jetzt kein Skill oder so, weil ich den von Anfang an habe."
     }
    ]
   }
