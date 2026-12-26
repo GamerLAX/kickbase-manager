@@ -605,11 +605,6 @@
      "bid": 5145000
     },
     {
-     "name": "Dahmen",
-     "mv": 15762617,
-     "bid": 16121000
-    },
-    {
      "name": "Karaman",
      "mv": 9410512,
      "bid": 9989000
@@ -618,6 +613,11 @@
      "name": "Flekken",
      "mv": 11179188,
      "bid": 11509000
+    },
+    {
+     "name": "Jeong",
+     "mv": 1203444,
+     "bid": 1384000
     }
    ],
    "wait": [
@@ -650,25 +650,27 @@
      "bid": 13263000
     },
     {
+     "name": "Hein",
+     "team": "SVW",
+     "mv": 15951649,
+     "bid": 17431000
+    },
+    {
      "name": "Meyer",
      "mv": 4881895,
      "bid": 5416000
+    },
+    {
+     "name": "Ayhan",
+     "team": "S04",
+     "mv": 5899960,
+     "bid": 6595000
     },
     {
      "name": "Pieper",
      "team": "SVW",
      "mv": 20267891,
      "bid": 23010000
-    },
-    {
-     "name": "Gutiérrez",
-     "mv": 30901516,
-     "bid": 32323000
-    },
-    {
-     "name": "Veerman",
-     "mv": 22662614,
-     "bid": 23706000
     }
    ],
    "wait": [
@@ -705,12 +707,6 @@
      "bid": 22126000
     },
     {
-     "name": "Medina",
-     "team": "B04",
-     "mv": 11330464,
-     "bid": 11788000
-    },
-    {
      "name": "Rönnow",
      "team": "FCU",
      "mv": 12678841,
@@ -726,6 +722,11 @@
      "team": "M05",
      "mv": 1508276,
      "bid": 1735000
+    },
+    {
+     "name": "Itakura",
+     "mv": 1316483,
+     "bid": 1514000
     }
    ],
    "wait": [
@@ -1139,10 +1140,10 @@
  },
  "result": {
   "buys": {
-   "total": 70,
-   "measured": 29,
+   "total": 71,
+   "measured": 28,
    "good": 14,
-   "up": 28,
+   "up": 27,
    "paid": 14,
    "items": [
     {
@@ -1150,7 +1151,7 @@
      "date": "2026-12-21",
      "to": "2026-12-25",
      "change": 1.6,
-     "usual": 3.5,
+     "usual": 3.6,
      "paid": false,
      "good": false
     },
@@ -1159,7 +1160,7 @@
      "date": "2026-12-21",
      "to": "2026-12-25",
      "change": 4.2,
-     "usual": 3.5,
+     "usual": 3.6,
      "paid": true,
      "good": true
     },
@@ -1168,7 +1169,7 @@
      "date": "2026-12-21",
      "to": "2026-12-25",
      "change": 1.5,
-     "usual": 3.5,
+     "usual": 3.6,
      "paid": false,
      "good": false
     },
@@ -1186,7 +1187,7 @@
      "date": "2026-12-21",
      "to": "2026-12-25",
      "change": 3.8,
-     "usual": 3.5,
+     "usual": 3.6,
      "paid": true,
      "good": true
     },
@@ -1195,7 +1196,7 @@
      "date": "2026-12-21",
      "to": "2026-12-25",
      "change": 51.5,
-     "usual": 3.5,
+     "usual": 3.6,
      "paid": true,
      "good": true
     },
@@ -1204,7 +1205,7 @@
      "date": "2026-12-21",
      "to": "2026-12-25",
      "change": 2.1,
-     "usual": 3.5,
+     "usual": 3.6,
      "paid": true,
      "good": false
     },
@@ -1213,7 +1214,7 @@
      "date": "2026-12-21",
      "to": "2026-12-25",
      "change": 5.1,
-     "usual": 3.5,
+     "usual": 3.6,
      "paid": true,
      "good": true
     },
@@ -1222,7 +1223,7 @@
      "date": "2026-12-21",
      "to": "2026-12-25",
      "change": 3.4,
-     "usual": 3.5,
+     "usual": 3.6,
      "paid": true,
      "good": false
     },
@@ -1249,7 +1250,7 @@
      "date": "2026-12-22",
      "to": "2026-12-25",
      "change": 19.9,
-     "usual": 3.1,
+     "usual": 3.2,
      "paid": true,
      "good": true
     },
@@ -1258,7 +1259,7 @@
      "date": "2026-12-22",
      "to": "2026-12-25",
      "change": 2.7,
-     "usual": 3.1,
+     "usual": 3.2,
      "paid": true,
      "good": false
     },
@@ -1267,7 +1268,7 @@
      "date": "2026-12-22",
      "to": "2026-12-25",
      "change": 1.9,
-     "usual": 3.1,
+     "usual": 3.2,
      "paid": false,
      "good": false
     },
@@ -1285,7 +1286,7 @@
      "date": "2026-12-22",
      "to": "2026-12-25",
      "change": 0.9,
-     "usual": 3.1,
+     "usual": 3.2,
      "paid": false,
      "good": false
     },
@@ -1294,7 +1295,7 @@
      "date": "2026-12-22",
      "to": "2026-12-25",
      "change": 7,
-     "usual": 3.1,
+     "usual": 3.2,
      "paid": true,
      "good": true
     },
@@ -1303,16 +1304,16 @@
      "date": "2026-12-23",
      "to": "2026-12-25",
      "change": 0.8,
-     "usual": 2.1,
+     "usual": 2.2,
      "paid": false,
      "good": false
     },
     {
      "name": "Dahmen",
      "date": "2026-12-23",
-     "to": "2026-12-25",
-     "change": 1.8,
-     "usual": 2.1,
+     "to": "2026-12-24",
+     "change": 0.9,
+     "usual": 1.1,
      "paid": false,
      "good": false
     },
@@ -1339,7 +1340,7 @@
      "date": "2026-12-23",
      "to": "2026-12-25",
      "change": 0.8,
-     "usual": 2.1,
+     "usual": 2.2,
      "paid": false,
      "good": false
     },
@@ -1348,7 +1349,7 @@
      "date": "2026-12-23",
      "to": "2026-12-25",
      "change": 32.8,
-     "usual": 2.1,
+     "usual": 2.2,
      "paid": true,
      "good": true
     },
@@ -1366,7 +1367,7 @@
      "date": "2026-12-23",
      "to": "2026-12-25",
      "change": 1.6,
-     "usual": 2.1,
+     "usual": 2.2,
      "paid": false,
      "good": false
     },
@@ -1387,15 +1388,6 @@
      "usual": 1.2,
      "paid": false,
      "good": true
-    },
-    {
-     "name": "Petkov",
-     "date": "2026-12-24",
-     "to": "2026-12-25",
-     "change": 0.9,
-     "usual": 1.2,
-     "paid": false,
-     "good": false
     },
     {
      "name": "Gutiérrez",
@@ -1428,7 +1420,7 @@
    "Bredka": {
     "total": 33,
     "measured": 19,
-    "good": 11,
+    "good": 10,
     "up": 19,
     "paid": 0,
     "items": [
@@ -1437,7 +1429,7 @@
       "date": "2026-12-21",
       "to": "2026-12-25",
       "change": 17.3,
-      "usual": 3.5,
+      "usual": 3.6,
       "kind": "buy",
       "good": true
      },
@@ -1455,7 +1447,7 @@
       "date": "2026-12-21",
       "to": "2026-12-25",
       "change": 15.4,
-      "usual": 3.5,
+      "usual": 3.6,
       "kind": "buy",
       "good": true
      },
@@ -1500,9 +1492,9 @@
       "date": "2026-12-21",
       "to": "2026-12-25",
       "change": 3.6,
-      "usual": 3.5,
+      "usual": 3.6,
       "kind": "buy",
-      "good": true
+      "good": false
      },
      {
       "name": "Chaïbi",
@@ -1545,7 +1537,7 @@
       "date": "2026-12-21",
       "to": "2026-12-25",
       "change": 4.9,
-      "usual": 3.5,
+      "usual": 3.6,
       "kind": "buy",
       "good": true
      },
@@ -1599,7 +1591,7 @@
       "date": "2026-12-21",
       "to": "2026-12-25",
       "change": 15.4,
-      "usual": 3.5,
+      "usual": 3.6,
       "kind": "buy",
       "good": true
      }
@@ -1634,7 +1626,7 @@
       "date": "2026-12-21",
       "to": "2026-12-25",
       "change": 17.3,
-      "usual": 3.5,
+      "usual": 3.6,
       "kind": "buy",
       "good": true
      },
@@ -1643,7 +1635,7 @@
       "date": "2026-12-21",
       "to": "2026-12-25",
       "change": 30.6,
-      "usual": 3.5,
+      "usual": 3.6,
       "kind": "buy",
       "good": true
      },
@@ -1652,7 +1644,7 @@
       "date": "2026-12-22",
       "to": "2026-12-25",
       "change": 1.9,
-      "usual": 3.1,
+      "usual": 3.2,
       "kind": "buy",
       "good": false
      },
@@ -1661,7 +1653,7 @@
       "date": "2026-12-22",
       "to": "2026-12-25",
       "change": 3.6,
-      "usual": 3.1,
+      "usual": 3.2,
       "kind": "buy",
       "good": true
      },
@@ -1670,7 +1662,7 @@
       "date": "2026-12-22",
       "to": "2026-12-25",
       "change": 3.7,
-      "usual": 3.1,
+      "usual": 3.2,
       "kind": "buy",
       "good": true
      },
@@ -1679,7 +1671,7 @@
       "date": "2026-12-22",
       "to": "2026-12-25",
       "change": 3.8,
-      "usual": 3.1,
+      "usual": 3.2,
       "kind": "buy",
       "good": true
      },
@@ -1688,7 +1680,7 @@
       "date": "2026-12-22",
       "to": "2026-12-25",
       "change": 2.6,
-      "usual": 3.1,
+      "usual": 3.2,
       "kind": "buy",
       "good": false
      }
@@ -1706,7 +1698,7 @@
       "date": "2026-12-22",
       "to": "2026-12-25",
       "change": 1.1,
-      "usual": 3.1,
+      "usual": 3.2,
       "kind": "buy",
       "good": false
      },
@@ -1715,7 +1707,7 @@
       "date": "2026-12-22",
       "to": "2026-12-25",
       "change": 0.8,
-      "usual": 3.1,
+      "usual": 3.2,
       "kind": "buy",
       "good": false
      },
@@ -1724,7 +1716,7 @@
       "date": "2026-12-22",
       "to": "2026-12-25",
       "change": 0.9,
-      "usual": 3.1,
+      "usual": 3.2,
       "kind": "buy",
       "good": false
      },
@@ -1733,7 +1725,7 @@
       "date": "2026-12-22",
       "to": "2026-12-25",
       "change": 0.9,
-      "usual": 3.1,
+      "usual": 3.2,
       "kind": "buy",
       "good": false
      },
@@ -1742,7 +1734,7 @@
       "date": "2026-12-22",
       "to": "2026-12-25",
       "change": 1.2,
-      "usual": 3.1,
+      "usual": 3.2,
       "kind": "buy",
       "good": false
      },
@@ -1751,7 +1743,7 @@
       "date": "2026-12-22",
       "to": "2026-12-25",
       "change": 1.2,
-      "usual": 3.1,
+      "usual": 3.2,
       "kind": "buy",
       "good": false
      },
@@ -1760,7 +1752,7 @@
       "date": "2026-12-22",
       "to": "2026-12-25",
       "change": 0.2,
-      "usual": 3.1,
+      "usual": 3.2,
       "kind": "buy",
       "good": false
      },
