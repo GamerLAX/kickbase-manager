@@ -98,6 +98,11 @@
   form { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; } form input { flex:1; min-width:180px; }
   .btns { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
   .tip { display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid var(--line); font-size:14px; }
+  .leagues { display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:8px; margin:16px 0; }
+  .lg { display:flex; flex-direction:column; align-items:flex-start; min-width:0; text-align:left; font-weight:400; padding:10px 12px; }
+  .lg[aria-pressed=true] { border-color:var(--pick); background:var(--pick-bg); }
+  .lg b { font-weight:600; } .lg .name { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lg .nums { display:flex; flex-wrap:wrap; gap:0 14px; font-size:14px; }
   footer { color:var(--mute); font-size:14px; margin-top:40px; }
 </style>
 </head>
@@ -105,6 +110,7 @@
 <main>
   <header><h1>Kickbase-Manager</h1>
     <label>Liga <select id="league"></select></label></header>
+  <div id="leagues" class="leagues" role="group" aria-label="Alle Ligen auf einen Blick"></div>
   <p class="meta" id="sub">Lade Daten …</p>
   <div id="pending"></div>
   <div id="banners"></div>
@@ -186,7 +192,7 @@ const mio = (v, digits = 2) => sign(v) + Math.abs(v / 1e6).toLocaleString("de-DE
 const eur = (v) => sign(v) + Math.abs(Math.round(v)).toLocaleString("de-DE") + " €";
 const de = (d) => new Date(d).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "Europe/Berlin" });
 const loadTips = () => JSON.parse(localStorage.getItem("kb_tips") || "[]");
-const saveTips = (t) => localStorage.setItem("kb_tips", JSON.stringify(t));
+const saveTips = (t) => { localStorage.setItem("kb_tips", JSON.stringify(t)); statuses = null; };
 let market = { leagues: {}, pending: [] }, signals = {};
 const answered = new Set();  // schon beantwortete Liga-Nachfragen
 const POS_ORDER = { TW: 0, ABW: 1, MF: 2, ANG: 3 };
@@ -468,6 +474,18 @@ function renderCalc(last, own, bids, buys, sells, preview, league) {
   el.innerHTML = out;
 }
 
+// Alle Ligen auf einen Blick. Hängt nicht von den Häkchen ab, deshalb nur neu rechnen, wenn sich Daten oder Tipps ändern.
+let statuses = null;
+function renderLeagues(current, now) {
+  statuses ??= Object.entries(market.leagues || {}).map(([name, l]) => [name, leagueStatus(scorePlayers(l, signals, loadTips(), now, market.leagues), l, signals, now)]);
+  const num = (bad, text) => `<span class="${bad ? "neg" : ""}">${text}</span>`;
+  $("leagues").innerHTML = statuses.map(([name, s]) => `<button class="lg" data-league="${esc(name)}" aria-pressed="${name === current}">
+    <b class="name">${esc(name)}</b>
+    <span class="nums">${s.budget == null ? "" : num(s.budget < 0, `Konto ${mio(s.budget, 1)}`)}${s.gaps == null ? "" : num(s.gaps, `Startelf ${11 - s.gaps} von 11`)}</span>
+    <span class="meta">${s.date ? `Stand ${de(s.date)}${s.age ? ", neue Marktwerte da" : ", aktuell"}` : "Noch keine Daten"}</span>
+    <span>${esc(s.step)}</span></button>`).join("");
+}
+
 function render() {
   const now = Date.now();
   const open = new Set([...document.querySelectorAll("details[data-d][open]")].map((d) => d.dataset.d));
@@ -480,7 +498,7 @@ function render() {
   const exp = expectedPoints(squad, signals), all = expectedPoints(players, signals);
   const lu = bestLineup(exp);
 
-  const bids = (league.bids || []).map((b) => ({ ...b, expired: !!b.expires_at && berlinMs(b.expires_at) <= now, player: all.find((p) => !p.own && p.name === b.name) }));
+  const bids = leagueBids(league, all, now);
   const running = bids.filter((b) => !b.expired), activeBids = running.filter((b) => isOn(keyOf("bid", name, b)));
   const free = budget == null ? null : budget - running.reduce((a, b) => a + b.amount, 0);
   // Reihenfolge hängt nicht von deiner Auswahl ab, damit die Liste beim Anhaken nicht springt
@@ -490,6 +508,7 @@ function render() {
   const today = teamPreview(exp, budget), plan = teamPreview(exp, budget, activeBids, buys, sells);
   const origin = new Map([...activeBids.filter((b) => b.player).map((b) => [playerKey(b.player), "Gebot"]), ...buys.map((p) => [playerKey(p), "Kauf"])]);
 
+  renderLeagues(name, now);
   renderPending();
   renderStrip(today, plan);
   if (view === "plan") renderLineup(plan, origin, sells, name); else renderLineup(today, new Map(), [], name);
@@ -512,7 +531,7 @@ function render() {
   const banners = [], ph = phaseSignal(signals.phase);
   const notice = (t, warn) => `<p class="notice ${warn ? "warn" : ""}">${t}</p>`;
   if (!last) banners.push(notice(`<b>Keine Marktdaten für ${esc(name || "diese Liga")}.</b> Lade unten eine Aufnahme von Transfermarkt, Geboten und Kader hoch.`, true));
-  else if (now - Date.parse(last.date) > 1.5 * 864e5) banners.push(notice(`<b>Die Marktdaten sind veraltet</b> (${de(last.date)}). Lade unten eine neue Aufnahme hoch.`, true));
+  else if (dataAge(last.date, now)) banners.push(notice(`<b>Es gibt neue Marktwerte.</b> Deine Daten sind vom ${de(last.date)}. Lade unten eine neue Aufnahme hoch.`, true));
   if (ph) banners.push(notice(`<b>${esc(ph.label)}.</b> ${esc(ph.why)}`));
   else if (signals.phase?.type === "spielbetrieb") banners.push(notice(`${signals.phase.next_matchday}. Spieltag in ${signals.phase.days_to_matchday} Tagen`));
   $("banners").innerHTML = banners.join("");
@@ -639,7 +658,12 @@ document.getElementById("pending").addEventListener("click", async (e) => {
     upStatus(`✓ Zuordnung zu „${league === "__verwerfen__" ? "verworfen" : league}“ gespeichert. Sie wird in etwa einer Minute übernommen, dann Seite neu laden.`);
   } catch (err) { msg.textContent = "✗ " + err.message; }
 });
-document.getElementById("league").addEventListener("change", (e) => { localStorage.setItem("kb_league", e.target.value); change = null; render(); });
+const pickLeague = (name) => { localStorage.setItem("kb_league", name); change = null; render(); };
+document.getElementById("league").addEventListener("change", (e) => pickLeague(e.target.value));
+document.getElementById("leagues").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (b) { pickLeague(b.dataset.league); document.querySelector(`#leagues [data-league="${CSS.escape(b.dataset.league)}"]`).focus({ preventScroll: true }); }
+});
 
 function showUploadBox() {
   const has = !!localStorage.getItem("kb_gh_token");

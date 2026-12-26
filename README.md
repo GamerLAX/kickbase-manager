@@ -41,6 +41,10 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt unter „Begrün
 - Ein Upload landet nur dann in einer Liga, wenn der gelesene Liga-Name genau zu einer bekannten Liga passt. Sonst kommt er in `pending`, und die Seite fragt nach.
 - Die Antwort schreibt die Seite in `data/answers.json`. Die Action `apply.yml` ordnet den Upload dann mit `inbox.py apply` zu.
 
+## Alle Ligen auf einen Blick (`kader.js`, `leagueStatus`)
+Oben steht pro Liga eine Kachel: Konto, einsatzfähige Startelf, Datenstand und der nächste Schritt aus dem Plan bis zum Spieltag. Ein Tipp darauf öffnet die Liga.
+„Neue Marktwerte da“ heißt: Seit deinem Stand gab es mindestens ein Update um 22 Uhr deutscher Zeit (`dataAge`).
+
 ## Team-Vorschau (`kader.js`, `teamPreview` und `teamDiff`)
 Gebote, Käufe und Verkäufe lassen sich an- und abhaken. Das Spielfeld zeigt sofort die beste Elf mit dieser Auswahl.
 - Laufende Gebote sind von selbst angehakt, Käufe und Verkäufe erst durch dich oder mit „Plan im Team ansehen“.

@@ -16,6 +16,11 @@ const berlinMs = (iso) => {  // "2026-12-23T18:08:48" ohne Zeitzone ist deutsche
   const utc = Date.parse(iso + "Z");
   return utc - (Date.parse(berlinTime(utc) + "Z") - utc);
 };
+// Wie viele Marktwert-Updates (täglich 22 Uhr deutscher Zeit) fehlen in diesem Stand? 0 = aktuell
+const dataAge = (date, now) => {
+  const t = berlinTime(now), newest = Date.parse(t.slice(0, 10)) - (t.slice(11, 13) < "22" ? 864e5 : 0);
+  return Math.max(0, Math.round((newest - Date.parse(date)) / 864e5));
+};
 const gameText = (g) => `${g.opp} (${g.home ? "H" : "A"})`;
 const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b);
@@ -263,4 +268,25 @@ function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
   return picks.sort((a, b) => b.score - a.score).slice(0, n);
 }
 
-if (typeof module !== "undefined") module.exports = { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };
+// Gebote einer Liga mit Spielerdaten; abgelaufene sind markiert
+const leagueBids = (league, all, now) => (league.bids || []).map((b) => ({ ...b, expired: !!b.expires_at && berlinMs(b.expires_at) <= now,
+  player: all.find((p) => !p.own && p.name === b.name) }));
+
+// Kurzfassung einer Liga für den Überblick: Konto, Startelf, Datenstand und der wichtigste nächste Schritt.
+// players = scorePlayers() dieser Liga. Rechnet mit dem Stand aus Kickbase, ohne die Häkchen auf der Seite.
+function leagueStatus(players, league, signals, now = Date.now()) {
+  const last = league.snapshots.at(-1);
+  if (!last) return { age: null, step: "Lade eine Aufnahme hoch." };
+  const own = expectedPoints(players.filter((p) => p.own), signals), budget = last.budget ?? null;
+  const s = { date: last.date, age: dataAge(last.date, now), budget, gaps: own.length ? bestLineup(own).gaps : null };
+  if (!own.length || budget == null) return { ...s, step: "Kader oder Kontostand fehlt. Zeig beides in der nächsten Aufnahme." };
+  const bids = leagueBids(league, expectedPoints(players, signals), now).filter((b) => !b.expired);
+  const { best } = matchdayPlan(own, bids, buyPicks(players, league, signals, null, now, Infinity), budget);
+  if (!best) return { ...s, step: "Das Minus ist mit 4 Verkäufen nicht auszugleichen. Zieh Gebote zurück oder verkaufe mehr." };
+  const names = (xs) => xs.map((x) => x.name).join(", "), sells = [...best.sells, ...best.trim];
+  const steps = [best.drop.length && `Gebot zurückziehen: ${names(best.drop)}`, best.buys.length && `Kaufen: ${names(best.buys)}`,
+    sells.length && `Verkaufen: ${names(sells)}`, best.gaps && `Danach ${best.gaps === 1 ? "fehlt noch 1 Spieler" : `fehlen noch ${best.gaps} Spieler`}, schau täglich auf den Markt`].filter(Boolean);
+  return { ...s, best, step: steps.length ? steps.join(". ") + "." : "Alles bereit für den Spieltag." };
+}
+
+if (typeof module !== "undefined") module.exports = { dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };
