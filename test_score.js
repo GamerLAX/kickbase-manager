@@ -27,6 +27,9 @@ assert.deepStrictEqual(w.signals.map((s) => s.pts), [24, 15]);
 assert.strictEqual(w.signals[1].label, "Creator: Kauf, Winterpause (1)");
 assert.deepStrictEqual(at({ type: "pause", pause: "lsp", days_to_restart: 12 }).A.signals.map((s) => s.pts), [24, 10, -6]);
 assert.strictEqual(r.B.rec, "Verkaufen");
+// BIGBOYS bleiben im Kader, auch mit demselben schlechten Score
+const kept = scorePlayers({ snapshots: [{ date: "2026-12-21", players: [{ name: "Kane", mv: 45e6, own: true, status: "verletzt" }] }] }, {}, [], Date.parse("2026-12-21"))[0];
+assert.ok(kept.score <= -10 && kept.rec === "Halten", kept.score);
 assert.ok(r.B.signals.some((s) => s.label === "Status: verletzt"));
 assert.deepStrictEqual(r.C.signals.map((s) => s.label), ["MW heute +2,0 %", "Tipp: Verkauf (1)", "Neustart in 3 T"]); // alter Tipp ignoriert
 assert.strictEqual(r.C.score, 19);                                      // 24 - 15 + 10

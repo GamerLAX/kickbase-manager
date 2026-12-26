@@ -46,6 +46,19 @@ assert.ok(plan.proceeds <= 3e6, plan.proceeds);
 // Viel Geld nötig: Verkauf aus der Startelf, Verlust > 0, Budget danach >= 0
 const big = sellPlan(pts, -30e6, 0);
 assert.ok(big.loss > 0 && big.after >= 0 && big.sells.length <= 4);
+// BIGBOYS werden nicht verkauft, solange es anders reicht, sonst so wenige wie möglich
+const bigs = (...ns) => pts.map((p) => (ns.includes(p.name) ? { ...p, bigboy: true } : p));
+const noBig = sellPlan(bigs(big.sells[0].name), -30e6, 0);
+assert.ok(noBig.after >= 0 && !noBig.sells.some((p) => p.bigboy), noBig.sells?.map((p) => p.name));
+const rich = [P("Star1", "MF", 200, 50, { bigboy: true }), P("Star2", "MF", 190, 50, { bigboy: true }), P("Klein", "MF", 20, 1)].map((p) => ({ ...p, exp: p.avg }));
+assert.deepStrictEqual(sellPlan(rich, -40e6, 0).sells.map((p) => p.name), ["Star2"]);
+// Lieber ein Gebot zurückziehen als einen BIGBOY verkaufen
+const keepBig = matchdayPlan(rich, [{ name: "G", amount: 10e6, player: { name: "G", pos: "ABW", exp: 90, mv: 10e6 } }], [], 5e6).best;
+assert.deepStrictEqual([keepBig.sells.length, keepBig.drop.map((b) => b.name)], [0, ["G"]]);
+// Teurer Lückenfüller würde einen BIGBOY kosten: dann der günstige
+const tight = [P("TWx", "TW", 90, 5), P("Star", "MF", 200, 50, { bigboy: true }), P("Opfer", "ANG", 50, 10)].map((p) => ({ ...p, exp: p.avg }));
+const saved = matchdayPlan(tight, [], [["Teuer", 100, 20], ["Billig", 10, 1]].map(([name, exp, mio]) => ({ name, pos: "ABW", exp, bid: { amount: mio * 1e6 } })), -5e6).best;
+assert.ok(saved.saved && !saved.sells.some((p) => p.bigboy) && saved.after >= 0 && saved.buys.every((p) => p.name === "Billig"), JSON.stringify(saved));
 // Unerreichbar mit 4 Verkäufen
 assert.strictEqual(sellPlan(pts, -500e6, 0).sells, null);
 

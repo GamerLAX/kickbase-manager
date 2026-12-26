@@ -71,10 +71,12 @@ function bestLineup(players) {
 }
 
 // Verkaufsrechner: kleinste Kombination aus bis zu 4 Spielern, die das Budget auf >= 0 bringt,
-// ohne eine Lücke in die Startelf zu reißen, dann mit möglichst wenig Verlust an erwarteten Startelf-Punkten,
+// ohne BIGBOYS (nur wenn es anders nicht reicht, dann so wenige wie möglich), ohne eine Lücke in die Startelf zu reißen, dann mit möglichst wenig Verlust an erwarteten Startelf-Punkten,
 // danach mit möglichst wenig Überschuss.
 // Verkauf an Kickbase bringt genau den Marktwert.
 // extra = Spieler, die mitspielen, aber nicht verkauft werden können (gewonnene Gebote, geplante Käufe).
+const bigboys = (ps) => ps.filter((p) => p.bigboy).length;
+const less = (a, b) => { const i = a.findIndex((x, k) => x !== b[k]); return i >= 0 && a[i] < b[i]; };  // erster Unterschied entscheidet
 function sellPlan(squad, budget, bidSum, extra = []) {
   const saldo = budget - bidSum;
   const need = Math.max(0, -saldo);
@@ -86,9 +88,8 @@ function sellPlan(squad, budget, bidSum, extra = []) {
     if (chosen.length && sum >= need) {
       const lineup = bestLineup([...squad.filter((p) => !chosen.includes(p)), ...extra]);
       const loss = r1(base.total - lineup.total);
-      const g = lineup.gaps;
-      if (!best || g < best.lineup.gaps || (g === best.lineup.gaps && (loss < best.loss || (loss === best.loss && sum < best.proceeds))))
-        best = { sells: [...chosen], proceeds: sum, loss, lineup };
+      const rank = [bigboys(chosen), lineup.gaps, loss, sum];
+      if (!best || less(rank, best.rank)) best = { rank, sells: [...chosen], proceeds: sum, loss, lineup };
       return; // noch mehr verkaufen bringt nur mehr Verlust
     }
     if (chosen.length === MAX_SELL) return;
@@ -105,7 +106,8 @@ function sellPlan(squad, budget, bidSum, extra = []) {
 
 // Plan für eine volle Startelf: Was fehlt jetzt, was fehlt nach gewonnenen Geboten, und wen dafür noch kaufen?
 // picks = alle Kaufkandidaten nach Score sortiert, free = Kontostand minus Gebote.
-function elevenPlan(own, bidPlayers, picks, free) {
+// thrifty = immer den günstigsten Lückenfüller nehmen, damit für das Minus kein BIGBOY gehen muss.
+function elevenPlan(own, bidPlayers, picks, free, thrifty = false) {
   const team = [...own, ...bidPlayers], buys = [];
   const now = bestLineup(own), withBids = bestLineup(team);
   let lu = withBids, money = free;
@@ -116,7 +118,7 @@ function elevenPlan(own, bidPlayers, picks, free) {
     // Geld für die restlichen Lücken zurücklegen, damit der erste Kauf nicht alles aufbraucht
     const payable = fits.filter((p) => p.bid.amount <= money - (lu.gaps - 1) * byPrice[0].bid.amount);
     // Reicht das Geld nicht: der günstigste, der noch ordentlich punktet
-    const next = payable[0] || byPrice.find((p) => p.exp >= 30) || byPrice[0];
+    const next = thrifty ? byPrice[0] : payable[0] || byPrice.find((p) => p.exp >= 30) || byPrice[0];
     buys.push(next); team.push(next); money -= next.bid.amount;
     lu = bestLineup(team);
   }
@@ -124,7 +126,7 @@ function elevenPlan(own, bidPlayers, picks, free) {
 }
 
 // Startklar zum Spieltag: volle Startelf UND Konto nicht im Minus. Probiert durch, welche Gebote man behält, füllt Lücken
-// mit Käufen und gleicht ein Minus mit Verkäufen aus. Es gewinnt: wenigste Lücken, dann wenigste
+// mit Käufen und gleicht ein Minus mit Verkäufen aus. Es gewinnt: wenigste verkaufte BIGBOYS, dann wenigste Lücken, dann wenigste
 // zurückgezogene Gebote (die hat der Nutzer bewusst abgegeben), dann meiste Punkte, dann meistes Geld.
 // bids = [{ name, amount, player }], player fehlt, wenn der Spieler nicht im erfassten Markt steht (Gebot bleibt dann).
 // shortcut: höchstens die 7 teuersten Gebote werden variiert (128 Fälle), damit die Seite schnell bleibt
@@ -135,16 +137,19 @@ function matchdayPlan(own, bids, picks, budget) {
   for (let mask = 0; mask < 1 << flexible.length; mask++) {
     const keep = [...fixed, ...flexible.filter((_, i) => mask & (1 << i))];
     const won = keep.filter((b) => b.player).map((b) => b.player);
-    const fill = elevenPlan(own, won, picks, budget - keep.reduce((a, b) => a + b.amount, 0));
-    const sale = sellPlan(own, fill.after, 0, [...won, ...fill.buys]);
-    if (!sale.sells) continue; // Minus nicht ausgleichbar
-    const { gaps, total, need } = sale.lineup;
-    const drop = flexible.filter((b) => !keep.includes(b));
-    const rank = [gaps, drop.length, -total, -sale.after];
-    const diff = best ? rank.findIndex((x, i) => x !== best.rank[i]) : 0;
-    if (!best || (diff >= 0 && rank[diff] < best.rank[diff]))
-      best = { rank, keep, drop, buys: fill.buys, sells: sale.sells, after: sale.after, gaps, need, total,
-        formation: sale.lineup.formation };
+    const money = budget - keep.reduce((a, b) => a + b.amount, 0), drop = flexible.filter((b) => !keep.includes(b));
+    // Müsste ein BIGBOY gehen: günstigere Lückenfüller probieren, dann gar keine
+    for (const fillers of ["normal", "günstig", "keine"]) {
+      const fill = elevenPlan(own, won, fillers === "keine" ? [] : picks, money, fillers === "günstig");
+      const sale = sellPlan(own, fill.after, 0, [...won, ...fill.buys]);
+      if (!sale.sells) continue; // Minus nicht ausgleichbar
+      const { gaps, total, need } = sale.lineup;
+      const rank = [bigboys(sale.sells), gaps, drop.length, -total, -sale.after];
+      if (!best || less(rank, best.rank))
+        best = { rank, keep, drop, buys: fill.buys, sells: sale.sells, after: sale.after, gaps, need, total,
+          formation: sale.lineup.formation, saved: fillers !== "normal" };
+      if (!rank[0]) break;
+    }
   }
   if (best) {  // zu großer Kader: die günstigsten Spieler, die ohnehin nicht spielen, vorher aussortieren
     const over = own.length - best.sells.length + best.keep.length + best.buys.length - Math.max(SQUAD_LIMIT, own.length);

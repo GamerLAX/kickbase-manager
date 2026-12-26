@@ -78,6 +78,7 @@ Jede Kaufempfehlung bekommt in jeder Liga einen Bietpreis:
 - Olise, Kimmich, Kane und Díaz zählen immer (`BIGBOY_NAMES`)
 - Grundaufschlag 10 % (Mitmanager: 15 %), bei fallendem Marktwert 8 % (12 %), höchstens 25 % (35 %)
 - +15 im Score, und vom Mitmanager-Overpay zählen höchstens 8 als Abzug
+- eigene BIGBOYS bleiben immer auf „Halten“; Plan und Budget-Rechner verkaufen sie nur, wenn das Minus sonst nicht wegzubekommen ist
 
 Woher der Anstieg pro Tag kommt, in dieser Reihenfolge: frühere Tagesstände der Liga, „Seit gestern“, Marktwerte desselben Spielers aus
 deinen anderen Ligen (sie sind überall gleich, übernommen wird nur der Verlauf), sonst der Pfeil in der Liste (`arrow`). Zum Pfeil nach oben

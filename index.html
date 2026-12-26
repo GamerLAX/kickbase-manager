@@ -256,7 +256,8 @@ function buyItem(p, league, money) {
 }
 function squadItem(p, league) {
   const key = keyOf("sell", league, p);
-  return item({ key, name: p.name, sub: posTeam(p), amount: eur(p.mv), more: `
+  return item({ key, name: p.name, sub: posTeam(p) + (p.bigboy ? ", Bigboy" : ""), amount: eur(p.mv), more: `
+    ${p.bigboy ? "<div>Behalten: Bigboys punkten fast immer.</div>" : ""}
     ${topReasons(p) ? `<div class="meta">${topReasons(p)}</div>` : ""}
     ${p.needed ? '<div class="neg">Erst verkaufen, wenn Ersatz da ist. Sonst fehlt dir ein Startelf-Spieler.</div>' : ""}
     ${reasons(p, key)}` });
@@ -366,6 +367,7 @@ async function loadFaces() {
 
 const POS_NAMES = { TW: "Torwart", ABW: "Abwehr", MF: "Mittelfeld", ANG: "Angriff" };
 const needText = (need) => Object.entries(need).map(([pos, n]) => `${n}× ${POS_NAMES[pos]}`).join(", ");
+const BIG_SALE = '<p class="neg">Hier ist ein Bigboy dabei, weil das Minus sonst nicht wegzubekommen ist.</p>';
 // Volle Startelf und Konto >= 0 bis zum nächsten Spieltag: Was dafür zu tun ist, in der Reihenfolge der Schritte.
 // off = Gebote, die du abgewählt hast: In Kickbase laufen sie noch, also gehören sie zum Zurückziehen.
 function renderReady({ now, best }, budget, off, league) {
@@ -384,7 +386,9 @@ function renderReady({ now, best }, budget, off, league) {
     + step(`Aussortieren, damit der Kader nicht über ${SQUAD_LIMIT} Spieler wächst:`, best.trim, (p) => p.mv);
   out += steps ? `<ol>${steps}</ol>` : "<p>Du musst nichts tun.</p>";
   if (steps) out += `<p>Danach: <b class="${best.gaps ? "neg" : ""}">${11 - best.gaps} von 11</b> Plätzen besetzt, ${dec(best.total)} erwartete Punkte, ${eur(best.after)} auf dem Konto.</p>`;
-  if (best.gaps) out += `<p><b class="neg">Dann fehlt noch: ${needText(best.need)}.</b> Auf dem erfassten Transfermarkt gibt es dafür gerade keinen passenden Spieler. Schau täglich nach und lade ein neues Video hoch.</p>`;
+  if (best.sells.some((p) => p.bigboy)) out += BIG_SALE;
+  if (best.gaps) out += `<p><b class="neg">Dann fehlt noch: ${needText(best.need)}.</b> ${best.saved ? "Ein passender Spieler ist gerade zu teuer, dafür müsstest du einen Bigboy verkaufen. Warte auf einen günstigeren."
+    : "Auf dem erfassten Transfermarkt gibt es dafür gerade keinen passenden Spieler."} Schau täglich nach und lade ein neues Video hoch.</p>`;
   planned = [...best.drop.map((b) => [keyOf("bid", league, b), false]), ...best.buys.map((p) => [keyOf("buy", league, p), true]),
     ...[...best.sells, ...best.trim].map((p) => [keyOf("sell", league, p), true])];
   const want = new Map([...planned, ...off.map((b) => [keyOf("bid", league, b), false])]);
@@ -423,13 +427,14 @@ function renderCalc(last, own, bids, buys, sells, preview, league) {
     <tr><td><b>Konto danach</b></td><td class="num"><b class="${plan.saldo < 0 ? "neg" : ""}">${eur(plan.saldo)}</b></td></tr></table>`;
   if (!plan.need) out += `<p>${sells.length ? "Kein weiterer Verkauf nötig." : "Kein Verkauf nötig."} Du bist nicht im Minus.</p>`;
   else if (!plan.sells) out += `<p class="neg">Es fehlen ${eur(plan.need)}. Das ist mit bis zu 4 ${sells.length ? "weiteren " : ""}Verkäufen nicht zu schaffen. Wähle Gebote oder Käufe ab.</p>`;
-  else out += `<p>Es fehlen <b class="neg">${eur(plan.need)}</b>. Im Minus gibt es am Spieltag 0 Punkte. Diese Verkäufe reichen und kosten am wenigsten Punkte:</p>
+  else out += `<p>Es fehlen <b class="neg">${eur(plan.need)}</b>. Im Minus gibt es am Spieltag 0 Punkte. Diese Verkäufe reichen, schonen deine Bigboys und kosten am wenigsten Punkte:</p>
     <table><tr><th>Verkaufen</th><th>Rolle</th><th class="num">erwartet</th><th class="num">Erlös</th></tr>
     ${plan.sells.map((p) => `<tr><td>${esc(p.name)} <span class="meta">${esc(p.pos || "?")}</span></td><td>${inStart.has(p) ? "Startelf" : "Bank"}</td>
       <td class="num">${dec(p.exp)} P</td><td class="num">${mio(p.mv)}</td></tr>`).join("")}</table>
     <p>Danach hast du ${eur(plan.after)}. ${plan.loss ? `Die Startelf verliert ${dec(plan.loss)} erwartete Punkte, neue Formation ${plan.lineup.formation}.`
       : `Die Startelf verliert keine Punkte${plan.sells.some((p) => inStart.has(p)) ? "." : ", es gehen nur Bankspieler weg."}`}</p>
     ${plan.lineup.gaps > preview.lineup.gaps ? '<p class="neg">Danach fehlt dir ein einsatzfähiger Startelf-Spieler. Halte dich besser an den Plan bis zum Spieltag.</p>' : ""}
+    ${plan.sells.some((p) => p.bigboy) ? BIG_SALE : ""}
     <button id="pickSells" data-sells="${esc(JSON.stringify(plan.sells.map((p) => keyOf("sell", league, p))))}">Diese Verkäufe anhaken</button>
     <p class="meta">Ein Sofortverkauf an Kickbase bringt genau den Marktwert.</p>`;
   el.innerHTML = out;
