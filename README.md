@@ -127,10 +127,15 @@ Die Linie nutzt immer die volle Höhe, entscheidend ist die Prozentzahl daneben.
   3. Danach wird der Stand in `data/seen.json` gespeichert.
 - Der PC muss dafür nicht an sein. Die frühere Aufgabe in der Claude-App ist pausiert.
 
+## Spieltag-Alarm aufs Handy (`alarm.js`)
+Der Video-Wächter prüft bei jedem Lauf, ob vor dem nächsten Anpfiff noch eine Liga im Minus ist oder die Startelf Lücken hat, und schickt dann eine Push-Nachricht.
+- Ab 3 Tagen vorher einmal täglich um 17 Uhr, in den letzten 30 Stunden bei jedem Lauf (12, 17 und 21 Uhr deutscher Zeit). Am letzten Abend erinnert er an den Verkauf nach 22 Uhr.
+- Ist alles bereit, kommt nichts. Der Alarm kennt nur deinen letzten Upload.
+
 ## Lokal ansehen und testen
 ```
 python -m http.server 8000      # dann http://127.0.0.1:8000
-python test_update.py && node test_score.js
+python test_update.py && python test_watch.py && python test_inbox.py && node test_score.js && node test_kader.js && node test_alarm.js
 ```
 
 Cloud-Test vom Tablet: OK

@@ -320,4 +320,4 @@ function leagueStatus(players, league, signals, now = Date.now()) {
   return { ...s, best, times, step: steps.length ? steps.join(". ") + "." : "Alles bereit für den Spieltag." };
 }
 
-if (typeof module !== "undefined") module.exports = { filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };
+if (typeof module !== "undefined") module.exports = { kickoffOf, filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };

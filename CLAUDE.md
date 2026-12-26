@@ -25,7 +25,7 @@ Die Seite wird aus `main` gebaut. Der Nutzer möchte, dass seine Aufträge direk
 1. `git fetch origin` und vom neuesten `origin/main` aus arbeiten. Dort kommen laufend automatische Daten-Updates dazu.
 2. Nur ändern, was der Auftrag braucht. `data/signals.json` nie von Hand ändern, die schreibt GitHub.
 3. Alle Tests müssen durchlaufen:
-   `python3 test_update.py && python3 test_watch.py && python3 test_inbox.py && node test_score.js && node test_kader.js`
+   `python3 test_update.py && python3 test_watch.py && python3 test_inbox.py && node test_score.js && node test_kader.js && node test_alarm.js`
 4. Committen, `git pull --rebase origin main`, dann `git push origin HEAD:main`. Nie mit force.
 5. Lehnt GitHub oder die Cloud den Push auf `main` ab: nicht umgehen. Den eigenen Branch pushen, einen Pull Request anlegen und dem Nutzer sagen, dass er ihn mit „Merge“ freigeben muss.
 
