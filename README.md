@@ -67,7 +67,7 @@ Eigene Tipps und Häkchen bleiben im Browser gespeichert. Auf Geräten mit GitHu
 Ziel ist beides zugleich: 11 einsatzfähige Spieler in einer erlaubten Formation und ein Konto von mindestens 0 €.
 - Einsatzfähig heißt: nicht verletzt, gesperrt oder ausgeschlossen, und die Startelf-Chance ist nicht „unwahrscheinlich“.
 - Der Plan sagt, welche Gebote du behältst oder zurückziehst, wen du zusätzlich kaufst und wen du verkaufst (höchstens 4).
-- Wächst der Kader über 16 Spieler, nennt der Plan Spieler zum Aussortieren, die ohnehin nicht spielen.
+- Würde der Kader über die erlaubte Spieleranzahl wachsen, nennt der Plan Spieler zum Aussortieren, die ohnehin nicht spielen. Ist der Kauf erst nach einem Verkauf erlaubt, steht der Verkauf zuerst.
 - Reihenfolge: wenigste Lücken, dann möglichst viele deiner Gebote behalten, dann meiste Punkte, dann meistes Geld.
 - Kaufempfehlungen, die eine Lücke schließen, bekommen +25. Der Verkaufsvorschlag unter „Konto“ verkauft niemanden aus einer vollen Elf, solange es anders geht.
 
@@ -119,6 +119,14 @@ Die Prozentsätze sind geschätzt. Dazu kommt, was die Seite aus deinen Geboten 
 - `inbox.py` merkt sich jedes Gebot pro Liga in `bid_log`. Gewonnen heißt: Der Spieler steht im ersten Kader nach dem Ablauf. Zurückgezogene Gebote zählen nicht, wenn der Upload das zeigt.
 - Ab 8 Ergebnissen in einer Liga sucht die Seite den Aufschlag, ab dem du dort meistens gewonnen hast. Bietpreise bei Kickbase gehen dann nicht mehr darunter. Ligen lernen getrennt.
 - Bigboys und Mitmanager haben eigene Regeln und zählen nicht mit. Gesenkt wird ein Bietpreis dadurch nie.
+
+## Bietgrenzen (`kader.js`, `bidRoom`, `bidBlock`)
+Ein Kauf lässt sich nicht anhaken, sobald eine der beiden Grenzen greift. Jede gilt für sich allein.
+- **33-%-Grenze:** Konto minus offene Gebote, angehakte Käufe und das neue Gebot darf höchstens 33 % des Mannschaftswerts im Minus sein. Mannschaftswert = Summe der Marktwerte der eigenen Spieler ohne angehakte Verkäufe.
+- **Spieleranzahl:** Spieler im Kader, offene Gebote und angehakte Käufe zählen zusammen. Erlaubt sind 16 (`SQUAD_LIMIT`). Weicht eine Liga ab, steht ihr Wert als `squad_limit` bei der Liga in `data/market.json` (Sunday League: 20).
+- Die Kaufempfehlungen bleiben sichtbar und nennen den Grund. Wer Verkäufe anhakt, sieht sofort, was danach möglich ist.
+- Fehlt Kader oder Kontostand, sperrt die betroffene Grenze nicht, die Seite sagt dann, dass sie nicht prüfen kann.
+- In Kickbase selbst kann die Seite kein Gebot verhindern.
 
 ## Kaufpreis und Gewinn (`score.js`, `paidFor`)
 Der Kaufpreis kommt aus der Kader-Ansicht „Marktwert“ (Marktwert minus Gewinn) oder aus dem gewonnenen Gebot. Sonst bleibt er unbekannt.

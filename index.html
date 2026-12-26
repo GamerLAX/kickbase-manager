@@ -288,15 +288,29 @@ function curveHtml(c) {
     <span>${pct(total)} seit ${de(c.points[0][0])}${c.slowing ? '<span class="meta">, Anstieg lässt nach</span>' : ""}</span></div>`;
 }
 
-function buyItem(p, league, money) {
-  const key = keyOf("buy", league, p);
-  return item({ key, name: p.name, sub: posTeam(p) + (p.bigboy ? ", Bigboy" : ""), amount: `${eur(p.bid.amount)}`, more: `
+// Grenzen beim Bieten: voller Kader oder mehr als 33 % des Mannschaftswerts im Minus. Jede sperrt für sich allein.
+const BLOCK_TEXT = { kader: (r) => `Dein Kader ist voll (${r.used} von ${r.limit}${r.open ? `, davon ${r.open} durch Gebote und Käufe` : ""}).`,
+  minus: (r) => `Damit wärst du mehr als 33 % deines Mannschaftswerts im Minus. Erlaubt sind höchstens ${mio(r.floor, 1)}.` };
+function limitText(room, blockedNow, expired) {
+  const { slots, left } = room;
+  const over = [slots < 0 && `Deine Auswahl hat ${-slots} Spieler zu viel.`, left != null && left < 0 && `Deine Auswahl liegt ${mio(-left, 1)} unter der 33-%-Grenze.`].filter(Boolean);
+  const stop = over.length ? `${over.join(" ")} Wähle Käufe ab oder hake Verkäufe an.`
+    : [slots === 0 && BLOCK_TEXT.kader(room), left === 0 && "Die 33-%-Grenze ist erreicht."].filter(Boolean).join(" ") + " Hake erst einen Verkauf an.";
+  return (over.length || slots === 0 || left === 0 ? `<p class="notice warn"><b>Du kannst nicht mehr bieten.</b> ${stop}</p>`
+      : blockedNow ? '<p class="notice warn"><b>Erst Platz schaffen, dann bieten.</b> Mit deiner Auswahl passt es, aber in Kickbase musst du zuerst die angehakten Verkäufe machen und abgewählte Gebote zurückziehen.</p>' : "")
+    + `<p class="meta">${slots == null ? "Kader nicht erfasst, die Spieleranzahl kann ich nicht prüfen." : `Kader: ${room.used} von ${room.limit} Plätzen belegt${room.open ? `, offene Gebote und angehakte Käufe mitgezählt (${room.open})` : ""}.`}
+      ${left == null ? "Kader oder Kontostand fehlt, die 33-%-Grenze kann ich nicht prüfen." : `33-%-Grenze: Bei ${mio(room.value, 1)} Mannschaftswert darfst du bis ${mio(room.floor, 1)} ins Minus. Für Gebote bleiben ${mio(Math.max(0, left), 1)}.`}
+      ${expired ? "Seit dem letzten Upload sind Gebote abgelaufen. Ob du gewonnen hast, weiß ich erst nach dem nächsten Upload." : ""}</p>`;
+}
+function buyItem(p, league, money, room) {
+  const key = keyOf("buy", league, p), block = isOn(key) ? [] : bidBlock(room, p.bid.amount);
+  return item({ key, disabled: block.length > 0, name: p.name, sub: posTeam(p) + (p.bigboy ? ", Bigboy" : ""), amount: `${eur(p.bid.amount)}`, more: `
     <div class="row2 meta"><span>${dec(p.exp)} erwartete Punkte</span><span>Marktwert ${mio(p.mv)}, ${pct(p.bid.pct)}</span></div>
     <div class="meta">${{ manager: "<b>Angebot von einem Mitmanager</b>", kickbase: "Angebot von Kickbase" }[p.seller] || "Anbieter noch nicht erfasst"}${p.price ? `, Preis ${mio(p.price)}` : ""}${
       p.next.length ? `. Nächste Gegner: ${esc(p.next.map(gameText).join(", "))}` : ""}</div>
     ${curveHtml(p.curve)}
     ${topReasons(p) ? `<div>${topReasons(p)}</div>` : ""}
-    ${money >= 0 && money != null && !isOn(key) && p.bid.amount > money ? '<div class="neg">Mehr als dein freies Geld</div>' : ""}
+    ${block.length ? `<div class="neg"><b>Bieten nicht möglich.</b> ${block.map((b) => BLOCK_TEXT[b](room)).join(" ")}</div>` : money >= 0 && money != null && !isOn(key) && p.bid.amount > money ? '<div class="neg">Mehr als dein freies Geld</div>' : ""}
     ${reasons(p, key)}` });
 }
 function squadItem(p, league) {
@@ -429,7 +443,7 @@ function isApplied(steps, off, league) {
 const BIG_SALE = '<p class="neg">Hier ist ein Bigboy dabei, weil das Minus sonst nicht wegzubekommen ist.</p>';
 // Volle Startelf und Konto >= 0 bis zum nächsten Spieltag: Was dafür zu tun ist, in der Reihenfolge der Schritte.
 // off = Gebote, die du abgewählt hast: In Kickbase laufen sie noch, also gehören sie zum Zurückziehen.
-function renderReady({ now, best }, budget, off, league) {
+function renderReady({ now, best }, budget, off, league, limit) {
   const el = $("ready"), ph = signals.phase || {};
   const days = ph.days_to_restart ?? ph.days_to_matchday;
   $("readyHead").textContent = ph.next_matchday ? `Plan bis zum ${ph.next_matchday}. Spieltag` : "Plan bis zum Spieltag";
@@ -440,11 +454,13 @@ function renderReady({ now, best }, budget, off, league) {
     return;
   }
   const step = (title, items, amount) => items.length ? `<li><b>${title}</b> ${items.map((x) => `${esc(x.name)} (${mio(amount(x), 1)})`).join(", ")}</li>` : "";
+  const buy = step("Kaufen:", best.buys, (p) => p.bid.amount), sell = step("Verkaufen:", best.sells, (p) => p.mv)
+    + step(`Aussortieren, damit der Kader nicht über ${limit} Spieler wächst:`, best.trim, (p) => p.mv);
   const steps = step("Gebote zurückziehen:", [...off, ...best.drop], (b) => b.amount) + step("Gebote gewinnen:", best.keep, (b) => b.amount)
-    + step("Kaufen:", best.buys, (p) => p.bid.amount) + step("Verkaufen:", best.sells, (p) => p.mv)
-    + step(`Aussortieren, damit der Kader nicht über ${SQUAD_LIMIT} Spieler wächst:`, best.trim, (p) => p.mv);
+    + (best.sellFirst.length ? sell + buy : buy + sell);
   out += steps ? `<ol>${steps}</ol>` : "<p>Du musst nichts tun.</p>";
   if (steps) out += `<p>Danach: <b class="${best.gaps ? "neg" : ""}">${11 - best.gaps} von 11</b> Plätzen besetzt, ${dec(best.total)} erwartete Punkte, ${eur(best.after)} auf dem Konto.</p>`;
+  if (best.sellFirst.length) out += `<p class="neg">Erst verkaufen, dann bieten: ${best.sellFirst.includes("kader") ? "In deinem Kader ist sonst kein Platz." : ""} ${best.sellFirst.includes("minus") ? "Du wärst sonst mehr als 33 % deines Mannschaftswerts im Minus." : ""}</p>`;
   if (best.sells.some((p) => p.bigboy)) out += BIG_SALE;
   if (best.gaps) out += `<p><b class="neg">Dann fehlt noch: ${needText(best.need)}.</b> ${best.saved ? "Ein passender Spieler ist gerade zu teuer, dafür müsstest du einen Bigboy verkaufen. Warte auf einen günstigeren."
     : "Auf dem erfassten Transfermarkt gibt es dafür gerade keinen passenden Spieler."} Schau täglich nach und lade ein neues Video hoch.</p>`;
@@ -457,14 +473,14 @@ function renderReady({ now, best }, budget, off, league) {
 }
 
 // Verkaufs-Fahrplan: jetzt verkaufen oder auf höhere Marktwerte warten
-function renderWhen(t) {
+function renderWhen(t, sellFirst) {
   const clock = (ms) => berlinTime(ms).slice(11, 16), per = (v) => v == null ? "Trend unbekannt" : `<span class="${v < 0 ? "neg" : v ? "pos" : ""}">${v > 0 ? "+" : ""}${eur(v)}</span> seit gestern`;
   const rows = (xs) => `<table>${xs.map((x) => `<tr><td>${esc(x.p.name)} <span class="meta">${esc(x.p.pos || "?")}</span>${x.why ? `<div class="meta">${x.why}</div>` : ""}</td><td class="num">${mio(x.p.mv)}<div class="meta">${per(x.rise)}</div></td></tr>`).join("")}</table>`;
   $("when").innerHTML = `<p>Dein ganzer Kader hat seit gestern <b class="${t.rise < 0 ? "neg" : "pos"}">${t.rise > 0 ? "+" : ""}${mio(t.rise)}</b> ${t.rise < 0 ? "verloren" : "gewonnen"}.</p>`
     + (t.sellNow.length ? `<h3>Jetzt verkaufen</h3>${rows(t.sellNow)}` : "")
     + (t.wait.length ? `<h3>Noch halten, dann verkaufen</h3>${rows(t.wait)}
       <p>Ihr Marktwert ${t.wait.some((x) => x.rise == null) ? "steigt oder ist unbekannt" : "steigt noch"}. ${t.last ? `Am besten verkaufst du am <b>${de(t.last)} nach 22 Uhr</b>, spätestens am ${de(t.end)} vor ${clock(t.end)} Uhr (deutsche Zeit).` : "Verkaufe vor dem nächsten Spieltag."}</p>
-      <p class="meta">Lade bis dahin täglich neu hoch. Fällt einer, steht er hier unter „Jetzt verkaufen“.</p>` : "")
+      <p class="meta">Lade bis dahin täglich neu hoch. Fällt einer, steht er hier unter „Jetzt verkaufen“.${sellFirst ? " Willst du vorher schon bieten, musst du dafür früher verkaufen." : ""}</p>` : "")
     + (t.sellNow.length || t.wait.length ? "" : "<p>Gerade musst du niemanden verkaufen.</p>");
 }
 
@@ -481,13 +497,13 @@ function renderBilanz({ buys, wait, sell, creators }) {
 }
 
 // Tausch-Vorschläge: Wer kommt, wer geht dafür, und warum. Rechnet den Plan bis zum Spieltag schon ein.
-function renderSwaps(swaps, off, league) {
+function renderSwaps(swaps, off, league, roomAfter) {
   const names = (ps) => ps.map((p) => p.name).join(" und ");
   $("swaps").innerHTML = swaps.length ? `<p class="meta">Der beste Tausch steht oben. Der Plan bis zum Spieltag ist schon eingerechnet. Mach immer nur einen Tausch und lade danach neu hoch.</p>
     ${swaps.map((s, i) => {
       const steps = [[keyOf("buy", league, s.in), true], ...s.out.map((p) => [keyOf("sell", league, p), true])], same = isApplied([...planned, ...steps], off, league);
       const points = s.gain > 0 ? `<b class="pos">+${dec(s.gain)} erwartete Punkte</b> für deine Startelf` : s.gain < 0 ? `<b class="neg">${sign(s.gain)}${dec(Math.abs(s.gain))} erwartete Punkte</b> für deine Startelf` : "Deine Startelf bleibt gleich stark";
-      const tips = s.in.tippedBy || [];
+      const tips = s.in.tippedBy || [], block = bidBlock(roomAfter([]), s.in.bid.amount), still = bidBlock(roomAfter(s.out), s.in.bid.amount);
       return `<div class="item swap"><div class="more">
         <h3>${esc(s.in.name)} kaufen, ${esc(names(s.out))} verkaufen</h3>
         <div>${points}.${s.better ? "" : " Der Grund ist nur die Empfehlung."}</div>
@@ -496,7 +512,8 @@ function renderSwaps(swaps, off, league) {
         <details data-d="swap|${esc(steps[0][0])}"><summary>Warum dieser Tausch?</summary>
           ${[s.in, ...s.out].map((p) => `<p>${esc(p.name)} (${esc(posTeam(p))}): ${dec(p.exp)} erwartete Punkte. ${esc(p.why.join(", "))}.</p>`).join("")}
           <p>${esc(names(s.out))} ${s.out.length > 1 ? "gehen, weil das zusammen genug Geld bringt und dich" : "geht, weil das genug Geld bringt und dich"} am wenigsten Punkte kostet. Bigboys gehen nie.</p></details>
-        <p class="meta">Verkaufe erst, wenn du ${esc(s.in.name)} wirklich bekommen hast.</p>
+        ${block.length ? `<p class="neg">${block.map((b) => BLOCK_TEXT[b](roomAfter([]))).join(" ")} Verkaufe deshalb zuerst ${esc(names(s.out))}${still.length ? " und die Spieler aus dem Plan" : ""}, sonst kannst du nicht bieten. Es ist nicht sicher, dass du ${esc(s.in.name)} danach bekommst.</p>`
+          : `<p class="meta">Verkaufe erst, wenn du ${esc(s.in.name)} wirklich bekommen hast.</p>`}
         <button id="swap${i}" data-steps="${esc(JSON.stringify(steps))}" ${same ? "disabled" : ""}>${same ? "Tausch ist im Team übernommen" : "Tausch im Team ansehen"}</button></div></div>`; }).join("")}`
     : `<p>Gerade lohnt sich kein Tausch. Hier steht einer, sobald ein Spieler auf dem Markt deine Startelf um mindestens ${SWAP_MIN} Punkte verbessert oder ein YouTuber ihn empfiehlt.</p>`;
 }
@@ -577,6 +594,9 @@ function render() {
   const buys = ranked.filter((p) => isOn(keyOf("buy", name, p)));
   const sells = exp.filter((p) => isOn(keyOf("sell", name, p)));
   const today = teamPreview(exp, budget), plan = teamPreview(exp, budget, activeBids, buys, sells);
+  const limit = squadLimit(league), left = exp.filter((p) => !sells.includes(p)), room = bidRoom(left, plan.money, activeBids.length + buys.length, limit);
+  const roomAfter = (out) => bidRoom(exp.filter((p) => !out.includes(p)), free == null ? null : free + out.reduce((a, p) => a + p.mv, 0), running.length, limit); // wie es jetzt in Kickbase steht
+  const buySum = buys.reduce((a, p) => a + p.bid.amount, 0), blockedNow = bidBlock(roomAfter([]), buySum, Math.max(1, buys.length)).length > 0;
   const origin = new Map([...activeBids.filter((b) => b.player).map((b) => [playerKey(b.player), "Gebot"]), ...buys.map((p) => [playerKey(p), "Kauf"])]);
 
   renderLeagues(name, now);
@@ -589,14 +609,14 @@ function render() {
   let wanted = [], leaving = new Set();
   planned = null;
   if (squad.length && budget != null) {
-    const cands = buyPicks(players, league, signals, null, now, Infinity), md = matchdayPlan(exp, activeBids, cands, budget);
+    const cands = buyPicks(players, league, signals, null, now, Infinity), md = matchdayPlan(exp, activeBids, cands, budget, limit);
     const off = running.filter((b) => !activeBids.includes(b));
-    renderReady(md, budget, off, name);
-    renderSwaps(md.best ? swapPicks(exp, md.best, cands) : [], off, name);
+    renderReady(md, budget, off, name, limit);
+    renderSwaps(md.best ? swapPicks(exp, md.best, cands) : [], off, name, roomAfter);
     wanted = (md.best?.buys || []).map(playerKey);
     const out = md.best ? [...md.best.sells, ...md.best.trim] : [];
     leaving = new Set(out.map(playerKey));
-    renderWhen(sellTimes(exp, out, kickoffOf(signals), now));
+    renderWhen(sellTimes(exp, out, kickoffOf(signals), now), md.best?.sellFirst.length);
   } else $("ready").innerHTML = $("when").innerHTML = $("swaps").innerHTML = "<p>Dafür brauche ich Kader und Kontostand aus einer Aufnahme.</p>";
   // Wer für eine volle Startelf gebraucht wird, darf erst weg, wenn Ersatz da ist
   for (const p of squad) p.needed = p.rec === "Verkaufen" && bestLineup(exp.filter((q) => playerKey(q) !== playerKey(p))).gaps > lu.gaps;
@@ -612,9 +632,9 @@ function render() {
 
   // Die 5 besten, dazu alle aus dem Plan und alle, die du schon angefasst hast (sonst ließen sie sich nicht wieder anhaken)
   const buy = onlyTop ? ranked.filter((p, i) => i < 5 || wanted.includes(playerKey(p)) || choice.has(keyOf("buy", name, p))) : filterMarket(ranked, filter);
-  const total = players.filter((p) => !p.own).length, buyRows = buy.map((p) => buyItem(p, name, plan.money)).join("");
-  $("buy").innerHTML = (buy.length && budget != null ? `<p>Der Betrag ist dein Bietpreis${onlyTop || filter.sort === "score" ? ", die beste Wahl steht oben" : ""}. ${plan.money < 0
-      ? `Mit deiner Auswahl fehlen dir <b class="neg">${eur(-plan.money)}</b>. Verkaufe erst oder zieh Gebote zurück.` : `Mit deiner Auswahl sind noch <b>${eur(plan.money)}</b> frei.`}</p>` : "")
+  const total = players.filter((p) => !p.own).length, buyRows = buy.map((p) => buyItem(p, name, plan.money, room)).join("");
+  $("buy").innerHTML = (buy.length ? limitText(room, blockedNow, running.length < bids.length) : "") + (buy.length && budget != null ? `<p>Der Betrag ist dein Bietpreis${onlyTop || filter.sort === "score" ? ", die beste Wahl steht oben" : ""}. ${plan.money < 0
+      ? `Mit deiner Auswahl bist du <b class="neg">${eur(-plan.money)}</b> im Minus. Bis zum Spieltag musst du das ausgleichen.` : `Mit deiner Auswahl sind noch <b>${eur(plan.money)}</b> frei.`}</p>` : "")
     + (onlyTop || !ranked.length ? "" : `<p class="meta">${buy.length} von ${total} Spielern auf dem erfassten Markt.${total > ranked.length ? ` Verletzte, Gesperrte, Spieler ohne Einsatzchance und solche, auf die du schon bietest, fehlen hier (${total - ranked.length}).` : ""}</p>${buy.length ? "" : "<p>Kein Spieler passt zu diesem Filter.</p>"}`)
     + (ranked.length ? buyRows : "<p>Kein passender Spieler auf dem erfassten Transfermarkt. Lade eine neue Aufnahme hoch.</p>");
   const recOf = (p) => leaving.has(playerKey(p)) ? "Plan" : p.rec;

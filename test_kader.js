@@ -1,6 +1,6 @@
 // Selbsttest für kader.js: node test_kader.js
 const assert = require("node:assert");
-const { mergeState, sameState, filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, berlinTime, berlinMs } = require("./kader.js");
+const { bidRoom, bidBlock, squadLimit, mergeState, sameState, filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, berlinTime, berlinMs } = require("./kader.js");
 
 const P = (name, pos, avg, mv, extra = {}) => ({ name, pos, avg, mv: mv * 1e6, own: true, ...extra });
 const squad = [
@@ -183,6 +183,22 @@ md = matchdayPlan(small, [bid("TWgeb", "TW", 60, 4), bid("Luxus", "MF", 95, 40)]
 const vp = teamPreview(small, 9e6, md.keep, md.buys, [...md.sells, ...md.trim]);
 assert.deepStrictEqual([vp.lineup.gaps, vp.lineup.total, vp.money], [md.gaps, md.total, md.after]);
 assert.strictEqual(teamPreview(small, null, [geb]).money, null);                // Kontostand unbekannt bleibt unbekannt
+// Bietgrenzen: höchstens 33 % des Mannschaftswerts im Minus und voller Kader, jede sperrt für sich allein
+const ten = Array.from({ length: 10 }, (_, i) => ({ name: "K" + i, mv: 10e6 })), room = (money, open, limit = 16, own = ten) => bidRoom(own, money, open, limit);
+assert.deepStrictEqual([room(0, 0).floor, room(0, 0).left, room(0, 0).slots], [-33e6, 33e6, 6]);
+assert.deepStrictEqual([bidBlock(room(0, 0), 33e6), bidBlock(room(0, 0), 33e6 + 1), bidBlock(room(-33e6, 0), 1)], [[], ["minus"], ["minus"]]);  // genau 33 % ist erlaubt
+assert.deepStrictEqual([bidBlock(room(900e6, 5), 1), bidBlock(room(900e6, 6), 1), bidBlock(room(900e6, 0, 10), 1)], [[], ["kader"], ["kader"]]);  // offene Gebote zählen als Spieler
+assert.deepStrictEqual([bidBlock(room(-40e6, 6), 1), bidBlock(room(900e6, 4), 1, 3)], [["kader", "minus"], ["kader"]]);
+assert.deepStrictEqual([bidBlock(room(null, 0), 9e9), bidBlock(room(null, 6), 1), bidBlock(room(0, 0, 16, []), 9e9)], [[], ["kader"], []]);        // unbekannt sperrt nicht, die andere Grenze gilt weiter
+assert.deepStrictEqual([squadLimit({}), squadLimit({ squad_limit: 20 })], [16, 20]);
+// Plan: voller Kader heißt erst Platz schaffen, dann kaufen. Er endet nie über der Grenze, Bigboys und Startelf bleiben
+const bench = [1, 2].map((i) => ({ name: "B" + i, pos: "MF", exp: 1, mv: i * 1e6 }));
+md = matchdayPlan([...small, ...bench], [], [cand("TWa", "TW", 60, 1), cand("ABWa", "ABW", 60, 1)], 9e6, 11).best;
+assert.deepStrictEqual([names(md.buys).sort(), names(md.trim).sort(), md.sellFirst], [["ABWa", "TWa"], ["B1", "B2"], ["kader"]]);
+md = matchdayPlan([...small, ...bench], [], [cand("TWa", "TW", 60, 1), cand("ABWa", "ABW", 60, 1)], 9e6, 13).best;
+assert.deepStrictEqual([md.trim, md.sellFirst], [[], []]);
+assert.deepStrictEqual(matchdayPlan([...small, ...bench], [], [], 9e6, 5).best.trim, []);   // ohne Zugang muss niemand gehen
+
 // Datenstand: bis 22 Uhr deutscher Zeit ist der Vortag aktuell
 const age = (iso) => dataAge("2026-12-25", berlinMs(iso));
 assert.deepStrictEqual(["2026-12-25T22:30:00", "2026-12-26T21:59:00", "2026-12-26T22:00:00", "2026-12-28T10:00:00"].map(age), [0, 0, 1, 2]);

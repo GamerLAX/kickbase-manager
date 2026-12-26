@@ -2579,7 +2579,8 @@
      "expires_at": "2026-12-23T00:49:23",
      "seller": "kickbase"
     }
-   ]
+   ],
+   "squad_limit": 20
   },
   "Flutlicht-Mast": {
    "snapshots": [

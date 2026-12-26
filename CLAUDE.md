@@ -14,6 +14,7 @@ Geplante Cloud-Aufgaben (Auswertung, Video-Wächter) arbeiten nur ihren Auftrag 
 - Alles bleibt kostenlos. Kein Kickbase-Login. Gekauft und verkauft wird nur vom Nutzer selbst in Kickbase.
 - Daten einer Liga dürfen nie bei einer anderen landen. Ist die Liga unklar: nachfragen.
 - Eigene BIGBOYS werden behalten. Zum Spieltag muss immer eine volle Startelf stehen und das Konto bei mindestens 0 € sein.
+- Gebote sind gesperrt, sobald eine Grenze greift: mehr als 33 % des Mannschaftswerts im Minus, oder Kader voll (16 Spieler, Sunday League 20, offene Gebote zählen mit).
 - Jede Liga zeigt immer 5 Kaufempfehlungen, jede mit Bietpreis und Begründung.
 - Sunday League und Flutlicht-Mast spielen ohne Winter-Reset. LSP heißt Länderspielpause.
 - Zeiten auf der Seite sind immer deutsche Zeit.

@@ -3,8 +3,10 @@ const FORMATIONS = [[3, 4, 3], [3, 5, 2], [4, 2, 4], [4, 3, 3], [4, 4, 2], [4, 5
 const STATUS_F = { fit: 1, angeschlagen: 0.7, fraglich: 0.5, aufbautraining: 0.3, verletzt: 0, gesperrt: 0 };
 const START_F = { sicher: 1, wahrscheinlich: 0.8, unsicher: 0.5, unwahrscheinlich: 0.2, ausgeschlossen: 0 };
 const MAX_SELL = 4;
-// Kaderbegrenzung laut Kickbase-Ligaeinstellungen. shortcut: gilt für alle Ligen gleich; pro Liga auslesen, falls eine abweicht
+// Kaderbegrenzung laut Kickbase-Ligaeinstellungen. Weicht eine Liga ab, steht ihr Wert als squad_limit in data/market.json
 const SQUAD_LIMIT = 16;
+const squadLimit = (league) => league.squad_limit ?? SQUAD_LIMIT;
+const MAX_MINUS = 0.33;  // höchstens 33 % des Mannschaftswerts im Minus
 const r1 = (x) => Math.round(x * 10) / 10;
 const dec = (x) => String(x).replace(".", ",");
 const signedPct = (x) => (x > 0 ? "+" : "") + x.toFixed(1).replace(".", ",") + " %";
@@ -85,6 +87,16 @@ function bestLineup(players) {
 // extra = Spieler, die mitspielen, aber nicht verkauft werden können (gewonnene Gebote, geplante Käufe).
 const bigboys = (ps) => ps.filter((p) => p.bigboy).length;
 const less = (a, b) => { const i = a.findIndex((x, k) => x !== b[k]); return i >= 0 && a[i] < b[i]; };  // erster Unterschied entscheidet
+// Wie viel Platz ist noch für Gebote? own = Kader (ohne Verkaufte), money = Konto minus offene Gebote, open = Anzahl offener Gebote.
+// Offene Gebote zählen so, als hättest du sie gewonnen. Ohne Kader oder Kontostand ist die jeweilige Grenze unbekannt (null).
+function bidRoom(own, money, open, limit) {
+  const value = own.reduce((a, p) => a + p.mv, 0), floor = -Math.floor(value * MAX_MINUS);
+  return { used: own.length + open, open, limit, value, floor, money,
+    slots: own.length ? limit - own.length - open : null, left: own.length && money != null ? money - floor : null };
+}
+// Warum ein Gebot nicht möglich ist: "kader" und/oder "minus". Leer = möglich. Jede Grenze sperrt für sich allein.
+const bidBlock = (room, amount, count = 1) => [room.slots != null && room.slots < count && "kader", room.left != null && amount > room.left && "minus"].filter(Boolean);
+
 function sellPlan(squad, budget, bidSum, extra = []) {
   const saldo = budget - bidSum;
   const need = Math.max(0, -saldo);
@@ -138,7 +150,7 @@ function elevenPlan(own, bidPlayers, picks, free, thrifty = false) {
 // zurückgezogene Gebote (die hat der Nutzer bewusst abgegeben), dann meiste Punkte, dann meistes Geld.
 // bids = [{ name, amount, player }], player fehlt, wenn der Spieler nicht im erfassten Markt steht (Gebot bleibt dann).
 // shortcut: höchstens die 7 teuersten Gebote werden variiert (128 Fälle), damit die Seite schnell bleibt
-function matchdayPlan(own, bids, picks, budget) {
+function matchdayPlan(own, bids, picks, budget, limit = SQUAD_LIMIT) {
   const flexible = bids.filter((b) => b.player).sort((a, b) => b.amount - a.amount).slice(0, 7);
   const fixed = bids.filter((b) => !flexible.includes(b));
   let best = null;
@@ -159,9 +171,13 @@ function matchdayPlan(own, bids, picks, budget) {
       if (!rank[0]) break;
     }
   }
-  if (best) {  // zu großer Kader: die günstigsten Spieler, die ohnehin nicht spielen, vorher aussortieren
-    const over = own.length - best.sells.length + best.keep.length + best.buys.length - Math.max(SQUAD_LIMIT, own.length);
-    best.trim = own.filter((p) => !isReady(p) && !best.sells.includes(p)).sort((a, b) => a.mv - b.mv).slice(0, Math.max(0, over));
+  if (best) {  // zu großer Kader: Spieler aussortieren, die ohnehin nicht spielen, zuerst nicht einsatzfähige, dann die günstigsten
+    const added = best.keep.length + best.buys.length, over = added ? own.length - best.sells.length + added - limit : 0;
+    const starts = bestLineup([...own.filter((p) => !best.sells.includes(p)), ...best.keep.filter((b) => b.player).map((b) => b.player), ...best.buys]).start;
+    best.trim = own.filter((p) => !p.bigboy && !starts.includes(p) && !best.sells.includes(p)).sort((a, b) => isReady(a) - isReady(b) || a.mv - b.mv).slice(0, Math.max(0, over));
+    // Sind die Käufe erst nach einem Verkauf erlaubt?
+    const cost = (xs, f) => xs.reduce((a, x) => a + f(x), 0), room = bidRoom(own, budget - cost(best.keep, (b) => b.amount), best.keep.length, limit);
+    best.sellFirst = best.buys.length ? bidBlock(room, cost(best.buys, (p) => p.bid.amount), best.buys.length) : [];
     best.after += best.trim.reduce((a, p) => a + p.mv, 0);
   }
   return { now: bestLineup(own), best };
@@ -321,14 +337,14 @@ function leagueStatus(players, league, signals, now = Date.now()) {
   const s = { date: last.date, age: dataAge(last.date, now), budget, gaps: own.length ? bestLineup(own).gaps : null };
   if (!own.length || budget == null) return { ...s, step: "Kader oder Kontostand fehlt. Zeig beides in der nächsten Aufnahme." };
   const bids = leagueBids(league, expectedPoints(players, signals), now).filter((b) => !b.expired);
-  const { best } = matchdayPlan(own, bids, buyPicks(players, league, signals, null, now, Infinity), budget);
+  const { best } = matchdayPlan(own, bids, buyPicks(players, league, signals, null, now, Infinity), budget, squadLimit(league));
   if (!best) return { ...s, step: "Das Minus ist mit 4 Verkäufen nicht auszugleichen. Zieh Gebote zurück oder verkaufe mehr." };
   const names = (xs) => xs.map((x) => x.name).join(", "), sells = [...best.sells, ...best.trim];
   const times = sellTimes(own, sells, kickoffOf(signals), now), later = times.wait.map((x) => x.p), soon = times.sellNow.map((x) => x.p);
   const until = times.end ? `Bis ${berlinTime(times.end).slice(8, 10)}.${berlinTime(times.end).slice(5, 7)}. verkaufen` : "Verkaufen";
-  const steps = [best.drop.length && `Gebot zurückziehen: ${names(best.drop)}`, best.buys.length && `Kaufen: ${names(best.buys)}`,
+  const steps = [best.drop.length && `Gebot zurückziehen: ${names(best.drop)}`, best.buys.length && `Kaufen${best.sellFirst.length ? " (erst nach einem Verkauf möglich)" : ""}: ${names(best.buys)}`,
     soon.length && `Jetzt verkaufen: ${names(soon)}`, later.length && `${until}: ${names(later)}`, best.gaps && `Danach ${best.gaps === 1 ? "fehlt noch 1 Spieler" : `fehlen noch ${best.gaps} Spieler`}, schau täglich auf den Markt`].filter(Boolean);
   return { ...s, best, times, step: steps.length ? steps.join(". ") + "." : "Alles bereit für den Spieltag." };
 }
 
-if (typeof module !== "undefined") module.exports = { median, leagueBids, mergeState, sameState, kickoffOf, filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };
+if (typeof module !== "undefined") module.exports = { bidRoom, bidBlock, squadLimit, median, leagueBids, mergeState, sameState, kickoffOf, filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };
