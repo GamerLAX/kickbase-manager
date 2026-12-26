@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T11:05+00:00",
+ "generated": "2026-12-26T11:09+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -435,8 +435,8 @@
      "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
      "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
      "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Und hier haben wir einen Mergim Ayhan für aktuell 5 Millionen."
+     "kind": "buy",
+     "quote": "absolut ein absoluter Nobrainer für den Preis. Kann man sich zu 100% eintüten"
     }
    ]
   },
@@ -483,7 +483,7 @@
      "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
      "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
      "date": "2026-12-24",
-     "kind": "sell",
+     "kind": "mention",
      "quote": "Und genau dann fällst du in dieses Loch rein, wo du dir denkst, okay, scheiße, jetzt muss ich irgendwas verkaufen, damit ich auf einen Dias bieten kann, damit i"
     }
    ]
@@ -504,19 +504,19 @@
    "creators": [
     {
      "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "buy",
-     "quote": "Overpay kannst du auf jeden Fall machen ohne Bedenken mit die größte Kaufempfehlung in diesem Video und Preis-Leistung muss ich ja sowieso nicht erwähnen, dass "
-    },
-    {
-     "source": "Bredka",
      "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
      "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
      "date": "2026-12-24",
      "kind": "mention",
      "quote": "einen Gnabry, ja?"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "buy",
+     "quote": "Overpay kannst du auf jeden Fall machen ohne Bedenken mit die größte Kaufempfehlung in diesem Video"
     }
    ]
   },
@@ -527,8 +527,8 @@
      "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
      "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
      "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Und dann kommen wir auch schon zum nächsten und zum letzten Spieler und hier haben wir einen Adam Hlozek."
+     "kind": "buy",
+     "quote": "Ich würde auf jeden Fall diesen Mann mir eintüten"
     }
    ]
   },
@@ -539,8 +539,8 @@
      "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
      "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
      "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Kommen wir zum nächsten Spieler und da haben wir einen Atakan Karazor."
+     "kind": "buy",
+     "quote": "für mich nicht nur eine Kaufempfehlung, sondern ein Preis-Leistung sehr sehr attraktiver Spieler"
     }
    ]
   },
@@ -559,8 +559,8 @@
      "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
      "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
      "date": "2026-12-23",
-     "kind": "buy",
-     "quote": "Ja, aber ich weiß nicht, das [musik] ähm mit mit mit Kimmich war dann auch noch mal ziemlich kacke, aber im Nachhinein, gut, mein Gott, dann hatte ich halt 60 M"
+     "kind": "mention",
+     "quote": "Ich bin ja noch mal so ein bisschen hin und her geschwappt und dann last second noch mal auf die Big Boy Strat gegangen mit Joshua Kimmich."
     },
     {
      "source": "Kickbase Guide",
@@ -583,14 +583,6 @@
   "Kleindienst": {
    "creators": [
     {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Wir haben hier zwar nicht das leichteste Matchup, aber wir haben einen Kleindienst, der sich im letzten Spiel gegen Schalke auf jeden Fall wieder angemeldet hat"
-    },
-    {
      "source": "Kickbase Guide",
      "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
      "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
@@ -605,6 +597,14 @@
      "date": "2026-12-24",
      "kind": "mention",
      "quote": "Wenn wir ganz ehrlich sind, 'n Kleindienst ist 0,0 einzigartig."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "buy",
+     "quote": "ein Kleindienst musst du eintüten für den Preis"
     }
    ]
   },
@@ -751,7 +751,7 @@
      "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
      "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
      "date": "2026-12-23",
-     "kind": "buy",
+     "kind": "mention",
      "quote": "Ja, aber ich weiß nicht, das [musik] ähm mit mit mit Kimmich war dann auch noch mal ziemlich kacke, aber im Nachhinein, gut, mein Gott, dann hatte ich halt 60 M"
     }
    ]
@@ -775,8 +775,8 @@
      "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
      "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
      "date": "2026-12-24",
-     "kind": "mention",
-     "quote": "Deswegen, um noch mal zurück zur Kickbase-Liste zu gehen, die drei für mich am interessantesten sind Dinçi, Reher und äh Chuki, weil die einfach beide oder alle"
+     "kind": "buy",
+     "quote": "Die würde ich aber alle drei mitnehmen, finde ich wirklich super für das Programm"
     }
    ]
   },
@@ -787,8 +787,8 @@
      "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
      "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
      "date": "2026-12-24",
-     "kind": "buy",
-     "quote": "Querfeld muss jetzt nicht unbedingt sein, ihr könnt auch, wenn ihr noch mehr sparen wollt und auch das die Prämisse von mir eben verfolgen wollt, keine fallende"
+     "kind": "mention",
+     "quote": "kann man die Kohle einfach für die großen Spieler benutzen und sich dann Leute holen wie, ihr habt's auch gerade schon in der Ansicht gesehen, wie 'n Ilic, 'n S"
     }
    ]
   },
@@ -801,6 +801,18 @@
      "date": "2026-12-24",
      "kind": "mention",
      "quote": "ein Skarke, den habe ich halt zugelost bekommen, war jetzt kein Skill oder so, weil ich den von Anfang an habe."
+    }
+   ]
+  },
+  "Aebischer": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "buy",
+     "quote": "gerade für den Anfang nach dem Reset ist es aus meiner Sicht 'n No-Brainer, den einzustellen"
     }
    ]
   }
