@@ -117,6 +117,10 @@ wird die Höhe geschätzt: mittlerer Anstieg der 5 ähnlich teuersten Spieler, d
 
 Die Prozentsätze sind geschätzt, nicht aus gewonnenen und verlorenen Geboten gelernt.
 
+## Angebote von Mitmanagern (`score.js`, `realMv`)
+Die Marktliste zeigt bei Mitmanagern den geforderten Preis. Der bleibt stehen, auch wenn der Marktwert steigt. Er zählt deshalb nie als Marktwert, weder für Trend noch für Kurve.
+Den echten Marktwert nimmt die Seite aus anderen Aufnahmen der letzten 3 Tage. Gibt es keine, rechnet sie mit dem geforderten Preis und dem Pfeil. Genauer wird es, wenn du beim Aufnehmen die Spielerseite öffnest.
+
 ## Marktwert-Kurve (`score.js`, `mvCurve`)
 Ab drei Tagesständen zeigt jeder Spieler unter „Kaufen“ und „Verkaufen oder halten“ den Verlauf aller bekannten Tage, auch aus deinen anderen Ligen.
 Die Linie nutzt immer die volle Höhe, entscheidend ist die Prozentzahl daneben. „Anstieg lässt nach“ heißt: Der letzte Tag brachte weniger als halb so viel wie die Tage davor im Schnitt.
@@ -138,6 +142,13 @@ Die Linie nutzt immer die volle Höhe, entscheidend ist die Prozentzahl daneben.
   3. Danach wird der Stand in `data/seen.json` gespeichert.
 - Der PC muss dafür nicht an sein. Die frühere Aufgabe in der Claude-App ist pausiert.
 
+## Trefferquote (`bilanz.js` → `data/bilanz.json`)
+Das Daten-Update merkt sich zu jedem Tagesstand die Empfehlungen jeder Liga und vergleicht sie später mit den Marktwerten (bis zu 7 Tage danach).
+- **Treffer** heißt: Der Spieler stieg stärker als ein mittlerer Spieler in derselben Zeit. Im Winter steigt fast alles, „gestiegen“ allein sagt wenig.
+- Geprüft werden kann nur, wessen Marktwert später noch einmal in einer Aufnahme zu sehen war. Derselbe Spieler zählt höchstens einmal in 7 Tagen.
+- Bei Creatorn zählen die geprüften Tipps ab dem Marktwert am Tag des Videos.
+- Die Kaufempfehlungen vom 21. bis 25.12.2026 stammen aus dem Git-Verlauf, berechnet mit den Regeln und Daten von damals.
+
 ## Spieltag-Alarm aufs Handy (`alarm.js`)
 Der Video-Wächter prüft bei jedem Lauf, ob vor dem nächsten Anpfiff noch eine Liga im Minus ist oder die Startelf Lücken hat, und schickt dann eine Push-Nachricht.
 - Ab 3 Tagen vorher einmal täglich um 17 Uhr, in den letzten 30 Stunden bei jedem Lauf (12, 17 und 21 Uhr deutscher Zeit). Am letzten Abend erinnert er an den Verkauf nach 22 Uhr.
@@ -146,7 +157,7 @@ Der Video-Wächter prüft bei jedem Lauf, ob vor dem nächsten Anpfiff noch eine
 ## Lokal ansehen und testen
 ```
 python -m http.server 8000      # dann http://127.0.0.1:8000
-python test_update.py && python test_watch.py && python test_inbox.py && node test_score.js && node test_kader.js && node test_alarm.js
+python test_update.py && python test_watch.py && python test_inbox.py && node test_score.js && node test_kader.js && node test_alarm.js && node test_bilanz.js
 ```
 
 Cloud-Test vom Tablet: OK

@@ -172,6 +172,7 @@
       <button id="forget" class="link">Schlüssel aus diesem Browser entfernen</button>
     </section>
 
+    <section><h2>Trefferquote</h2><div id="bilanz"><p>Noch keine Auswertung.</p></div></section>
     <section>
       <h2>Creator-Tipp eintragen</h2>
       <p>Was hat jemand auf TikTok, YouTube oder Instagram empfohlen? Dein Tipp zählt 7 Tage.</p>
@@ -458,6 +459,18 @@ function renderWhen(t) {
       <p>Ihr Marktwert ${t.wait.some((x) => x.rise == null) ? "steigt oder ist unbekannt" : "steigt noch"}. ${t.last ? `Am besten verkaufst du am <b>${de(t.last)} nach 22 Uhr</b>, spätestens am ${de(t.end)} vor ${clock(t.end)} Uhr (deutsche Zeit).` : "Verkaufe vor dem nächsten Spieltag."}</p>
       <p class="meta">Lade bis dahin täglich neu hoch. Fällt einer, steht er hier unter „Jetzt verkaufen“.</p>` : "")
     + (t.sellNow.length || t.wait.length ? "" : "<p>Gerade musst du niemanden verkaufen.</p>");
+}
+
+// Trefferquote: fertig gerechnet in data/bilanz.json (bilanz.js), hier nur die Anzeige
+function renderBilanz({ buys, wait, sell, creators }) {
+  const of = (n, s) => `<b>${n} von ${s.measured}</b>`;
+  const rows = Object.entries(creators).sort(([, a], [, b]) => b.measured - a.measured || b.total - a.total);
+  $("bilanz").innerHTML = `<p>Bisher gab es ${buys.total} verschiedene Kaufempfehlungen, ${buys.measured} davon lassen sich prüfen. Bei den anderen war der Marktwert danach nicht mehr zu sehen.</p>`
+    + (buys.measured ? `<ul><li>${of(buys.up, buys)} sind im Marktwert gestiegen.</li><li>${of(buys.good, buys)} stiegen stärker als ein mittlerer Spieler in derselben Zeit.</li><li>Bei ${of(buys.paid, buys)} liegt der Marktwert schon über dem empfohlenen Bietpreis.</li></ul>
+      <details data-d="bilanz"><summary>Alle geprüften Kaufempfehlungen</summary><table>${[...buys.items].reverse().map((x) => `<tr><td>${esc(x.name)}<div class="meta">${de(x.date)} bis ${de(x.to)}</div></td><td class="num"><span class="${x.change < 0 ? "neg" : "pos"}">${pct(x.change)}</span><div class="meta">üblich ${pct(x.usual)}</div></td></tr>`).join("")}</table></details>` : "")
+    + `<p>${wait.measured ? `Rat „Noch halten“: ${of(wait.good, wait)} stiegen am nächsten Tag weiter.` : "Den Rat „Noch halten“ prüft die Seite ab deinem nächsten Upload."}${sell.measured ? ` Rat „Jetzt verkaufen“: ${of(sell.good, sell)} sind danach gefallen.` : ""}</p>`
+    + (rows.length ? `<h3>Wie gut sind die Creator?</h3><table><tr><th>Kanal</th><th class="num">Tipp war besser als üblich</th></tr>${rows.map(([name, s]) => `<tr><td>${esc(name)}<div class="meta">${s.total} Tipps</div></td><td class="num">${s.measured ? `${s.good} von ${s.measured}` : '<span class="meta">noch nicht prüfbar</span>'}</td></tr>`).join("")}</table>` : "")
+    + '<p class="meta">Verglichen wird der Marktwert bis zu 7 Tage danach. Unter etwa 20 geprüften Tipps ist das Ergebnis noch stark vom Zufall abhängig.</p>';
 }
 
 // Tausch-Vorschläge: Wer kommt, wer geht dafür, und warum. Rechnet den Plan bis zum Spieltag schon ein.
@@ -816,6 +829,7 @@ document.getElementById("upForm").addEventListener("submit", async (e) => {
 showUploadBox();
 loadFaces();
 
+fetch("data/bilanz.json", { cache: "no-store" }).then((r) => r.json()).then((b) => renderBilanz(b.result)).catch(() => {});  // fehlt sie, bleibt der Hinweis stehen
 Promise.all(["data/market.json", "data/signals.json"].map((u) => fetch(u, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))))
   .then(([m, s]) => { market = m || market; signals = s || {}; render(); return sync(); })
   .then(() => { if (leagueNames().length) dropOldChoices(); })
