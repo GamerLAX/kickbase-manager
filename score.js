@@ -112,6 +112,15 @@ function changeUntil(days, date) {
   return { total, days: n, daily: total / n };
 }
 
+// Marktwert-Kurve: [[Datum, Marktwert], …], älteste zuerst. slowing = der letzte Tag brachte weniger als halb so viel wie die Tage davor im Schnitt.
+function mvCurve(days) {
+  const points = Object.entries(days || {}).sort(([a], [b]) => (a < b ? -1 : 1));
+  if (points.length < 3) return null; // zwei Punkte sind noch keine Kurve
+  const daily = points.slice(1).map(([d, v], i) => ((v / points[i][1] - 1) * 100) / Math.round((Date.parse(d) - Date.parse(points[i][0])) / DAY));
+  const today = daily.pop(), before = daily.reduce((a, x) => a + x, 0) / daily.length;
+  return { points, slowing: before > 0 && today < before / 2 };
+}
+
 // Nur der Pfeil nach oben ist bekannt: mittlerer Anstieg der 5 ähnlich teuersten Spieler, die gerade steigen
 function typicalRise(history, date, mv) {
   const near = Object.values(history).map((d) => ({ mv: d[date], c: changeUntil(d, date) })).filter((x) => x.c?.daily > 0)
@@ -158,6 +167,9 @@ function scorePlayers(market, signals, tips, now = Date.now(), leagues = { marke
         : { label: rise ? `MW steigt ↗ (ca. ${pct(rise)}/T)` : "MW steigt ↗", pts: rise ? clamp(Math.round(rise * 6), 1, 15) : 3,
             why: "Der Pfeil in Kickbase zeigt nach oben. Die Höhe ist geschätzt, nach ähnlich teuren Spielern, die gerade steigen." });
     }
+    // Ohne bekannten Verein: Stände dieser Liga mit demselben Namen, außer es gibt Namensvettern
+    const curve = mvCurve(team ? history[`${p.name}|${team}`] : (clubs.get(p.name) || []).length > 1 ? null
+      : Object.fromEntries(snaps.flatMap((s) => s.players.filter((x) => x.name === p.name).map((x) => [s.date, x.mv]))));
     if (STATUS_PTS[p.status]) sig.push({ label: `Status: ${p.status}`, pts: STATUS_PTS[p.status] });
 
     const s = (signals.players || {})[p.name] || {};
@@ -178,8 +190,8 @@ function scorePlayers(market, signals, tips, now = Date.now(), leagues = { marke
     const buyTips = adviceOf("buy").length;
     const tippedBy = buyTips > adviceOf("sell").length ? adviceOf("buy") : []; // widersprechen sich die Tipps, zählt keiner als Empfehlung
     const bid = p.own ? null : bidPrice(p, daily, buyTips, estimated);
-    return { ...p, daily, score, rec, bid, bigboy, tippedBy, signals: sig.filter((x) => x.pts !== 0) };
+    return { ...p, daily, curve, score, rec, bid, bigboy, tippedBy, signals: sig.filter((x) => x.pts !== 0) };
   });
 }
 
-if (typeof module !== "undefined") module.exports = { scorePlayers, phaseSignal, bidPrice, isBigboy };
+if (typeof module !== "undefined") module.exports = { scorePlayers, phaseSignal, bidPrice, isBigboy, mvCurve };

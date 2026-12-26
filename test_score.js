@@ -71,6 +71,15 @@ assert.ok(!t.some((p) => p.own));                                        // aus 
   assert.deepStrictEqual(got.map((p) => p.team), ["FCB", undefined, undefined, undefined]);
   assert.deepStrictEqual(got.map((p) => p.signals.length), [1, 0, 0, 0]);  // nur beim sicheren zählt auch der Verlauf
 }
+// Marktwert-Kurve: sortiert, ab drei Tagen, erkennt einen nachlassenden Anstieg (auch mit fehlenden Tagen)
+{
+  const { mvCurve } = require("./score.js");
+  assert.strictEqual(mvCurve({ "2026-12-20": 1, "2026-12-21": 2 }), null);
+  assert.deepStrictEqual(mvCurve({ "2026-12-22": 121, "2026-12-20": 100, "2026-12-21": 110 }), { points: [["2026-12-20", 100], ["2026-12-21", 110], ["2026-12-22", 121]], slowing: false });
+  assert.strictEqual(mvCurve({ "2026-12-20": 100, "2026-12-21": 110, "2026-12-22": 112 }).slowing, true);
+  assert.strictEqual(mvCurve({ "2026-12-20": 100, "2026-12-21": 110, "2026-12-24": 143 }).slowing, false);
+  assert.strictEqual(mvCurve({ "2026-12-20": 100, "2026-12-21": 90, "2026-12-22": 80 }).slowing, false);
+}
 // BIGBOYS: beliebt (Marktwert) UND punktstark (Ø), genannte Namen immer; deutlich höherer Aufschlag
 const { isBigboy } = require("./score.js");
 const big = (mv, avg, name = "X") => isBigboy({ name, mv: mv * 1e6, avg });

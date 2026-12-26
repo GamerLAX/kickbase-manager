@@ -104,6 +104,10 @@ wird die Höhe geschätzt: mittlerer Anstieg der 5 ähnlich teuersten Spieler, d
 
 Die Prozentsätze sind geschätzt, nicht aus gewonnenen und verlorenen Geboten gelernt.
 
+## Marktwert-Kurve (`score.js`, `mvCurve`)
+Ab drei Tagesständen zeigt jeder Spieler unter „Kaufen“ und „Verkaufen oder halten“ den Verlauf aller bekannten Tage, auch aus deinen anderen Ligen.
+Die Linie nutzt immer die volle Höhe, entscheidend ist die Prozentzahl daneben. „Anstieg lässt nach“ heißt: Der letzte Tag brachte weniger als halb so viel wie die Tage davor im Schnitt.
+
 ## Aufstellung und Budget-Rechner (`kader.js`)
 - **Erwartete Punkte** = Ø-Punkte × Status × Startelf-Chance × News × nächster Gegner (0,8 bis 1,2, aus dessen Punkten pro Spiel und Heimvorteil).
 - **Verein von Marktspielern:** Kickbase zeigt ihn auf dem Transfermarkt nicht. Er wird aus deinen anderen Ständen ergänzt, wenn der Name nur bei einem Verein vorkommt und der Marktwert passt (`teamOf` in `score.js`). Sonst bleibt der Gegner neutral.

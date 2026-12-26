@@ -98,6 +98,8 @@
   form { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; } form input { flex:1; min-width:180px; }
   .btns { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
   .tip { display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid var(--line); font-size:14px; }
+  .curve { display:flex; align-items:center; gap:10px; font-size:14px; }
+  .curve svg { flex:none; } .curve polyline { fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; } .curve circle { fill:currentColor; }
   .leagues { display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:8px; margin:16px 0; }
   .lg { display:flex; flex-direction:column; align-items:flex-start; min-width:0; text-align:left; font-weight:400; padding:10px 12px; }
   .lg[aria-pressed=true] { border-color:var(--pick); background:var(--pick-bg); }
@@ -254,12 +256,23 @@ function reasons(p, key) {
 // Die drei stärksten Gründe als Satz, der Rest steht in der Begründung
 const topReasons = (p) => [...p.signals].sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts)).slice(0, 3).map((s) => esc(s.label)).join(", ");
 
+// Marktwert der letzten Tage als kleine Linie
+function curveHtml(c) {
+  if (!c) return "";
+  const vs = c.points.map(([, v]) => v), lo = Math.min(...vs), hi = Math.max(...vs), t0 = Date.parse(c.points[0][0]), span = Date.parse(c.points.at(-1)[0]) - t0;
+  const xy = c.points.map(([d, v]) => `${(3 + 94 * (Date.parse(d) - t0) / span).toFixed(1)},${(hi === lo ? 14 : 25 - 22 * (v - lo) / (hi - lo)).toFixed(1)}`);
+  const total = (vs.at(-1) / vs[0] - 1) * 100, end = xy.at(-1).split(",");
+  return `<div class="curve ${total < 0 ? "neg" : "pos"}"><svg viewBox="0 0 100 28" width="100" height="28" aria-hidden="true"><polyline points="${xy.join(" ")}"/><circle cx="${end[0]}" cy="${end[1]}" r="2.5"/></svg>
+    <span>${pct(total)} seit ${de(c.points[0][0])}${c.slowing ? '<span class="meta">, Anstieg lässt nach</span>' : ""}</span></div>`;
+}
+
 function buyItem(p, league, money) {
   const key = keyOf("buy", league, p);
   return item({ key, name: p.name, sub: posTeam(p) + (p.bigboy ? ", Bigboy" : ""), amount: `${eur(p.bid.amount)}`, more: `
     <div class="row2 meta"><span>${dec(p.exp)} erwartete Punkte</span><span>Marktwert ${mio(p.mv)}, ${pct(p.bid.pct)}</span></div>
     <div class="meta">${{ manager: "<b>Angebot von einem Mitmanager</b>", kickbase: "Angebot von Kickbase" }[p.seller] || "Anbieter noch nicht erfasst"}${p.price ? `, Preis ${mio(p.price)}` : ""}${
       p.next.length ? `. Nächste Gegner: ${esc(p.next.map(gameText).join(", "))}` : ""}</div>
+    ${curveHtml(p.curve)}
     ${topReasons(p) ? `<div>${topReasons(p)}</div>` : ""}
     ${money >= 0 && money != null && !isOn(key) && p.bid.amount > money ? '<div class="neg">Mehr als dein freies Geld</div>' : ""}
     ${reasons(p, key)}` });
@@ -267,6 +280,7 @@ function buyItem(p, league, money) {
 function squadItem(p, league) {
   const key = keyOf("sell", league, p);
   return item({ key, name: p.name, sub: posTeam(p) + (p.bigboy ? ", Bigboy" : ""), amount: eur(p.mv), more: `
+    ${curveHtml(p.curve)}
     ${p.bigboy ? "<div>Behalten: Bigboys punkten fast immer.</div>" : ""}
     ${topReasons(p) ? `<div class="meta">${topReasons(p)}</div>` : ""}
     ${p.needed ? '<div class="neg">Erst verkaufen, wenn Ersatz da ist. Sonst fehlt dir ein Startelf-Spieler.</div>' : ""}
