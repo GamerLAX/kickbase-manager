@@ -76,6 +76,14 @@ assert [p["name"] for p in mk["leagues"]["Sunday League"]["snapshots"][0]["playe
 assert mk["leagues"]["Neue Liga"]["snapshots"][0]["players"][0]["name"] == "D"
 assert mk["pending"] == []
 
+# Tipps aus einem Video-Text: nur bekannte Spieler und wörtliche Zitate, Zeitmarken im Transkript stören nicht
+from inbox import VIDEO_TEXT, check_tips
+text = "0:01\nKauft euch jetzt\n0:04\nunbedingt den Götze,\n1:02:03\nder steigt noch."
+tip = lambda **k: {"name": "Götze", "kind": "buy", "quote": "Kauft euch jetzt unbedingt den Götze", **k}
+good, bad = check_tips([tip(), tip(name="Goetze"), tip(kind="hold"), tip(quote="Verkauft den Götze"), tip(quote=""), tip(quote="x" * 161)], text, {"Götze"})
+assert good == [tip()] and len(bad) == 5, (good, bad)
+assert VIDEO_TEXT.search("2026-12-26T15-00-00_0_youtube_-a_b1234567.txt").group(1) == "-a_b1234567" and not VIDEO_TEXT.search("2026-12-26T15-00-00_0_rec.mp4")
+
 # Stücke werden in der richtigen Reihenfolge zusammengesetzt, andere Dateien bleiben
 import tempfile
 from pathlib import Path

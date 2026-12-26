@@ -1,7 +1,8 @@
 """Eingang für Markt-Aufnahmen aus dem privaten Repo GamerLAX/kickbase-uploads (genutzt von der Claude-Aufgabe).
 
-  python inbox.py fetch        Eingang holen, aus Videos Standbilder ziehen -> JSON {head, market_day, files, images}
+  python inbox.py fetch        Eingang holen, aus Videos Standbilder ziehen -> JSON {head, market_day, files, images, texts}
   python inbox.py add DATEI    ausgelesene Tagesstände (JSON, einer oder eine Liste) prüfen und der Liga zuordnen
+  python inbox.py tips-add ID TEXT TIPPS  Tipps aus einem eingefügten Video-Text prüfen und in data/checked_tips.json eintragen
   python inbox.py apply        Liga-Zuordnungen aus data/answers.json übernehmen (GitHub-Action nach Klick auf der Seite)
   python inbox.py clear HEAD   Eingang samt Verlauf leeren, außer es kam seit fetch etwas Neues dazu
   python inbox.py faces-missing         eigene Spieler (alle Ligen) ohne Gesicht auflisten
@@ -27,6 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 MARKET = ROOT / "data" / "market.json"
 ANSWERS = ROOT / "data" / "answers.json"
+CHECKED = ROOT / "data" / "checked_tips.json"
+VIDEOS = ROOT / "data" / "creator_videos.json"
 DISCARD = "__verwerfen__"
 START = {"sicher", "wahrscheinlich", "unsicher", "unwahrscheinlich", "ausgeschlossen"}
 POS = {"TW", "ABW", "MF", "ANG"}
@@ -39,6 +42,7 @@ FACES = WORK / "faces.json"
 FACE_PX = 160
 VIDEO = {".mp4", ".mov", ".m4v", ".webm", ".mkv"}
 IMAGE = {".png", ".jpg", ".jpeg", ".webp", ".heic"}
+VIDEO_TEXT = re.compile(r"_youtube_([\w-]{11})\.txt$")  # so benennt die Seite eingefügte Video-Texte
 STATUS = {"fit", "angeschlagen", "fraglich", "aufbautraining", "verletzt", "gesperrt"}
 
 
@@ -98,9 +102,11 @@ def fetch():
             images += sorted(str(p) for p in out.glob("*.jpg"))
         elif f.suffix.lower() in IMAGE:
             images.append(str(f))
-    day = market_day(max((uploaded_at(f.name) for f in files), default=datetime.now()))
+    # Video-Texte zählen nicht für den Marktwert-Tag: Sie können Stunden nach der Aufnahme kommen
+    texts = [{"id": m.group(1), "path": str(f)} for f in files if (m := VIDEO_TEXT.search(f.name))]
+    day = market_day(max((uploaded_at(f.name) for f in files if not VIDEO_TEXT.search(f.name)), default=datetime.now()))
     print(json.dumps({"head": git("rev-parse", "HEAD"), "market_day": day, "files": [f.name for f in files],
-                      "images": images}, ensure_ascii=False, indent=1))
+                      "images": images, "texts": texts}, ensure_ascii=False, indent=1))
 
 
 def validate(snap):
@@ -252,6 +258,36 @@ def apply():
     save_json(ANSWERS, answers)
 
 
+def check_tips(tips, text, names):
+    """Trennt gültige Tipps von Fehlern. Das Zitat muss wörtlich im Text stehen, damit keins erfunden ist."""
+    plain = lambda s: norm(re.sub(r"\b\d{1,2}(:\d{2}){1,2}\b", " ", s))  # Zeitmarken aus dem Transkript stören sonst mitten im Satz
+    good, bad, whole = [], [], plain(text)
+    for t in tips:
+        quote = str(t.get("quote") or "").strip()
+        why = ("Name steht nicht in market.json" if t.get("name") not in names else "kind muss buy oder sell sein" if t.get("kind") not in ("buy", "sell")
+               else "Zitat fehlt oder ist länger als 160 Zeichen" if not plain(quote) or len(quote) > 160
+               else "Zitat steht so nicht im Text" if plain(quote) not in whole else None)
+        if why:
+            bad.append(f"{t.get('name')}: {why}")
+        else:
+            good.append({"name": t["name"], "kind": t["kind"], "quote": quote})
+    return good, bad
+
+
+def tips_add(vid, text_file, tips_file):
+    if vid not in load_json(VIDEOS, {}):
+        sys.exit(f"Video {vid} ist nicht in data/creator_videos.json, seine Tipps würden nicht zählen")
+    names = {p["name"] for lg in load_json(MARKET, {"leagues": {}})["leagues"].values() for s in lg["snapshots"] for p in s["players"]}
+    good, bad = check_tips(json.loads(Path(tips_file).read_text("utf-8-sig")), Path(text_file).read_text("utf-8-sig"), names)
+    checked = load_json(CHECKED, {})
+    old = checked.get(vid, [])
+    checked[vid] = old + [t for t in good if not any((t["name"], t["kind"]) == (o["name"], o["kind"]) for o in old)]
+    save_json(CHECKED, checked)
+    print(f"{vid}: {len(checked[vid]) - len(old)} neue Tipps, {len(checked[vid])} insgesamt")
+    for b in bad:
+        print(f"ABGELEHNT {b}")
+
+
 def faces_missing():
     market, faces = load_json(MARKET, {"leagues": {}}), load_json(FACES, {})
     seen, out = set(), []
@@ -320,5 +356,5 @@ def clear(head):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cmd, *args = sys.argv[1:]
-    {"fetch": fetch, "add": add, "apply": apply, "clear": clear,
+    {"fetch": fetch, "add": add, "tips-add": tips_add, "apply": apply, "clear": clear,
      "faces-missing": faces_missing, "faces-add": faces_add, "faces-drop": faces_drop}[cmd](*args)

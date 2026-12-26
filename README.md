@@ -9,7 +9,7 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt unter „Begrün
 | News, Ausfälle, Startelf | RSS von kicker und Sportschau (`config.json`) | Alle 30 Minuten |
 | YouTube-Creator | RSS der Kanäle in `config.json` → `youtube`, jedes Video einmal in `data/creator_videos.json` | Alle 30 Minuten |
 | Untertitel der Creator-Videos | `transcripts.py` auf deinem PC (YouTube blockiert GitHub), einmal pro Video in `data/transcripts.json` | nur mit der PC-Aufgabe; pausiert, solange die Cloud auswertet |
-| Geprüfte Kauf- und Verkaufstipps der Creator | Claude liest die Untertitel und trägt echte Tipps mit wörtlichem Zitat in `data/checked_tips.json` ein. Alles andere zählt nur als „erwähnt“ | auf Anfrage; Tipps gelten 7 Tage ab Video |
+| Geprüfte Kauf- und Verkaufstipps der Creator | Claude liest die Untertitel und trägt echte Tipps mit wörtlichem Zitat in `data/checked_tips.json` ein. Alles andere zählt nur als „erwähnt“ | auf Anfrage oder über „Ganzes Video auswerten lassen“ auf der Seite; Tipps gelten 7 Tage ab Video |
 | Spielergesichter | aus deinen Aufnahmen ausgeschnitten, nur im privaten Repo (`faces.json`) | mit jeder Auswertung |
 | TikTok und andere Tipps | Eingabefeld auf der Seite, gilt auf allen Geräten mit Schlüssel | Sofort |
 
@@ -40,6 +40,11 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt unter „Begrün
 - `start`: sicher, wahrscheinlich, unsicher, unwahrscheinlich oder ausgeschlossen.
 - Ein Upload landet nur dann in einer Liga, wenn der gelesene Liga-Name genau zu einer bekannten Liga passt. Sonst kommt er in `pending`, und die Seite fragt nach.
 - Die Antwort schreibt die Seite in `data/answers.json`. Die Action `apply.yml` ordnet den Upload dann mit `inbox.py apply` zu.
+
+## Ganzes Video auswerten lassen (`index.html`, `videoForm`; `inbox.py`, `tips-add`)
+Link und Text eines YouTube-Videos einfügen, den Rest macht die Cloud-Auswertung. Der Text landet im privaten Eingang und wird danach gelöscht, öffentlich werden nur kurze Zitate.
+- Es zählen nur Videos der eingetragenen Kanäle, die höchstens 7 Tage alt sind.
+- `tips-add` lehnt jeden Tipp ab, dessen Zitat nicht wörtlich im Text steht oder dessen Spieler in keiner Liga vorkommt.
 
 ## Alle Ligen auf einen Blick (`kader.js`, `leagueStatus`)
 Oben steht pro Liga eine Kachel: Konto, einsatzfähige Startelf, Datenstand und der nächste Schritt aus dem Plan bis zum Spieltag. Ein Tipp darauf öffnet die Liga.
