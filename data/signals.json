@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T14:26+00:00",
+ "generated": "2026-12-26T15:58+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -455,28 +455,6 @@
     }
    ]
   },
-  "Musiala": {
-   "news": [
-    {
-     "source": "kicker Bundesliga News",
-     "title": "Tahs Kritik wegen Musiala: Bayern-Bosse \"könnten sich entschuldigen\"",
-     "url": "https://www.kicker.de/tahs-kritik-wegen-musiala-bayern-bosse-koennten-sich-entschuldigen-1283918/artikel#omrss",
-     "date": "2026-12-23",
-     "kind": "neutral",
-     "quote": "Tahs Kritik wegen Musiala: Bayern-Bosse \"könnten sich entschuldigen\"."
-    }
-   ],
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Musiala hat sich dann direkt auch wieder nach einem Spiel verletzt."
-    }
-   ]
-  },
   "Ryerson": {
    "news": [
     {
@@ -702,6 +680,18 @@
      "date": "2026-12-21",
      "kind": "buy",
      "quote": "Mittelstädt für mich absoluter Nobrainer, auf den würde ich 100 prozentig gehen"
+    }
+   ]
+  },
+  "Musiala": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Musiala hat sich dann direkt auch wieder nach einem Spiel verletzt."
     }
    ]
   },
