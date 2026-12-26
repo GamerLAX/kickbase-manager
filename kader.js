@@ -288,6 +288,35 @@ function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
 const leagueBids = (league, all, now) => (league.bids || []).map((b) => ({ ...b, expired: !!b.expires_at && berlinMs(b.expires_at) <= now,
   player: all.find((p) => !p.own && p.name === b.name) }));
 
+// Gebote, die du auf der Seite als gewonnen oder verloren einträgst: results = [{ date, league, name, team, amount, expires_at, seller, won }].
+// Gewonnen: Spieler kommt in den Kader, der Betrag geht vom Konto ab. Verloren: Spieler fällt vom Markt weg, weil ihn ein anderer hat.
+// Zeigt ein späterer Upload Kader, Markt, Konto oder Gebote, gilt dafür wieder der Upload (seen aus inbox.py). Für die Bietpreise zählt das Ergebnis weiter.
+const stillTold = (league, r, kind) => !(berlinMs(league.seen?.[kind] || "1970-01-01T00:00:00") > Date.parse(r.date));
+function tellResults(market, results) {
+  const leagues = { ...market.leagues };
+  for (const r of results) {
+    const lg = leagues[r.league], last = lg?.snapshots.at(-1);
+    if (!last) continue;
+    const same = (p) => p.name === r.name && (!p.team || !r.team || p.team === r.team), told = (kind) => stillTold(lg, r, kind);
+    const bought = r.won && told("squad") && last.players.some((p) => p.own) && !last.players.some((p) => p.own && same(p));
+    const known = last.players.find((p) => !p.own && same(p)) || lg.snapshots.flatMap((s) => s.players).findLast(same) || { name: r.name, team: r.team, mv: r.amount };
+    const pay = r.won && last.budget != null && told("budget");
+    const now = { ...last, players: last.players.filter((p) => p.own || !same(p) || !(bought || told("market"))) };
+    if (bought) now.players.push({ ...known, own: true, paid: r.amount, told: true });
+    if (pay) Object.assign(now, { budget: last.budget - r.amount, told: true });
+    const log = lg.bid_log || [], i = log.findIndex((b) => b.name === r.name && b.expires_at === r.expires_at);
+    const entry = { name: r.name, date: last.date, expires_at: r.expires_at || berlinTime(Date.parse(r.date)), seller: r.seller, ...log[i], amount: r.amount, won: r.won, withdrawn: false };
+    leagues[r.league] = { ...lg, snapshots: [...lg.snapshots.slice(0, -1), now], bids: (lg.bids || []).filter((b) => b.name !== r.name || !told("bids")),
+      bid_log: i < 0 ? [...log, entry] : log.map((b, j) => (j === i ? entry : b)) };
+  }
+  return { ...market, leagues };
+}
+// "12.500.000 €" → 12500000. Zu kleine Zahlen wie "12,5" meinen Millionen: lieber nachfragen als raten (null)
+function parseEuro(text) {
+  const m = /^([\d.\s]+)(,\d{1,2})?\s*€?$/.exec(text.trim()), v = m ? +m[1].replace(/\D/g, "") : 0;
+  return v >= 1e5 && v < 1e9 ? v : null;
+}
+
 // Ganzer Transfermarkt: picks = buyPicks(…, Infinity), max = höchster Bietpreis in Mio €
 const MARKET_SORT = { score: (p) => p.score, points: (p) => p.exp, price: (p) => -p.bid.amount, value: (p) => p.exp / p.bid.amount, rise: (p) => p.daily ?? -Infinity };
 const filterMarket = (picks, { pos = "", max = 0, sort = "score" } = {}) => picks.filter((p) => (!pos || p.pos === pos) && (!+max || p.bid.amount <= max * 1e6))
@@ -347,4 +376,4 @@ function leagueStatus(players, league, signals, now = Date.now()) {
   return { ...s, best, times, step: steps.length ? steps.join(". ") + "." : "Alles bereit für den Spieltag." };
 }
 
-if (typeof module !== "undefined") module.exports = { bidRoom, bidBlock, squadLimit, median, leagueBids, mergeState, sameState, kickoffOf, filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };
+if (typeof module !== "undefined") module.exports = { tellResults, stillTold, parseEuro, bidRoom, bidBlock, squadLimit, median, leagueBids, mergeState, sameState, kickoffOf, filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };

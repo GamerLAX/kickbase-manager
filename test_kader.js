@@ -199,6 +199,40 @@ md = matchdayPlan([...small, ...bench], [], [cand("TWa", "TW", 60, 1), cand("ABW
 assert.deepStrictEqual([md.trim, md.sellFirst], [[], []]);
 assert.deepStrictEqual(matchdayPlan([...small, ...bench], [], [], 9e6, 5).best.trim, []);   // ohne Zugang muss niemand gehen
 
+// Gebot von Hand als gewonnen oder verloren eintragen, ohne neuen Upload
+{
+  const { tellResults, stillTold, parseEuro } = require("./kader.js"), { scorePlayers, bidResults, mvHistory, clubsByName } = require("./score.js");
+  const exp = "2026-12-26T10:00:00", P = (name, mv, own, x) => ({ name, pos: "MF", mv, own, ...x });
+  const L = (seen) => ({ leagues: { A: { seen, squad_limit: 20, bids: [{ name: "Neu", amount: 5e6, expires_at: exp }, { name: "Rest", amount: 1e6, expires_at: exp }],
+    bid_log: [{ name: "Neu", date: "2026-12-25", amount: 5e6, expires_at: exp, seller: "kickbase", withdrawn: true }],
+    snapshots: [{ date: "2026-12-25", budget: 10e6, players: [P("Alt", 8e6, true), P("Neu", 4e6, false), P("Rest", 9e5, false)] }] }, B: { bids: [], snapshots: [{ date: "2026-12-25", budget: 1, players: [P("Neu", 4e6, false)] }] } } });
+  const res = (won, x) => ({ date: "2026-12-26T11:00:00.000Z", league: "A", name: "Neu", amount: 5.5e6, expires_at: exp, won, ...x });  // 12 Uhr deutscher Zeit
+  const run = (r, seen) => { const m = L(seen), before = JSON.stringify(m), out = tellResults(m, [r]), a = out.leagues.A, s = a.snapshots[0];
+    assert.strictEqual(JSON.stringify(m), before);                      // der Upload selbst bleibt unverändert
+    assert.deepStrictEqual(out.leagues.B, m.leagues.B);                 // andere Ligen auch
+    return { own: s.players.filter((p) => p.own).map((p) => p.name), market: s.players.filter((p) => !p.own).map((p) => p.name), budget: s.budget, bids: a.bids.map((b) => b.name), league: a, all: out.leagues }; };
+  const pick = ({ own, market, budget, bids }) => [own, market, budget, bids];
+  const won = run(res(true)), lost = run(res(false));
+  assert.deepStrictEqual(pick(won), [["Alt", "Neu"], ["Rest"], 4.5e6, ["Rest"]]);
+  assert.deepStrictEqual(pick(lost), [["Alt"], ["Rest"], 10e6, ["Rest"]]);
+  assert.deepStrictEqual([won.league.squad_limit, scorePlayers(won.league, {}, [], 0, won.all).find((p) => p.name === "Neu").paid], [20, 5.5e6]);
+  // für die Bietpreise zählt das Ergebnis genau einmal, auch wenn der Upload „zurückgezogen“ vermutet hat
+  const results = (x) => { const h = mvHistory(x.all); return bidResults(x.league, h, clubsByName(h)).map((b) => [b.name, b.won, b.amount]); };
+  assert.deepStrictEqual([results(won), results(lost)], [[["Neu", true, 5.5e6]], [["Neu", false, 5.5e6]]]);
+  // späterer Upload: gilt für alles, was er zeigt. Ein früherer Upload ändert nichts
+  const at = (t) => ({ squad: t, market: t, budget: t, bids: t }), later = "2026-12-26T12:01:00";
+  assert.deepStrictEqual(pick(run(res(true), at("2026-12-26T11:59:00"))), pick(won));
+  assert.deepStrictEqual(pick(run(res(true), at(later))), [["Alt"], ["Neu", "Rest"], 10e6, ["Neu", "Rest"]]);
+  assert.deepStrictEqual(pick(run(res(true), { budget: later })), [["Alt", "Neu"], ["Rest"], 10e6, ["Rest"]]);
+  assert.deepStrictEqual([stillTold({}, res(true), "squad"), stillTold({ seen: at(later) }, res(true), "squad")], [true, false]);
+  // Spieler ohne erfasste Daten zählt als Platz und Betrag; unbekanntes Konto bleibt unbekannt; fremde Liga wird übergangen
+  assert.deepStrictEqual(run(res(true, { name: "Fremd" })).own, ["Alt", "Fremd"]);
+  const none = L(); delete none.leagues.A.snapshots[0].budget;
+  assert.strictEqual(tellResults(none, [res(true)]).leagues.A.snapshots[0].budget, undefined);
+  assert.deepStrictEqual(tellResults(L(), [res(true, { league: "Weg" })]), L());
+  assert.deepStrictEqual(["12.500.000", "12500000 €", "504.470,00", "12,5", "12,5 Mio", "", "abc", "-5.000.000"].map(parseEuro), [125e5, 125e5, 504470, null, null, null, null, null]);
+}
+
 // Datenstand: bis 22 Uhr deutscher Zeit ist der Vortag aktuell
 const age = (iso) => dataAge("2026-12-25", berlinMs(iso));
 assert.deepStrictEqual(["2026-12-25T22:30:00", "2026-12-26T21:59:00", "2026-12-26T22:00:00", "2026-12-28T10:00:00"].map(age), [0, 0, 1, 2]);

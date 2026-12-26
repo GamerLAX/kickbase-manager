@@ -172,6 +172,12 @@ def place(market, snap, league):
     if "bids" in snap:  # Gebote-Liste wurde gezeigt (auch leer): ersetzt die alte
         log_bids(lg, snap)
         lg["bids"] = snap["bids"]
+    # Wann zuletzt was zu sehen war: Danach zählt der Upload mehr als ein von Hand eingetragenes Gebot (tellResults in kader.js)
+    if snap.get("uploaded"):
+        own = {bool(p.get("own")) for p in snap.get("players", [])}
+        for k, shown in (("squad", True in own), ("market", False in own), ("budget", snap.get("budget") is not None), ("bids", "bids" in snap)):
+            if shown:
+                lg.setdefault("seen", {})[k] = snap["uploaded"]
 
 
 def log_bids(lg, snap):

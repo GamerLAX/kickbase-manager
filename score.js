@@ -56,8 +56,8 @@ function bidResults(league, history, clubs) {
   const squads = league.snapshots.filter((s) => s.players.some((p) => p.own));
   return (league.bid_log || []).map((b) => {
     const d = b.expires_at.slice(0, 10), day = b.expires_at.slice(11, 13) < "22" ? new Date(Date.parse(d) - DAY).toISOString().slice(0, 10) : d;
-    const has = (s) => s.players.some((p) => p.own && p.name === b.name), after = squads.find((s) => s.date > day);
-    const won = squads.some((s) => s.date === day && has(s)) || (after ? has(after) : null);
+    const has = (s) => s.players.some((p) => p.own && !p.told && p.name === b.name), after = squads.find((s) => s.date > day);
+    const won = b.won ?? (squads.some((s) => s.date === day && has(s)) || (after ? has(after) : null));  // von Hand eingetragen zählt zuerst
     const days = history[`${b.name}|${teamOf(history, clubs, { name: b.name, mv: b.amount }, b.date)}`] || {};
     const mv = days[Object.keys(days).filter((x) => x <= day).sort().at(-1)];
     const big = league.snapshots.some((s) => s.players.some((p) => p.name === b.name && isBigboy(p)));

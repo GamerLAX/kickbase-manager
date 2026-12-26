@@ -66,6 +66,7 @@ lg1 = lm["leagues"]["L"]
 assert {e["name"]: (e["amount"], e.get("withdrawn", False), e.get("seller")) for e in lg1["bid_log"]} == {"K": (9, False, "kickbase"), "Z": (6, True, None), "A": (7, False, None), "W": (8, False, None)}, lg1["bid_log"]
 assert [b["name"] for b in lg1["bids"]] == ["K"] and "uploaded" not in lg1["snapshots"][0]
 assert lg1["snapshots"][0]["players"][1] == {"name": "O", "mv": 100, "own": True, "paid": 120}
+assert lg1["seen"] == {"squad": "2026-12-22T22:30:00", "market": "2026-12-22T10:00:00", "bids": "2026-12-22T22:30:00"}   # Konto war nie zu sehen
 
 # nur Gebote gezeigt -> Gebote ersetzt, Kader bleibt
 add_snaps(mk, [{"date": "2026-12-21", "league": "Sunday League", "bids": []}], "t2")
