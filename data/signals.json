@@ -1,11 +1,12 @@
 {
- "generated": "2026-12-26T11:33+00:00",
+ "generated": "2026-12-26T12:59+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
   "days_to_restart": 13,
   "restart": "2027-01-08T19:30:00+00:00",
-  "next_matchday": 15
+  "next_matchday": 15,
+  "kickoff": "2027-01-08T19:30:00+00:00"
  },
  "fixtures": {
   "BVB": [
