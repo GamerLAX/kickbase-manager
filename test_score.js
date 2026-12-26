@@ -71,6 +71,25 @@ assert.ok(!t.some((p) => p.own));                                        // aus 
   assert.deepStrictEqual(got.map((p) => p.team), ["FCB", undefined, undefined, undefined]);
   assert.deepStrictEqual(got.map((p) => p.signals.length), [1, 0, 0, 0]);  // nur beim sicheren zählt auch der Verlauf
 }
+// Aus Geboten lernen: Ausgang, Grenze, Kaufpreis
+{
+  const { bidResults, learnPremium, mvHistory, clubsByName, scorePlayers } = require("./score.js");
+  const own = (name, extra) => ({ name, team: "FCB", mv: 1e6, own: true, ...extra }), mk = (name) => ({ name, team: "FCB", mv: 1e6, own: false });
+  const day = (date, ...players) => ({ date, players: [...players, mk("X1"), mk("X2"), mk("X3")] });
+  const b = (name, pct, expires_at, extra) => ({ name, amount: 1e6 * (1 + pct / 100), expires_at, date: "2026-12-20", ...extra });
+  const lg = { bids: [], snapshots: [day("2026-12-20", own("Alt", { paid: 8e5 }), mk("Neu"), mk("Spaet"), mk("Offen"), mk("Weg")), day("2026-12-21", own("Alt"), own("Neu"), mk("Weg")), day("2026-12-22", own("Alt"), own("Neu"), own("Spaet"))],
+    bid_log: [b("Neu", 5, "2026-12-21T23:30:00"), b("Spaet", 6, "2026-12-22T21:30:00"), b("Weg", 0, "2026-12-21T12:00:00"), b("Offen", 1, "2026-12-23T23:00:00"), b("X1", 0, "2026-12-21T12:00:00", { withdrawn: true }), b("Neu", 3, "2026-12-21T12:00:00", { withdrawn: true })] };
+  const h = mvHistory({ lg }), res = bidResults(lg, h, clubsByName(h));
+  assert.deepStrictEqual(res.map((r) => [r.name, r.won, Math.round(r.pct)]), [["Neu", true, 5], ["Spaet", true, 6], ["Weg", false, 0], ["Offen", null, 1], ["Neu", true, 3]]);
+  const squad = scorePlayers(lg, {}, [], Date.parse("2026-12-23"), { lg }).filter((p) => p.own);
+  assert.deepStrictEqual(squad.map((p) => [p.name, p.paid]), [["Alt", 8e5], ["Neu", 1.03e6], ["Spaet", 1.06e6]]);
+  const r = (pct, won, extra) => ({ name: "N", mv: 1e6, pct, won, ...extra }), low = [r(-1, false), r(0, false), r(0, false), r(1, false)];
+  assert.deepStrictEqual(learnPremium([...low, r(4, true), r(6, true), r(9, true)]), { n: 7, won: 3, from: null });      // zu wenige
+  assert.strictEqual(learnPremium([...low, r(4, true), r(6, true), r(9, true), r(27, false)]).from, 4);                 // ein Ausreißer verschiebt die Grenze nicht
+  assert.strictEqual(learnPremium([...low, r(4, true), r(6, true), r(9, true), r(2, true, { seller: "manager" }), r(2, true, { big: true }), r(2, null)]).n, 7);
+  assert.deepStrictEqual([bidPrice({ mv: 1e6 }, null, 0, false, 4).amount, bidPrice({ mv: 1e6 }, 10, 0, false, 4).amount, bidPrice({ mv: 1e6, seller: "manager" }, 0, 0, false, 10).amount, bidPrice({ mv: 1e6 }, 0, 0, false, 30).amount],
+    [1040000, 1150000, 1080000, 1150000]);  // hebt an, senkt nie, nicht bei Mitmanagern, Deckel gilt
+}
 // Mitmanager: Der Betrag in der Liste ist der geforderte Preis und bleibt stehen. Er zählt nie als Marktwert.
 {
   const { scorePlayers } = require("./score.js");

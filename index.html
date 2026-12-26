@@ -145,7 +145,7 @@
     <section>
       <h2>Markt und Kader hochladen</h2>
       <p>Bildschirmaufnahme oder Screenshots, am besten nach 22 Uhr deutscher Zeit und langsam scrollen: Transfers → Kauf, Gebote und Verkauf
-        (mit Kontostand), dazu den <b>ganzen Kader</b>. Für die Aufstellung die Spielerseiten mit Ø-Punkten und Startelf-Chance öffnen.</p>
+        (mit Kontostand), dazu den <b>ganzen Kader</b>, einmal davon in der Ansicht „Marktwert“ (daraus kommen deine Kaufpreise). Für die Aufstellung die Spielerseiten mit Ø-Punkten und Startelf-Chance öffnen.</p>
       <p class="meta">Der Liga-Name oben muss zu sehen sein. Die App ordnet den Upload selbst der Liga zu und fragt nach, wenn sie unsicher ist.
         Mehrere Ligen in einem Video gehen auch. Die Auswertung startet direkt nach dem Hochladen und dauert meist wenige Minuten, auch wenn dein PC aus ist.
         Höchstens 500 MB und etwa 2 Minuten pro Video.</p>
@@ -303,10 +303,17 @@ function squadItem(p, league) {
   const key = keyOf("sell", league, p);
   return item({ key, name: p.name, sub: posTeam(p) + (p.bigboy ? ", Bigboy" : ""), amount: eur(p.mv), more: `
     ${curveHtml(p.curve)}
+    ${p.paid ? `<div class="meta">Gekauft für ${mio(p.paid)}, bisher <span class="${p.mv < p.paid ? "neg" : "pos"}">${p.mv > p.paid ? "+" : ""}${mio(p.mv - p.paid)}</span></div>` : ""}
     ${p.bigboy ? "<div>Behalten: Bigboys punkten fast immer.</div>" : ""}
     ${topReasons(p) ? `<div class="meta">${topReasons(p)}</div>` : ""}
     ${p.needed ? '<div class="neg">Erst verkaufen, wenn Ersatz da ist. Sonst fehlt dir ein Startelf-Spieler.</div>' : ""}
     ${reasons(p, key)}` });
+}
+
+function profitText(squad) {
+  const known = squad.filter((p) => p.paid), sum = known.reduce((a, p) => a + p.mv - p.paid, 0);
+  if (!known.length) return '<p class="meta">Deine Kaufpreise sind noch unbekannt. Zeig in der Aufnahme den Kader in der Ansicht „Marktwert“, dann steht hier dein Gewinn pro Spieler.</p>';
+  return `<p>${sum < 0 ? "Verlust" : "Gewinn"} seit dem Kauf bei ${known.length} von ${squad.length} Spielern: <b class="${sum < 0 ? "neg" : "pos"}">${sum > 0 ? "+" : ""}${mio(sum)}</b>${known.length < squad.length ? ' <span class="meta">Für die übrigen zeig in der Aufnahme den Kader in der Ansicht „Marktwert“.</span>' : ""}</p>`;
 }
 
 function renderPending() {
@@ -496,13 +503,16 @@ function renderSwaps(swaps, off, league) {
 
 function renderBids(name, bids, players, now) {
   const mv = Object.fromEntries(players.map((p) => [p.name, p]));
-  $("bids").innerHTML = bids.length ? `<p class="meta">Angehakt heißt: Du gewinnst das Gebot. Abgehakt heißt: Du ziehst es zurück.</p>
+  const history = mvHistory(market.leagues), tried = learnPremium(bidResults(market.leagues[name] || { snapshots: [] }, history, clubsByName(history)));
+  $("bids").innerHTML = (bids.length ? `<p class="meta">Angehakt heißt: Du gewinnst das Gebot. Abgehakt heißt: Du ziehst es zurück.</p>
     ${bids.map((b) => { const p = mv[b.name];
       return item({ key: keyOf("bid", name, b), name: b.name, sub: p ? posTeam(p) : "", amount: eur(b.amount), disabled: b.expired, gone: b.expired, more:
         `<div class="row2 meta"><span>${timeLeft(b.expires_at, now)}</span>${p ? `<span>Marktwert ${mio(p.mv)}</span>` : ""}</div>
          ${b.player || b.expired ? "" : '<div class="meta">Noch keine Spielerdaten, fehlt deshalb in der Aufstellung.</div>'}` }); }).join("")}
     <p class="meta">Abgelaufene Gebote zählen nicht mehr. Gewonnene Spieler erscheinen nach dem nächsten Upload im Kader.</p>`
-    : "<p>Keine laufenden Gebote erfasst. Zeig in der Aufnahme den Reiter „Gebote“, dann erscheinen sie hier.</p>";
+    : "<p>Keine laufenden Gebote erfasst. Zeig in der Aufnahme den Reiter „Gebote“, dann erscheinen sie hier.</p>")
+    + (tried.n ? `<p class="meta">Bisher hast du hier ${tried.won} von ${tried.n} Geboten bei Kickbase gewonnen (ohne Bigboys). ${tried.from != null
+      ? `Ab etwa ${pct(tried.from).replace("+", "")} über dem Marktwert hat es meistens geklappt. Die Bietpreise gehen deshalb nicht darunter.` : tried.n < LEARN_MIN ? `Ab ${LEARN_MIN} Ergebnissen lernen die Bietpreise daraus.` : ""}</p>` : "");
 }
 
 function renderCalc(last, own, bids, buys, sells, preview, league) {
@@ -609,7 +619,7 @@ function render() {
     + (ranked.length ? buyRows : "<p>Kein passender Spieler auf dem erfassten Transfermarkt. Lade eine neue Aufnahme hoch.</p>");
   const recOf = (p) => leaving.has(playerKey(p)) ? "Plan" : p.rec;
   const group = (rec, title) => { const ps = squad.filter((p) => recOf(p) === rec); return ps.length ? `<h3>${title} (${ps.length})</h3>${ps.map((p) => squadItem(p, name)).join("")}` : ""; };
-  $("squad").innerHTML = squad.length ? `<p class="meta">Angehakt heißt: Du verkaufst den Spieler zum Marktwert an Kickbase.</p>${group("Plan", "Laut Plan bis zum Spieltag verkaufen")}${group("Verkaufen", "Verkaufen empfohlen")}${group("Halten", "Halten")}` : "<p>Kader noch nicht erfasst.</p>";
+  $("squad").innerHTML = squad.length ? `<p class="meta">Angehakt heißt: Du verkaufst den Spieler zum Marktwert an Kickbase.</p>${profitText(squad)}${group("Plan", "Laut Plan bis zum Spieltag verkaufen")}${group("Verkaufen", "Verkaufen empfohlen")}${group("Halten", "Halten")}` : "<p>Kader noch nicht erfasst.</p>";
   $("names").innerHTML = players.map((p) => `<option value="${esc(p.name)}">`).join("");
   $("tips").innerHTML = loadTips().map((t, i) =>
     `<div class="tip"><span><b>${esc(t.name)}</b> ${t.kind === "buy" ? "kaufen" : "verkaufen"}, ${esc(t.source)}, ${de(t.date)}</span>

@@ -113,11 +113,13 @@ def validate(snap):
     datetime.strptime(snap["date"], "%Y-%m-%d")
     assert snap.get("budget") is None or isinstance(snap["budget"], int), "budget muss eine ganze Zahl sein"
     assert snap.get("players") or "bids" in snap, "weder Spieler noch Gebote"
+    if snap.get("uploaded") is not None:
+        datetime.fromisoformat(snap["uploaded"])
     assert snap.get("league") is None or isinstance(snap["league"], str), "league muss Text oder null sein"
     for p in snap.get("players", []):
         assert isinstance(p.get("name"), str) and p["name"].strip(), f"Name fehlt: {p}"
         assert isinstance(p.get("mv"), int) and p["mv"] > 0, f"Marktwert fehlt/ungültig: {p}"
-        for k in ("delta", "price", "points"):
+        for k in ("delta", "price", "points", "gain"):
             assert p.get(k) is None or isinstance(p[k], int), f"{k} muss eine ganze Zahl sein: {p}"
         assert p.get("avg") is None or isinstance(p["avg"], (int, float)), f"avg muss eine Zahl sein: {p}"
         assert p.get("pos") is None or p["pos"] in POS, f"pos muss TW, ABW, MF oder ANG sein: {p}"
@@ -156,7 +158,11 @@ def resolve(market, read):
 
 def place(market, snap, league):
     lg = market["leagues"].setdefault(league, {"snapshots": [], "bids": []})
-    day = {k: v for k, v in snap.items() if k not in ("league", "bids")}
+    day = {k: v for k, v in snap.items() if k not in ("league", "bids", "uploaded")}
+    for p in day.get("players", []):
+        if p.get("gain") is not None:  # der Kaufpreis bleibt gleich, der Gewinn ändert sich täglich
+            p["paid"] = p["mv"] - p["gain"]
+        p.pop("gain", None)
     if day.get("players"):
         merge(lg, day)
     elif day.get("budget") is not None:
@@ -164,7 +170,31 @@ def place(market, snap, league):
         if same:
             same["budget"] = day["budget"]
     if "bids" in snap:  # Gebote-Liste wurde gezeigt (auch leer): ersetzt die alte
+        log_bids(lg, snap)
         lg["bids"] = snap["bids"]
+
+
+def log_bids(lg, snap):
+    """Merkt sich jedes Gebot dauerhaft in bid_log. Ob es gewonnen wurde, rechnet score.js aus den späteren Kadern aus."""
+    log = lg.setdefault("bid_log", [])
+    hours = lambda a, b: abs((datetime.fromisoformat(a) - datetime.fromisoformat(b)).total_seconds()) / 3600
+    listed = {b["name"] for b in snap["bids"]}
+    owned = {p["name"] for p in snap.get("players", []) if p.get("own")}
+    for b in lg["bids"]:  # vor Ablauf verschwunden und nicht im Kader: zurückgezogen, das ist kein verlorenes Gebot
+        if b["name"] not in listed | owned and b.get("expires_at") and b["expires_at"] > snap.get("uploaded", "9999"):
+            for e in log:
+                if e["name"] == b["name"] and e["expires_at"] == b["expires_at"]:
+                    e["withdrawn"] = True
+    for b in snap["bids"]:
+        if not b.get("expires_at"):
+            continue  # ohne Ablauf lässt sich der Ausgang nicht bestimmen
+        seller = next((p["seller"] for p in snap.get("players", []) if p["name"] == b["name"] and p.get("seller")), None)
+        # Die Restzeit ist nur ungefähr lesbar: gleicher Spieler und fast gleicher Ablauf = dasselbe Gebot, vielleicht geändert
+        same = next((e for e in log if e["name"] == b["name"] and hours(e["expires_at"], b["expires_at"]) < 3), None)
+        if same is None:
+            log.append(same := {"name": b["name"], "date": snap["date"]})
+        same.update(amount=b["amount"], expires_at=b["expires_at"], **({"seller": seller} if seller else {}))
+        same.pop("withdrawn", None)
 
 
 def same_player(a, b):
@@ -173,7 +203,7 @@ def same_player(a, b):
 
 
 # Angaben, die ein kürzeres zweites Video am selben Tag oft nicht zeigt und die sich bis dahin nicht ändern
-STABLE = ("team", "pos", "avg", "points", "delta", "start")
+STABLE = ("team", "pos", "avg", "points", "delta", "start", "paid")
 
 
 def combine(old, new):

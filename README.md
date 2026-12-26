@@ -115,7 +115,13 @@ Woher der Anstieg pro Tag kommt, in dieser Reihenfolge: frühere Tagesstände de
 deinen anderen Ligen (sie sind überall gleich, übernommen wird nur der Verlauf), sonst der Pfeil in der Liste (`arrow`). Zum Pfeil nach oben
 wird die Höhe geschätzt: mittlerer Anstieg der 5 ähnlich teuersten Spieler, die gerade steigen.
 
-Die Prozentsätze sind geschätzt, nicht aus gewonnenen und verlorenen Geboten gelernt.
+Die Prozentsätze sind geschätzt. Dazu kommt, was die Seite aus deinen Geboten lernt (`bidResults`, `learnPremium`):
+- `inbox.py` merkt sich jedes Gebot pro Liga in `bid_log`. Gewonnen heißt: Der Spieler steht im ersten Kader nach dem Ablauf. Zurückgezogene Gebote zählen nicht, wenn der Upload das zeigt.
+- Ab 8 Ergebnissen in einer Liga sucht die Seite den Aufschlag, ab dem du dort meistens gewonnen hast. Bietpreise bei Kickbase gehen dann nicht mehr darunter. Ligen lernen getrennt.
+- Bigboys und Mitmanager haben eigene Regeln und zählen nicht mit. Gesenkt wird ein Bietpreis dadurch nie.
+
+## Kaufpreis und Gewinn (`score.js`, `paidFor`)
+Der Kaufpreis kommt aus der Kader-Ansicht „Marktwert“ (Marktwert minus Gewinn) oder aus dem gewonnenen Gebot. Sonst bleibt er unbekannt.
 
 ## Angebote von Mitmanagern (`score.js`, `realMv`)
 Die Marktliste zeigt bei Mitmanagern den geforderten Preis. Der bleibt stehen, auch wenn der Marktwert steigt. Er zählt deshalb nie als Marktwert, weder für Trend noch für Kurve.

@@ -2552,7 +2552,34 @@
      ]
     }
    ],
-   "bids": []
+   "bids": [],
+   "bid_log": [
+    {
+     "name": "Assignon",
+     "date": "2026-12-20",
+     "amount": 1710006,
+     "expires_at": "2026-12-21T19:28:00"
+    },
+    {
+     "name": "Urbig",
+     "date": "2026-12-20",
+     "amount": 10295095,
+     "expires_at": "2026-12-21T21:14:00"
+    },
+    {
+     "name": "Hwang",
+     "date": "2026-12-20",
+     "amount": 3870003,
+     "expires_at": "2026-12-21T21:24:00"
+    },
+    {
+     "name": "Diaby",
+     "date": "2026-12-21",
+     "amount": 21600000,
+     "expires_at": "2026-12-23T00:49:23",
+     "seller": "kickbase"
+    }
+   ]
   },
   "Flutlicht-Mast": {
    "snapshots": [
@@ -7071,7 +7098,94 @@
      ]
     }
    ],
-   "bids": []
+   "bids": [],
+   "bid_log": [
+    {
+     "name": "Højlund",
+     "date": "2026-12-21",
+     "amount": 550000,
+     "expires_at": "2026-12-22T21:35:24",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Nusa",
+     "date": "2026-12-21",
+     "amount": 38000000,
+     "expires_at": "2026-12-23T04:59:24",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Kuruçay",
+     "date": "2026-12-21",
+     "amount": 10170743,
+     "expires_at": "2026-12-23T08:57:45",
+     "withdrawn": true
+    },
+    {
+     "name": "Friedl",
+     "date": "2026-12-21",
+     "amount": 15597859,
+     "expires_at": "2026-12-23T09:57:45",
+     "withdrawn": true
+    },
+    {
+     "name": "Uno",
+     "date": "2026-12-21",
+     "amount": 4489358,
+     "expires_at": "2026-12-24T00:42:50",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Diaby",
+     "date": "2026-12-21",
+     "amount": 21111111,
+     "expires_at": "2026-12-24T02:22:50",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Díaz",
+     "date": "2026-12-21",
+     "amount": 49695000,
+     "expires_at": "2026-12-23T18:54:52",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Batz",
+     "date": "2026-12-22",
+     "amount": 12321999,
+     "expires_at": "2026-12-23T15:43:52",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Kleindienst",
+     "date": "2026-12-22",
+     "amount": 9111111,
+     "expires_at": "2026-12-25T03:15:53",
+     "seller": "kickbase",
+     "withdrawn": true
+    },
+    {
+     "name": "Zagadou",
+     "date": "2026-12-23",
+     "amount": 4296243,
+     "expires_at": "2026-12-24T02:12:50",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Svensson",
+     "date": "2026-12-23",
+     "amount": 18111111,
+     "expires_at": "2026-12-24T13:27:53",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Posch",
+     "date": "2026-12-24",
+     "amount": 12500000,
+     "expires_at": "2026-12-25T19:13:23",
+     "seller": "kickbase"
+    }
+   ]
   },
   "Serhou Guirassiuuuuuuuuuu Liga": {
    "snapshots": [
@@ -9566,7 +9680,100 @@
      ]
     }
    ],
-   "bids": []
+   "bids": [],
+   "bid_log": [
+    {
+     "name": "Sosa",
+     "date": "2026-12-21",
+     "amount": 16321999,
+     "expires_at": "2026-12-22T23:51:37",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Kleindienst",
+     "date": "2026-12-21",
+     "amount": 9000000,
+     "expires_at": "2026-12-23T03:59:37",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Baumgartner",
+     "date": "2026-12-21",
+     "amount": 18999999,
+     "expires_at": "2026-12-23T18:26:49",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Hein",
+     "date": "2026-12-21",
+     "amount": 15926191,
+     "expires_at": "2026-12-23T21:48:49",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Guirassy",
+     "date": "2026-12-21",
+     "amount": 36322199,
+     "expires_at": "2026-12-24T02:38:53",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Bornauw",
+     "date": "2026-12-21",
+     "amount": 12254000,
+     "expires_at": "2026-12-22T22:36:37",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Kuruçay",
+     "date": "2026-12-22",
+     "amount": 10264346,
+     "expires_at": "2026-12-23T14:04:49",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Aebischer",
+     "date": "2026-12-22",
+     "amount": 3446342,
+     "expires_at": "2026-12-24T14:26:32",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Simpson-Pusey",
+     "date": "2026-12-23",
+     "amount": 13633655,
+     "expires_at": "2026-12-24T20:15:32",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Hložek",
+     "date": "2026-12-23",
+     "amount": 11321999,
+     "expires_at": "2026-12-25T08:20:41",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Skarke",
+     "date": "2026-12-23",
+     "amount": 504470,
+     "expires_at": "2026-12-24T09:59:32",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Gruda",
+     "date": "2026-12-23",
+     "amount": 28321000,
+     "expires_at": "2026-12-24T13:04:32",
+     "seller": "kickbase"
+    },
+    {
+     "name": "Raum",
+     "date": "2026-12-24",
+     "amount": 34711111,
+     "expires_at": "2026-12-24T23:40:41",
+     "seller": "kickbase"
+    }
+   ]
   }
  },
  "pending": []

@@ -26,16 +26,17 @@ Untertitel von YouTube holst du nicht: YouTube sperrt Cloud-Server. Das macht de
    - Bei Mitmanagern ist der Betrag der geforderte Preis. Ist der Marktwert woanders sichtbar (Preisschild, Spielerseite) und anders: mv = Marktwert, price = geforderter Preis. Sonst mv = dieser Betrag.
    - TRANSFERS → GEBOTE: deine laufenden Gebote (bids) mit Höhe und Restzeit.
    - TRANSFERS → VERKAUF: eigene Spieler, die auf dem Markt stehen (own: true). "Kickbase bietet €…" ist der Marktwert. Unten oft "KONTOSTAND – Aktuell" = budget.
-   - KADER: deine Spieler (own: true). In der Ansicht "24 STUNDEN" steht rechts die Änderung seit gestern (delta, z. B. ↗ 249K = 249000). In der Ansicht "MARKTWERT" steht dort der Marktwert, die kleine Zahl darunter ist Gewinn/Verlust seit dem Kauf und KEIN delta.
+   - KADER: deine Spieler (own: true). In der Ansicht "24 STUNDEN" steht rechts die Änderung seit gestern (delta, z. B. ↗ 249K = 249000). In der Ansicht "MARKTWERT" steht dort der Marktwert, die kleine Zahl darunter ist Gewinn/Verlust seit dem Kauf: als gain eintragen (grün = plus, rot = minus, z. B. rot 251K = -251000). Sie ist KEIN delta. Nur eintragen, wenn die Ansicht eindeutig "MARKTWERT" ist.
    - Das schwebende Feld mit "€ …" (rot bei Minus) bzw. der Kontostand "Aktuell" = budget.
    - Spieler-Detailseite: Punkte (points), Ø Punkte (avg), Marktwert (mv), "Seit gestern" (delta, z. B. +63K = 63000, rot/negativ = minus), Status (Fit = fit), Startelf-Chance (Sicher / Wahrscheinlich / Unsicher / Unwahrscheinlich).
    - Positionen: TW, ABW, MF, ANG.
 
 4. Für jede Liga einen eigenen Tagesstand bauen. Dieselben Spieler tauchen oft auf mehreren Bildern auf: zusammenführen, nicht doppelt zählen.
    {"date": "<market_day aus Schritt 2>", "league": "<Liga-Name genau wie oben in der App, oder null wenn nicht sicher lesbar>",
+    "uploaded": "<Uploadzeit aus dem Dateinamen als ISO, z. B. 2026-12-21T16:57:45>",
     "budget": <ganze Zahl, nur wenn sichtbar>,
     "players": [{"name": "<wie angezeigt, z. B. KANE -> Kane>", "team": "<Kürzel, falls sichtbar>", "pos": "TW|ABW|MF|ANG",
-                 "mv": <ganze Zahl in Euro>, "delta": <ganze Zahl, falls sichtbar>, "arrow": "up|down" (falls sichtbar), "avg": <Ø-Punkte, falls sichtbar>, "points": <falls sichtbar>,
+                 "mv": <ganze Zahl in Euro>, "delta": <ganze Zahl, falls sichtbar>, "gain": <Gewinn seit Kauf, nur eigene Spieler, falls sichtbar>, "arrow": "up|down" (falls sichtbar), "avg": <Ø-Punkte, falls sichtbar>, "points": <falls sichtbar>,
                  "status": "fit|angeschlagen|fraglich|aufbautraining|verletzt|gesperrt", "start": "sicher|wahrscheinlich|unsicher|unwahrscheinlich|ausgeschlossen" (nur falls sichtbar),
                  "own": true|false, "seller": "kickbase|manager" (nur Spieler auf KAUF), "price": <geforderter Preis, falls anders als mv>}],
     "bids": [{"name": "...", "amount": <ganze Zahl>, "expires_at": "<Uploadzeit + Restzeit als ISO, z. B. 2026-12-21T19:28:00>"}]}

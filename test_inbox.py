@@ -55,6 +55,18 @@ assert "seller" not in got[1] and "status" not in got[1]
 few = combine([{"name": f"S{i}", "mv": 1, "own": True} for i in range(10)], [{"name": "S1", "mv": 9, "own": True}])
 assert len(few) == 10 and next(p for p in few if p["name"] == "S1")["mv"] == 9   # nur ein Ausschnitt: ergänzen statt ersetzen
 
+# Gebote merken: dasselbe Gebot nur einmal, zurückgezogen nur vor Ablauf und wenn der Spieler nicht im Kader ist; Kaufpreis aus dem Gewinn
+from inbox import place
+lm = {"leagues": {}}
+bid = lambda name, amount, exp: {"name": name, "amount": amount, "expires_at": exp}
+place(lm, {"date": "2026-12-21", "uploaded": "2026-12-22T10:00:00", "players": [{"name": "K", "mv": 5, "seller": "kickbase"}, {"name": "O", "mv": 100, "own": True, "gain": -20}],
+           "bids": [bid("K", 5, "2026-12-23T04:59:00"), bid("Z", 6, "2026-12-23T09:00:00"), bid("A", 7, "2026-12-22T21:00:00"), bid("W", 8, "2026-12-24T09:00:00")]}, "L")
+place(lm, {"date": "2026-12-22", "uploaded": "2026-12-22T22:30:00", "players": [{"name": "W", "mv": 8, "own": True}], "bids": [bid("K", 9, "2026-12-23T04:21:00")]}, "L")
+lg1 = lm["leagues"]["L"]
+assert {e["name"]: (e["amount"], e.get("withdrawn", False), e.get("seller")) for e in lg1["bid_log"]} == {"K": (9, False, "kickbase"), "Z": (6, True, None), "A": (7, False, None), "W": (8, False, None)}, lg1["bid_log"]
+assert [b["name"] for b in lg1["bids"]] == ["K"] and "uploaded" not in lg1["snapshots"][0]
+assert lg1["snapshots"][0]["players"][1] == {"name": "O", "mv": 100, "own": True, "paid": 120}
+
 # nur Gebote gezeigt -> Gebote ersetzt, Kader bleibt
 add_snaps(mk, [{"date": "2026-12-21", "league": "Sunday League", "bids": []}], "t2")
 assert mk["leagues"]["Sunday League"]["bids"] == [] and mk["leagues"]["Sunday League"]["snapshots"][0]["players"]

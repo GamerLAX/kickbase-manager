@@ -50,20 +50,58 @@ function isBigboy(p) {
   return BIGBOY_NAMES.includes(p.name) || (p.mv >= 40e6 && (p.avg == null || p.avg >= 120)) || (p.mv >= 30e6 && p.avg >= 150);
 }
 
-function bidPrice(p, daily, buyTips, estimated = false) {
+// Ausgang früherer Gebote einer Liga (bid_log aus inbox.py): won = im ersten Kader nach Ablauf dabei, null = noch offen.
+// pct = Gebot gegenüber dem Marktwert bei Ablauf. Die Stände heißen nach dem 22-Uhr-Update, daher der Marktwert-Tag.
+function bidResults(league, history, clubs) {
+  const squads = league.snapshots.filter((s) => s.players.some((p) => p.own));
+  return (league.bid_log || []).map((b) => {
+    const d = b.expires_at.slice(0, 10), day = b.expires_at.slice(11, 13) < "22" ? new Date(Date.parse(d) - DAY).toISOString().slice(0, 10) : d;
+    const has = (s) => s.players.some((p) => p.own && p.name === b.name), after = squads.find((s) => s.date > day);
+    const won = squads.some((s) => s.date === day && has(s)) || (after ? has(after) : null);
+    const days = history[`${b.name}|${teamOf(history, clubs, { name: b.name, mv: b.amount }, b.date)}`] || {};
+    const mv = days[Object.keys(days).filter((x) => x <= day).sort().at(-1)];
+    const big = league.snapshots.some((s) => s.players.some((p) => p.name === b.name && isBigboy(p)));
+    return { ...b, won, mv, big, pct: mv ? (b.amount / mv - 1) * 100 : null };
+  }).filter((b) => b.won || !b.withdrawn); // im Kader zählt mehr als eine unvollständig gezeigte Gebote-Liste
+}
+// Ab welchem Aufschlag gewinnst du in dieser Liga? Gesucht ist die Grenze, die gewonnene und verlorene Gebote am besten trennt,
+// im Zweifel die niedrigere. BIGBOYS und Mitmanager haben eigene Regeln und zählen nicht mit.
+// shortcut: hebt Gebote nur an und braucht 8 Ergebnisse; bei deutlich mehr Daten auch senken
+const LEARN_MIN = 8;
+function learnPremium(results) {
+  const known = results.filter((b) => b.won != null && b.pct != null && b.seller !== "manager" && !b.big);
+  const won = known.filter((b) => b.won), out = { n: known.length, won: won.length, from: null };
+  if (known.length < LEARN_MIN || !won.length || won.length === known.length) return out;
+  const errors = (t) => known.filter((b) => b.won !== b.pct >= t).length;
+  const best = won.map((b) => b.pct).sort((a, b) => a - b).reduce((a, t) => (errors(t) < errors(a) ? t : a));
+  return { ...out, from: Math.max(0, Math.ceil(best * 10) / 10) };
+}
+// Kaufpreis: aus der Kader-Ansicht "Marktwert" (paid) oder aus dem gewonnenen Gebot, sonst unbekannt
+function paidFor(league, results, p) {
+  for (const s of [...league.snapshots].reverse()) {
+    const q = s.players.find((x) => x.own && x.name === p.name && (!x.team || !p.team || x.team === p.team));
+    if (!q) { if (s.players.some((x) => x.own)) break; continue; } // vorher gehörte er dir nicht
+    if (q.paid != null) return q.paid;
+  }
+  return results.findLast((b) => b.won && b.name === p.name)?.amount ?? null;
+}
+
+function bidPrice(p, daily, buyTips, estimated = false, learned = null) {
   const trend = Math.max(0, daily || 0) * 3 * 0.5;
   const demand = Math.min(4, 2 * buyTips);
   const big = isBigboy(p), table = big ? BIGBOY_PREMIUM : PREMIUM;
   const kind = table[p.seller] || table.kickbase, cap = kind.cap;
   const base = daily < 0 ? kind.falling : kind.base;
-  const premium = Math.min(cap, base + trend + demand);
+  const own = base + trend + demand, raise = !big && p.seller !== "manager" && learned > own;
+  const premium = Math.min(cap, raise ? learned : own);
   const why = [`${base} % Grundaufschlag${big ? ", weil er ein BIGBOY ist und viele mitbieten" : ""}${p.seller === "manager" ? `${big ? " und" : ","} weil ein Mitmanager verkauft` : ""}`];
   if (!p.seller) why.push(`Anbieter noch nicht erfasst, wie Kickbase gerechnet; bei einem Mitmanager eher ${table.manager.base} % und mehr`);
   if (trend) why.push(`${pct(trend)} für den steigenden Marktwert (${pct(daily)} pro Tag${estimated ? ", geschätzt" : ""}, davon der halbe 3-Tage-Gewinn)`);
   else if (daily < 0) why.push(`vorsichtig, weil der Marktwert fällt${estimated ? "" : ` (${pct(daily)} pro Tag)`}`);
   else if (daily == null) why.push("Marktwerttrend noch unbekannt");
   if (demand) why.push(`+${demand} % weil Creator/Tipps ihn empfehlen und andere mitbieten`);
-  if (base + trend + demand > cap) why.push(`gedeckelt bei ${cap} %`);
+  if (raise) why.push(`angehoben auf ${pct(learned)}, weil du in dieser Liga erst ab dort meistens gewonnen hast`);
+  if (own > cap) why.push(`gedeckelt bei ${cap} %`);
   if (p.price > p.mv * (1 + premium / 100)) why.push("angehoben auf den geforderten Preis");
   // nie unter dem geforderten Preis, auf volle 1.000 € aufgerundet
   // erst auf ganze Euro runden, sonst macht ein Rechenrest aus 55.000.000 gleich 55.001.000
@@ -143,6 +181,7 @@ function scorePlayers(market, signals, tips, now = Date.now(), leagues = { marke
   const phase = phaseSignal(signals.phase);
   const history = mvHistory(leagues), clubs = clubsByName(history);
   const winter = signals.phase?.type === "pause" && signals.phase.pause === "winterpause";
+  const results = bidResults(market, history, clubs), learned = learnPremium(results).from;
   const freshTips = tips.filter((t) => now - Date.parse(t.date) <= 7 * DAY);
 
   return last.players.map((q) => {
@@ -198,9 +237,10 @@ function scorePlayers(market, signals, tips, now = Date.now(), leagues = { marke
     const advice = [...(s.creators || []), ...myTips], adviceOf = (kind) => advice.filter((x) => x.kind === kind);
     const buyTips = adviceOf("buy").length;
     const tippedBy = buyTips > adviceOf("sell").length ? adviceOf("buy") : []; // widersprechen sich die Tipps, zählt keiner als Empfehlung
-    const bid = p.own ? null : bidPrice(p, daily, buyTips, estimated);
+    const bid = p.own ? null : bidPrice(p, daily, buyTips, estimated, learned);
+    if (p.own) p.paid = paidFor(market, results, p);
     return { ...p, daily, curve, score, rec, bid, bigboy, tippedBy, signals: sig.filter((x) => x.pts !== 0) };
   });
 }
 
-if (typeof module !== "undefined") module.exports = { scorePlayers, phaseSignal, bidPrice, isBigboy, mvCurve, mvHistory, clubsByName, teamOf, realMv };
+if (typeof module !== "undefined") module.exports = { scorePlayers, phaseSignal, bidPrice, isBigboy, mvCurve, mvHistory, clubsByName, teamOf, realMv, bidResults, learnPremium };
