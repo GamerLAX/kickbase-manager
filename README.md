@@ -115,3 +115,5 @@ Die Prozentsätze sind geschätzt, nicht aus gewonnenen und verlorenen Geboten g
 python -m http.server 8000      # dann http://127.0.0.1:8000
 python test_update.py && node test_score.js
 ```
+
+Cloud-Test vom Tablet: OK
