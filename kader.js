@@ -185,7 +185,8 @@ function swapPicks(own, plan, picks, n = 3) {
     }
     if (!best || best.gaps > before.gaps) continue;
     best.better = best.gaps < before.gaps || best.gain >= SWAP_MIN;
-    if (best.better || p.tippedBy?.length) swaps.push(best);
+    // Nur wegen eines Tipps geht keiner, der selbst empfohlen ist
+    if (best.better || (p.tippedBy?.length && !best.out.some((q) => q.tippedBy?.length))) swaps.push(best);
   }
   // Die n besten, Empfehlungen der Creator immer dazu
   return swaps.sort((a, b) => a.gaps - b.gaps || b.gain - a.gain).filter((s, i) => i < n || s.in.tippedBy?.length);

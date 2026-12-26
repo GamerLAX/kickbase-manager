@@ -137,6 +137,7 @@ assert.ok(sw.better && sw.gain >= 10 && sw.after >= 0 && sw.out.length === 1 && 
 assert.deepStrictEqual(swap([cand("Kaum", "MF", worst.exp + 1, 0.5)]), []);                       // kaum besser: kein Tausch
 const tipp = swap([cand("Tipp", "MF", 1, 0.5, { tippedBy: [{ source: "Bredka" }] })])[0];
 assert.ok(tipp && !tipp.better && tipp.gain === 0, JSON.stringify(tipp));                         // Empfehlung reicht als Auslöser, Bank geht
+assert.deepStrictEqual(swapPicks(pts.map((p) => ({ ...p, tippedBy: [{ source: "Bredka" }] })), none, [cand("Tipp", "MF", 1, 0.5, { tippedBy: [{ source: "Bredka" }] })]), []);  // kein Empfohlener geht für einen anderen
 assert.deepStrictEqual(swap([cand("Teuer", "MF", 300, 500, { tippedBy: [{ source: "Bredka" }] })]), []);  // nicht bezahlbar
 assert.deepStrictEqual(swap([cand("Neu", "MF", 300, 1)], none, pts.map((p) => ({ ...p, bigboy: true }))), []);  // BIGBOYS gehen nie
 const zwei = swap([cand("Zwei", "MF", 300, Math.max(...pts.map((p) => p.mv)) / 1e6 + 1)])[0];

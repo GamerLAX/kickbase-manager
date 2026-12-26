@@ -71,4 +71,11 @@ assert.deepStrictEqual([big(36, 109), big(33.9, 141), big(9.6, 160), big(42, 80)
 const bb = (seller, daily = 0, tips = 0) => bidPrice({ name: "Kane", mv: 50e6, seller }, daily, tips).amount / 50e6;
 assert.deepStrictEqual([bb("kickbase"), bb("manager"), bb("kickbase", -1), bb("kickbase", 2, 1), bb("manager", 20, 5)], [1.1, 1.15, 1.08, 1.15, 1.35]);
 assert.deepStrictEqual(scorePlayers({ snapshots: [] }, {}, []), []);
+
+// Viele Erwähnungen ersetzen keinen Kauftipp
+{
+  const creators = Array(8).fill({ kind: "mention", source: "x", title: "t", url: "" });
+  const [p] = scorePlayers({ snapshots: [{ date: "2026-12-25", players: [{ name: "Viel", pos: "MF", mv: 5e6 }] }] }, { players: { Viel: { creators } } }, []);
+  if (p.signals.find((x) => x.label.startsWith("Creator: erwähnt")).pts !== 6) throw new Error("Erwähnungen nicht begrenzt");
+}
 console.log("ok");

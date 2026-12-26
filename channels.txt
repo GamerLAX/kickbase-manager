@@ -2,3 +2,6 @@
 # Zeilen mit # werden ignoriert.
 https://www.youtube.com/@kickbaseguide
 https://www.youtube.com/@Bredka
+https://www.youtube.com/@KickbaseKing
+https://www.youtube.com/@KickbaseUnited
+https://www.youtube.com/@Punktelieferanten

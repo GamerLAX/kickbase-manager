@@ -143,8 +143,9 @@ function scorePlayers(market, signals, tips, now = Date.now(), leagues = { marke
 
     const s = (signals.players || {})[p.name] || {};
     sig.push(...grouped(s.news || [], { injury: -20, lineup: 8 }, { injury: "News: Ausfall", lineup: "News: Startelf" }, 30));
-    sig.push(...grouped(s.creators || [], { buy: winter ? 15 : 10, sell: -10, mention: 3 },
-      { buy: winter ? "Creator: Kauf, Winterpause" : "Creator: Kauf", sell: "Creator: Verkauf", mention: "Creator: erwähnt" }, 30));
+    sig.push(...grouped(s.creators || [], { buy: winter ? 15 : 10, sell: -10 },
+      { buy: winter ? "Creator: Kauf, Winterpause" : "Creator: Kauf", sell: "Creator: Verkauf" }, 30));
+    sig.push(...grouped(s.creators || [], { mention: 3 }, { mention: "Creator: erwähnt" }, 6)); // oft erwähnt ist noch kein Tipp
     const myTips = freshTips.filter((t) => t.name === p.name);
     sig.push(...grouped(myTips.map((t) => ({ kind: t.kind, source: "Tipp", title: t.source, url: t.url || "" })),
       { buy: 15, sell: -15 }, { buy: "Tipp: Kauf", sell: "Tipp: Verkauf" }, 30));
