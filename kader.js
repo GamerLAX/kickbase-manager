@@ -159,6 +159,38 @@ function matchdayPlan(own, bids, picks, budget) {
   return { now: bestLineup(own), best };
 }
 
+// Tauschen: Wen kaufen und wer geht dafür? Baut auf dem Plan bis zum Spieltag auf (plan = matchdayPlan().best).
+// Auslöser: Der Neue macht die Startelf klar besser, oder ein Creator bzw. eigener Tipp empfiehlt ihn (p.tippedBy).
+// Es geht, wer die wenigsten Startelf-Punkte kostet, bei Gleichstand der mit dem schlechteren Markt-Score. Nie: BIGBOYS, mehr Lücken
+// oder Konto unter 0. Zwei gehen nur, wenn der Erlös von einem nicht reicht. Jeder Tausch gilt für sich allein.
+// shortcut: ab 10 Punkten "klar besser" ist geschätzt; anpassen, wenn zu viele oder zu wenige Tausche kommen
+const SWAP_MIN = 10;
+function swapPicks(own, plan, picks, n = 3) {
+  const gone = [...plan.sells, ...plan.trim], stay = own.filter((p) => !gone.includes(p));
+  const extra = [...plan.keep.filter((b) => b.player).map((b) => b.player), ...plan.buys];
+  const before = bestLineup([...stay, ...extra]), can = stay.filter((p) => !p.bigboy), swaps = [];
+  const singles = can.map((p) => [p]), pairs = can.flatMap((p, i) => can.slice(i + 1).map((q) => [p, q]));
+  for (const p of picks) {
+    if (extra.some((q) => playerKey(q) === playerKey(p))) continue; // kauft der Plan schon
+    const money = (out) => plan.after - p.bid.amount + out.reduce((a, q) => a + q.mv, 0);
+    let best = null;
+    for (const outs of [singles, pairs]) {
+      for (const out of outs) {
+        if (money(out) < 0) continue;
+        const lineup = bestLineup([...stay.filter((q) => !out.includes(q)), ...extra, p]);
+        const rank = [lineup.gaps, -lineup.total, out.reduce((a, q) => a + (q.score || 0), 0)];
+        if (!best || less(rank, best.rank)) best = { rank, in: p, out, gaps: lineup.gaps, gain: r1(lineup.total - before.total), after: money(out) };
+      }
+      if (best) break;
+    }
+    if (!best || best.gaps > before.gaps) continue;
+    best.better = best.gaps < before.gaps || best.gain >= SWAP_MIN;
+    if (best.better || p.tippedBy?.length) swaps.push(best);
+  }
+  // Die n besten, Empfehlungen der Creator immer dazu
+  return swaps.sort((a, b) => a.gaps - b.gaps || b.gain - a.gain).filter((s, i) => i < n || s.in.tippedBy?.length);
+}
+
 // Team-Vorschau: So sieht das Team mit den angehakten Geboten, Käufen und Verkäufen aus.
 // bids = [{ amount, player }], buys = Spieler mit Bietpreis, sells = eigene Spieler (Verkauf an Kickbase = Marktwert)
 const playerKey = (p) => `${p.name}|${p.team || ""}`;  // zwei Götze in zwei Vereinen sind zwei Spieler
@@ -220,10 +252,10 @@ function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
     const tooExpensive = free != null && p.bid.amount > free;
     // Bei leerem Konto gilt das für alle gleich und sagt nichts über die Reihenfolge
     if (tooExpensive && free > 0) extra.push({ label: "über deinem freien Geld", pts: -10, why: "Dafür müsstest du vorher verkaufen oder Gebote zurückziehen." });
-    picks.push({ ...p, exp, rec: "Kaufen", tooExpensive, next, score: p.score + extra.reduce((a, x) => a + x.pts, 0),
+    picks.push({ ...p, exp, why, rec: "Kaufen", tooExpensive, next, score: p.score + extra.reduce((a, x) => a + x.pts, 0),
       signals: [...extra.filter((x) => x.pts !== 0), ...p.signals] });
   }
   return picks.sort((a, b) => b.score - a.score).slice(0, n);
 }
 
-if (typeof module !== "undefined") module.exports = { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };
+if (typeof module !== "undefined") module.exports = { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };

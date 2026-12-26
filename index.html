@@ -75,6 +75,7 @@
 
   /* Eine Zeile für Gebote, Käufe und Verkäufe */
   .item { display:grid; grid-template-columns:22px minmax(0, 1fr) auto; gap:0 12px; padding:12px 8px; margin:0 -8px; border-bottom:1px solid var(--line); }
+  .item.swap { display:block; }
   .item.on { background:var(--pick-bg); } .item.gone { opacity:.55; }
   .item input[type=checkbox] { width:20px; height:20px; min-height:0; margin:2px 0 0; accent-color:var(--pick); }
   .item label { font-weight:600; cursor:pointer; } .item label span { font-weight:400; color:var(--mute); margin-left:6px; }
@@ -115,6 +116,7 @@
     </div>
     <div class="lists">
       <section><h2 id="readyHead">Plan bis zum Spieltag</h2><div id="ready"></div></section>
+      <section><h2>Tauschen</h2><div id="swaps"></div></section>
       <section><h2>Laufende Gebote</h2><div id="bids"></div></section>
       <section><h2>Kaufen</h2><div id="buy"></div></section>
       <section><h2>Konto</h2><div id="calc"></div></section>
@@ -367,6 +369,12 @@ async function loadFaces() {
 
 const POS_NAMES = { TW: "Torwart", ABW: "Abwehr", MF: "Mittelfeld", ANG: "Angriff" };
 const needText = (need) => Object.entries(need).map(([pos, n]) => `${n}× ${POS_NAMES[pos]}`).join(", ");
+// Entspricht deine Auswahl genau diesen Schritten?
+function isApplied(steps, off, league) {
+  const want = new Map([...steps, ...off.map((b) => [keyOf("bid", league, b), false])]);
+  const picked = [...choice].filter(([k, v]) => k.split("|")[1] === league && v !== k.startsWith("bid|"));
+  return picked.length === want.size && picked.every(([k, v]) => want.get(k) === v);
+}
 const BIG_SALE = '<p class="neg">Hier ist ein Bigboy dabei, weil das Minus sonst nicht wegzubekommen ist.</p>';
 // Volle Startelf und Konto >= 0 bis zum nächsten Spieltag: Was dafür zu tun ist, in der Reihenfolge der Schritte.
 // off = Gebote, die du abgewählt hast: In Kickbase laufen sie noch, also gehören sie zum Zurückziehen.
@@ -391,12 +399,31 @@ function renderReady({ now, best }, budget, off, league) {
     : "Auf dem erfassten Transfermarkt gibt es dafür gerade keinen passenden Spieler."} Schau täglich nach und lade ein neues Video hoch.</p>`;
   planned = [...best.drop.map((b) => [keyOf("bid", league, b), false]), ...best.buys.map((p) => [keyOf("buy", league, p), true]),
     ...[...best.sells, ...best.trim].map((p) => [keyOf("sell", league, p), true])];
-  const want = new Map([...planned, ...off.map((b) => [keyOf("bid", league, b), false])]);
-  const picked = [...choice].filter(([k, v]) => k.split("|")[1] === league && v !== k.startsWith("bid|"));
-  const same = picked.length === want.size && picked.every(([k, v]) => want.get(k) === v);
+  const same = isApplied(planned, off, league);
   if (planned.length || !same) out += `<button id="apply" class="main" ${same ? "disabled" : ""}>${same ? "Plan ist im Team übernommen" : "Plan im Team ansehen"}</button>`;
   if (best.keep.length || best.buys.length) out += '<p class="meta">Der Plan gilt, wenn du die Gebote gewinnst. Nach jedem neuen Video wird neu gerechnet.</p>';
   el.innerHTML = out;
+}
+
+// Tausch-Vorschläge: Wer kommt, wer geht dafür, und warum. Rechnet den Plan bis zum Spieltag schon ein.
+function renderSwaps(swaps, off, league) {
+  const names = (ps) => ps.map((p) => p.name).join(" und ");
+  $("swaps").innerHTML = swaps.length ? `<p class="meta">Der beste Tausch steht oben. Der Plan bis zum Spieltag ist schon eingerechnet. Mach immer nur einen Tausch und lade danach neu hoch.</p>
+    ${swaps.map((s, i) => {
+      const steps = [[keyOf("buy", league, s.in), true], ...s.out.map((p) => [keyOf("sell", league, p), true])], same = isApplied([...planned, ...steps], off, league);
+      const points = s.gain > 0 ? `<b class="pos">+${dec(s.gain)} erwartete Punkte</b> für deine Startelf` : s.gain < 0 ? `<b class="neg">${sign(s.gain)}${dec(Math.abs(s.gain))} erwartete Punkte</b> für deine Startelf` : "Deine Startelf bleibt gleich stark";
+      const tips = s.in.tippedBy || [];
+      return `<div class="item swap"><div class="more">
+        <h3>${esc(s.in.name)} kaufen, ${esc(names(s.out))} verkaufen</h3>
+        <div>${points}.${s.better ? "" : " Der Grund ist nur die Empfehlung."}</div>
+        ${tips.map((t) => `<div>Empfohlen von ${safeUrl(t.url) ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.source)}</a>` : esc(t.source)}${t.quote ? `: „${esc(t.quote)}“` : ""}</div>`).join("")}
+        <div class="meta">Bieten ${eur(s.in.bid.amount)}, Erlös ${eur(s.out.reduce((a, p) => a + p.mv, 0))}, danach ${eur(s.after)} auf dem Konto.</div>
+        <details data-d="swap|${esc(steps[0][0])}"><summary>Warum dieser Tausch?</summary>
+          ${[s.in, ...s.out].map((p) => `<p>${esc(p.name)} (${esc(posTeam(p))}): ${dec(p.exp)} erwartete Punkte. ${esc(p.why.join(", "))}.</p>`).join("")}
+          <p>${esc(names(s.out))} ${s.out.length > 1 ? "gehen, weil das zusammen genug Geld bringt und dich" : "geht, weil das genug Geld bringt und dich"} am wenigsten Punkte kostet. Bigboys gehen nie.</p></details>
+        <p class="meta">Verkaufe erst, wenn du ${esc(s.in.name)} wirklich bekommen hast.</p>
+        <button id="swap${i}" data-steps="${esc(JSON.stringify(steps))}" ${same ? "disabled" : ""}>${same ? "Tausch ist im Team übernommen" : "Tausch im Team ansehen"}</button></div></div>`; }).join("")}`
+    : `<p>Gerade lohnt sich kein Tausch. Hier steht einer, sobald ein Spieler auf dem Markt deine Startelf um mindestens ${SWAP_MIN} Punkte verbessert oder ein YouTuber ihn empfiehlt.</p>`;
 }
 
 function renderBids(name, bids, players, now) {
@@ -471,10 +498,12 @@ function render() {
   let wanted = [];
   planned = null;
   if (squad.length && budget != null) {
-    const md = matchdayPlan(exp, activeBids, buyPicks(players, league, signals, null, now, Infinity), budget);
-    renderReady(md, budget, running.filter((b) => !activeBids.includes(b)), name);
+    const cands = buyPicks(players, league, signals, null, now, Infinity), md = matchdayPlan(exp, activeBids, cands, budget);
+    const off = running.filter((b) => !activeBids.includes(b));
+    renderReady(md, budget, off, name);
+    renderSwaps(md.best ? swapPicks(exp, md.best, cands) : [], off, name);
     wanted = (md.best?.buys || []).map(playerKey);
-  } else $("ready").innerHTML = "<p>Dafür brauche ich Kader und Kontostand aus einer Aufnahme.</p>";
+  } else $("ready").innerHTML = $("swaps").innerHTML = "<p>Dafür brauche ich Kader und Kontostand aus einer Aufnahme.</p>";
   // Wer für eine volle Startelf gebraucht wird, darf erst weg, wenn Ersatz da ist
   for (const p of squad) p.needed = p.rec === "Verkaufen" && bestLineup(exp.filter((q) => playerKey(q) !== playerKey(p))).gaps > lu.gaps;
 
@@ -518,9 +547,9 @@ document.querySelector(".work").addEventListener("click", (e) => {
   if (b.dataset.view) { view = b.dataset.view; render(); $(b.id).focus({ preventScroll: true }); }
   if (b.id === "reset") act("Auswahl zurückgesetzt", () => clearChoice(league), b);
   if (b.id === "pickSells") act("Verkäufe angehakt", () => { for (const k of JSON.parse(b.dataset.sells)) choice.set(k, true); }, b);
-  if (b.id === "apply") {
-    const off = [...choice].filter(([k, v]) => k.startsWith(`bid|${league}|`) && !v), steps = planned;
-    act("Plan übernommen", () => { clearChoice(league); for (const [k, v] of [...off, ...steps]) choice.set(k, v); }, b);
+  if (b.id === "apply" || b.dataset.steps) {
+    const off = [...choice].filter(([k, v]) => k.startsWith(`bid|${league}|`) && !v), steps = [...planned, ...JSON.parse(b.dataset.steps || "[]")];
+    act(b.dataset.steps ? "Plan mit Tausch übernommen" : "Plan übernommen", () => { clearChoice(league); for (const [k, v] of [...off, ...steps]) choice.set(k, v); }, b);
   }
 });
 

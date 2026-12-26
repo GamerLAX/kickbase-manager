@@ -1,6 +1,6 @@
 // Selbsttest für kader.js: node test_kader.js
 const assert = require("node:assert");
-const { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, teamPreview, teamDiff, berlinTime, berlinMs } = require("./kader.js");
+const { expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, berlinTime, berlinMs } = require("./kader.js");
 
 const P = (name, pos, avg, mv, extra = {}) => ({ name, pos, avg, mv: mv * 1e6, own: true, ...extra });
 const squad = [
@@ -128,6 +128,22 @@ md = matchdayPlan([...small, ...dead], [bid("TWgeb", "TW", 60, 4), bid("ABWgeb",
 assert.deepStrictEqual([names(md.trim), md.gaps, md.after], [["D1"], 0, 1.1e6]);
 b = pick([M("Schließt", "TW", 60, 5)]);
 assert.ok(!b[0].signals.some((x) => x.label.startsWith("füllt")));              // volle Elf: kein Lücken-Bonus
+
+// Tauschen: besserer Spieler oder Empfehlung rein, dafür geht der mit dem kleinsten Verlust
+const none = { sells: [], trim: [], keep: [], buys: [], after: 0 }, worst = [...lu.start].filter((p) => p.pos === "MF").sort((x, y) => x.exp - y.exp)[0];
+const swap = (cands, plan = none, own = pts) => swapPicks(own, plan, cands);
+let sw = swap([cand("Neu", "MF", worst.exp + 60, worst.mv / 1e6)])[0];
+assert.ok(sw.better && sw.gain >= 10 && sw.after >= 0 && sw.out.length === 1 && sw.gaps === 0, JSON.stringify(sw));
+assert.deepStrictEqual(swap([cand("Kaum", "MF", worst.exp + 1, 0.5)]), []);                       // kaum besser: kein Tausch
+const tipp = swap([cand("Tipp", "MF", 1, 0.5, { tippedBy: [{ source: "Bredka" }] })])[0];
+assert.ok(tipp && !tipp.better && tipp.gain === 0, JSON.stringify(tipp));                         // Empfehlung reicht als Auslöser, Bank geht
+assert.deepStrictEqual(swap([cand("Teuer", "MF", 300, 500, { tippedBy: [{ source: "Bredka" }] })]), []);  // nicht bezahlbar
+assert.deepStrictEqual(swap([cand("Neu", "MF", 300, 1)], none, pts.map((p) => ({ ...p, bigboy: true }))), []);  // BIGBOYS gehen nie
+const zwei = swap([cand("Zwei", "MF", 300, Math.max(...pts.map((p) => p.mv)) / 1e6 + 1)])[0];
+assert.ok(zwei.out.length === 2 && zwei.after >= 0);                                             // einer reicht nicht: zwei gehen
+assert.ok(!swap([cand("Neu", "MF", 200, 1)], { ...none, sells: [worst] })[0].out.includes(worst)); // schon im Plan verkauft
+assert.deepStrictEqual(swap([cand("TWneu", "TW", 200, 1)], none, pts.filter((p) => p.pos !== "TW")).map((s) => [s.gaps, s.better]), [[0, true]]);  // schließt eine Lücke
+assert.deepStrictEqual(swap([cand("Neu", "MF", 200, 1)], { ...none, buys: [cand("Neu", "MF", 200, 1)] }), []);  // kauft der Plan schon
 
 // Team-Vorschau: Abwählen und wieder Anwählen heben sich genau auf
 const buyTW = cand("TWneu", "TW", 60, 4, { team: "X" }), geb = bid("ABWgeb", "ABW", 50, 3);

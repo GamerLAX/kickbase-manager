@@ -66,6 +66,13 @@ Jede Liga zeigt immer die 5 sinnvollsten Spieler ihres erfassten Transfermarkts.
 
 Nicht dabei sind Verletzte, Gesperrte, Spieler ohne Einsatzchance und Spieler, auf die du schon bietest. Die Gewichte sind geschätzt.
 
+## Tauschen (`kader.js`, `swapPicks`)
+Schlägt vor, wen du kaufst und wer dafür geht. Der Plan bis zum Spieltag ist eingerechnet.
+- **Auslöser:** Der Neue bringt der Startelf mindestens 10 erwartete Punkte oder schließt eine Lücke, oder er wird empfohlen: mehr Kauf- als Verkaufstipps von YouTubern und eigenen Tipps. „Erwähnt“ reicht nicht.
+- **Wer geht:** wer die Startelf am wenigsten Punkte kostet, bei Gleichstand der mit dem schlechteren Markt-Score. Zwei gehen nur, wenn der Erlös von einem nicht reicht.
+- **Nie:** BIGBOYS abgeben, eine neue Lücke reißen oder das Konto unter 0 bringen.
+- Gezeigt werden die 3 besten Tausche und immer alle empfohlenen Spieler. Jeder Tausch gilt für sich allein.
+
 ## Bietpreis (`score.js`, `bidPrice`)
 Jede Kaufempfehlung bekommt in jeder Liga einen Bietpreis:
 - Marktwert + Grundaufschlag: 1 %, wenn Kickbase verkauft, 8 %, wenn ein Mitmanager verkauft (`seller`); bei fallendem Marktwert nur 0 % bzw. 5 %

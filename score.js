@@ -154,9 +154,11 @@ function scorePlayers(market, signals, tips, now = Date.now(), leagues = { marke
     // Kaufempfehlungen wählt buyPicks() in kader.js aus, weil dafür Kader und Geld nötig sind
     const bigboy = isBigboy(p);
     const rec = p.own ? (score <= SELL_AT && !bigboy ? "Verkaufen" : "Halten") : null; // Wunsch des Nutzers: BIGBOYS immer behalten
-    const buyTips = [...(s.creators || []), ...myTips].filter((x) => x.kind === "buy").length;
+    const advice = [...(s.creators || []), ...myTips], adviceOf = (kind) => advice.filter((x) => x.kind === kind);
+    const buyTips = adviceOf("buy").length;
+    const tippedBy = buyTips > adviceOf("sell").length ? adviceOf("buy") : []; // widersprechen sich die Tipps, zählt keiner als Empfehlung
     const bid = p.own ? null : bidPrice(p, daily, buyTips, estimated);
-    return { ...p, score, rec, bid, bigboy, signals: sig.filter((x) => x.pts !== 0) };
+    return { ...p, score, rec, bid, bigboy, tippedBy, signals: sig.filter((x) => x.pts !== 0) };
   });
 }
 
