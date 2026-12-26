@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T11:15+00:00",
+ "generated": "2026-12-26T11:33+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -370,6 +370,36 @@
   ]
  },
  "players": {
+  "Füllkrug": {
+   "news": [
+    {
+     "source": "kicker Bundesliga News",
+     "title": "Füllkrug: \"Das war schon immer eine meiner großen Stärken\"",
+     "url": "https://www.kicker.de/fuellkrug-das-war-schon-immer-eine-meiner-grossen-staerken-1284209/artikel#omrss",
+     "date": "2026-12-26",
+     "kind": "neutral",
+     "quote": "Füllkrug: \"Das war schon immer eine meiner großen Stärken\"."
+    }
+   ],
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "mention",
+     "quote": "Natürlich liefert er jetzt keine Rohpunkte oder eine Scorer wie einen Füllkrug oder einen Grüll, kostet dementsprechend aber auch viel weniger und der man sinkt"
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
+     "date": "2026-12-25",
+     "kind": "mention",
+     "quote": "Und ihr habt's gesehen, es ist Füllkrug Aslani geworden."
+    }
+   ]
+  },
   "Raum": {
    "news": [
     {
@@ -543,26 +573,6 @@
      "date": "2026-12-23",
      "kind": "buy",
      "quote": "Luis Diaz wird weiterhin Top Spieler sein, deshalb hier Top 8"
-    }
-   ]
-  },
-  "Füllkrug": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "mention",
-     "quote": "Natürlich liefert er jetzt keine Rohpunkte oder eine Scorer wie einen Füllkrug oder einen Grüll, kostet dementsprechend aber auch viel weniger und der man sinkt"
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
-     "date": "2026-12-25",
-     "kind": "mention",
-     "quote": "Und ihr habt's gesehen, es ist Füllkrug Aslani geworden."
     }
    ]
   },
