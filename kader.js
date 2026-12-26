@@ -290,6 +290,7 @@ const leagueBids = (league, all, now) => (league.bids || []).map((b) => ({ ...b,
 
 // Gebote, die du auf der Seite als gewonnen oder verloren einträgst: results = [{ date, league, name, team, amount, expires_at, seller, won }].
 // Gewonnen: Spieler kommt in den Kader, der Betrag geht vom Konto ab. Verloren: Spieler fällt vom Markt weg, weil ihn ein anderer hat.
+// Verkauft (sold: true): Spieler geht aus dem Kader, der Betrag kommt aufs Konto.
 // Zeigt ein späterer Upload Kader, Markt, Konto oder Gebote, gilt dafür wieder der Upload (seen aus inbox.py). Für die Bietpreise zählt das Ergebnis weiter.
 const stillTold = (league, r, kind) => !(berlinMs(league.seen?.[kind] || "1970-01-01T00:00:00") > Date.parse(r.date));
 function tellResults(market, results) {
@@ -298,6 +299,14 @@ function tellResults(market, results) {
     const lg = leagues[r.league], last = lg?.snapshots.at(-1);
     if (!last) continue;
     const same = (p) => p.name === r.name && (!p.team || !r.team || p.team === r.team), told = (kind) => stillTold(lg, r, kind);
+    if (r.sold) {
+      const gone = last.players.find((p) => p.own && same(p)), now = { ...last };
+      if (told("squad") && !gone && last.players.some((p) => p.own)) continue;  // gehört dir nicht (mehr), z. B. weil der Kauf rückgängig gemacht wurde
+      if (told("squad") && gone) Object.assign(now, { players: last.players.filter((p) => p !== gone), sold: [...(last.sold || []), ...(gone.told ? [] : [r.name])] });
+      if (told("budget") && last.budget != null) Object.assign(now, { budget: last.budget + r.amount, told: true });
+      leagues[r.league] = { ...lg, snapshots: [...lg.snapshots.slice(0, -1), now] };
+      continue;
+    }
     const bought = r.won && told("squad") && last.players.some((p) => p.own) && !last.players.some((p) => p.own && same(p));
     const known = last.players.find((p) => !p.own && same(p)) || lg.snapshots.flatMap((s) => s.players).findLast(same) || { name: r.name, team: r.team, mv: r.amount };
     const pay = r.won && last.budget != null && told("budget");

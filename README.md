@@ -63,9 +63,10 @@ Eigene Tipps und Häkchen bleiben im Browser gespeichert. Auf Geräten mit GitHu
 - Änderungen von zwei Geräten werden zusammengeführt. Bei demselben Häkchen gilt die letzte Änderung.
 - Häkchen für Spieler und Gebote, die nach einem neuen Upload fehlen, verschwinden von selbst.
 
-## Gebot gewonnen oder nicht, ohne neuen Upload (`kader.js`, `tellResults`)
+## Gebot gewonnen oder nicht, Spieler verkauft, ohne neuen Upload (`kader.js`, `tellResults`)
 Bei jedem laufenden oder abgelaufenen Gebot stehen die Knöpfe „Gewonnen“ und „Nicht bekommen“. Für Gebote, die kein Upload gezeigt hat, stehen sie unter „Kaufen“ beim Spieler („Schon geboten? Ergebnis eintragen“).
 - Gewonnen: Der Spieler kommt in den Kader, der Betrag geht vom Konto ab. Nicht bekommen: Der Spieler fällt vom erfassten Markt weg, das Geld ist wieder frei. Beides lässt sich rückgängig machen.
+- Verkauft: Unter „Verkaufen oder halten“ steht bei jedem Spieler „Schon verkauft? Eintragen“. Er geht aus dem Kader, der Betrag (vorgeschlagen ist der Marktwert) kommt aufs Konto.
 - Das gilt bis zum nächsten Upload. Zeigt er Kader, Markt, Konto oder Gebote, zählt dafür wieder der Upload (`seen` pro Liga in `data/market.json`, geschrieben von `inbox.py`).
 - Die Bietpreise lernen dauerhaft aus den eingetragenen Ergebnissen.
 - Die Ergebnisse liegen wie Tipps und Häkchen nur im Browser und im privaten Repo. Spieltag-Alarm und Trefferquote laufen in der Cloud und kennen nur die Uploads.

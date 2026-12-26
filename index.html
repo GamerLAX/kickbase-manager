@@ -214,7 +214,7 @@ const eur = (v) => sign(v) + Math.abs(Math.round(v)).toLocaleString("de-DE") + "
 const de = (d) => new Date(d).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "Europe/Berlin" });
 const loadTips = () => JSON.parse(localStorage.getItem("kb_tips") || "[]");
 const saveTips = (t) => { localStorage.setItem("kb_tips", JSON.stringify(t)); statuses = null; syncSoon(); };
-let raw = { leagues: {}, pending: [] }, market = raw, signals = {};  // raw = letzter Upload, market = dazu deine eingetragenen Gebote
+let raw = { leagues: {}, pending: [] }, market = raw, signals = {};  // raw = letzter Upload, market = dazu deine eingetragenen Gebote und Verkäufe
 const loadResults = () => JSON.parse(localStorage.getItem("kb_results") || "[]");
 const useResults = () => { market = tellResults(raw, loadResults()); statuses = null; };
 const saveResults = (rs) => { localStorage.setItem("kb_results", JSON.stringify(rs)); useResults(); };  // abgeglichen wird über saveChoice in act()
@@ -320,6 +320,19 @@ function buyItem(p, league, money, room) {
     ${reasons(p, key)}
     <details data-d="${esc(`res|${key}`)}"><summary>Schon geboten? Ergebnis eintragen</summary>${resultButtons(p.name, p.team)}</details>` });
 }
+// Was du seit dem letzten Upload selbst eingetragen hast, mit „Rückgängig“
+function toldHtml(league, sold) {
+  const rs = loadResults().filter((r) => r.league === league && !!r.sold === sold && (r.won || sold ? ["squad", "budget"] : ["market"]).some((k) => stillTold(market.leagues[league] || {}, r, k)));
+  return rs.length ? `<h3>Von dir eingetragen</h3>${rs.map((r) => `<div class="tip"><span><b>${esc(r.name)}</b> ${sold ? "verkauft für" : r.won ? "gewonnen für" : "nicht bekommen mit"} ${eur(r.amount)}</span>
+      <button class="link" data-key="${esc(`undo|${r.date}`)}" data-undo="${esc(r.date)}" aria-label="Eintrag zu ${esc(r.name)} rückgängig machen">Rückgängig</button></div>`).join("")}
+      <p class="meta">Das gilt bis zu deinem nächsten Upload.${rs.some((r) => r.won) ? " Hast du für einen Neuen jemanden verkauft, trag das unter „Verkaufen oder halten“ ein, damit Konto und Plätze stimmen." : ""}</p>` : "";
+}
+function askEuro(question, amount) {
+  for (let ask = question; ; ask = "Bitte den ganzen Betrag eingeben, zum Beispiel 12.500.000.") {
+    const text = prompt(`${ask}\nBetrag in Euro:`, amount.toLocaleString("de-DE")), v = text && parseEuro(text);
+    if (text == null || v) return v;  // null = abgebrochen
+  }
+}
 function squadItem(p, league) {
   const key = keyOf("sell", league, p);
   return item({ key, name: p.name, sub: posTeam(p) + (p.bigboy ? ", Bigboy" : ""), amount: eur(p.mv), more: `
@@ -329,7 +342,8 @@ function squadItem(p, league) {
     ${p.bigboy ? "<div>Behalten: Bigboys punkten fast immer.</div>" : ""}
     ${topReasons(p) ? `<div class="meta">${topReasons(p)}</div>` : ""}
     ${p.needed ? '<div class="neg">Erst verkaufen, wenn Ersatz da ist. Sonst fehlt dir ein Startelf-Spieler.</div>' : ""}
-    ${reasons(p, key)}` });
+    ${reasons(p, key)}
+    <button class="link" data-key="${esc(`sold|${key}`)}" data-sold="${esc(playerKey(p))}" aria-label="${esc(p.name)} schon verkauft, eintragen">Schon verkauft? Eintragen</button>` });
 }
 
 function profitText(squad) {
@@ -527,7 +541,6 @@ function renderSwaps(swaps, off, league, roomAfter) {
 }
 
 function renderBids(name, bids, players, now) {
-  const told = loadResults().filter((r) => r.league === name && (r.won ? ["squad", "budget"] : ["market"]).some((k) => stillTold(market.leagues[name] || {}, r, k)));
   const mv = Object.fromEntries(players.map((p) => [p.name, p]));
   const history = mvHistory(market.leagues), tried = learnPremium(bidResults(market.leagues[name] || { snapshots: [] }, history, clubsByName(history)));
   $("bids").innerHTML = (bids.length ? `<p class="meta">Angehakt heißt: Du gewinnst das Gebot. Abgehakt heißt: Du ziehst es zurück.</p>
@@ -538,9 +551,7 @@ function renderBids(name, bids, players, now) {
          ${resultButtons(b.name, b.player?.team)}` }); }).join("")}
     <p class="meta">Abgelaufene Gebote zählen nicht mehr. Trag ein, ob du den Spieler bekommen hast, oder lade neu hoch.</p>`
     : "<p>Keine laufenden Gebote erfasst. Zeig in der Aufnahme den Reiter „Gebote“, dann erscheinen sie hier. Oder trag das Ergebnis unten beim Spieler unter „Kaufen“ ein.</p>")
-    + (told.length ? `<h3>Von dir eingetragen</h3>${told.map((r) => `<div class="tip"><span><b>${esc(r.name)}</b> ${r.won ? "gewonnen für" : "nicht bekommen mit"} ${eur(r.amount)}</span>
-      <button class="link" data-key="${esc(`undo|${r.date}`)}" data-undo="${esc(r.date)}" aria-label="Ergebnis zu ${esc(r.name)} rückgängig machen">Rückgängig</button></div>`).join("")}
-      <p class="meta">Das gilt bis zu deinem nächsten Upload.${told.some((r) => r.won) ? " Hast du für einen Neuen jemanden verkauft, hake ihn unter „Verkaufen oder halten“ an, damit Konto und Plätze stimmen." : ""}</p>` : "")
+    + toldHtml(name, false)
     + (tried.n ? `<p class="meta">Bisher hast du hier ${tried.won} von ${tried.n} Geboten bei Kickbase gewonnen (ohne Bigboys). ${tried.from != null
       ? `Ab etwa ${pct(tried.from).replace("+", "")} über dem Marktwert hat es meistens geklappt. Die Bietpreise gehen deshalb nicht darunter.` : tried.n < LEARN_MIN ? `Ab ${LEARN_MIN} Ergebnissen lernen die Bietpreise daraus.` : ""}</p>` : "");
 }
@@ -555,7 +566,7 @@ function renderCalc(last, own, bids, buys, sells, preview, league) {
   const plan = sellPlan(left, preview.money, 0, [...bids.filter((b) => b.player).map((b) => b.player), ...buys]);
   const inStart = new Set(preview.lineup.start);
   const line = (label, v) => `<tr><td>${label}</td><td class="num">${eur(v)}</td></tr>`;
-  let out = `<table>${line(`Kontostand am ${de(last.date)}${last.told ? ", gewonnene Gebote abgezogen" : ""}`, last.budget)}
+  let out = `<table>${line(`Kontostand am ${de(last.date)}${last.told ? ", mit deinen Einträgen" : ""}`, last.budget)}
     ${line(`Gebote (${bids.length})`, -sum(bids, (b) => b.amount))}
     ${buys.length ? line(`Ausgewählte Käufe (${buys.length})`, -sum(buys, (p) => p.bid.amount)) : ""}
     ${sells.length ? line(`Ausgewählte Verkäufe (${sells.length})`, sum(sells, (p) => p.mv)) : ""}
@@ -652,7 +663,7 @@ function render() {
     + (ranked.length ? buyRows : "<p>Kein passender Spieler auf dem erfassten Transfermarkt. Lade eine neue Aufnahme hoch.</p>");
   const recOf = (p) => leaving.has(playerKey(p)) ? "Plan" : p.rec;
   const group = (rec, title) => { const ps = squad.filter((p) => recOf(p) === rec); return ps.length ? `<h3>${title} (${ps.length})</h3>${ps.map((p) => squadItem(p, name)).join("")}` : ""; };
-  $("squad").innerHTML = squad.length ? `<p class="meta">Angehakt heißt: Du verkaufst den Spieler zum Marktwert an Kickbase.</p>${profitText(squad)}${group("Plan", "Laut Plan bis zum Spieltag verkaufen")}${group("Verkaufen", "Verkaufen empfohlen")}${group("Halten", "Halten")}` : "<p>Kader noch nicht erfasst.</p>";
+  $("squad").innerHTML = squad.length ? `<p class="meta">Angehakt heißt: Du verkaufst den Spieler zum Marktwert an Kickbase. Hast du ihn schon verkauft, trag es bei ihm ein.</p>${toldHtml(name, true)}${profitText(squad)}${group("Plan", "Laut Plan bis zum Spieltag verkaufen")}${group("Verkaufen", "Verkaufen empfohlen")}${group("Halten", "Halten")}` : "<p>Kader noch nicht erfasst.</p>";
   $("names").innerHTML = players.map((p) => `<option value="${esc(p.name)}">`).join("");
   $("tips").innerHTML = loadTips().map((t, i) =>
     `<div class="tip"><span><b>${esc(t.name)}</b> ${t.kind === "buy" ? "kaufen" : "verkaufen"}, ${esc(t.source)}, ${de(t.date)}</span>
@@ -685,21 +696,23 @@ document.querySelector(".work").addEventListener("click", (e) => {
   const b = e.target.closest("button"), league = currentLeague();
   if (!b) return;
   if (b.dataset.view) { view = b.dataset.view; render(); $(b.id).focus({ preventScroll: true }); }
-  if (b.dataset.undo) act("Ergebnis rückgängig gemacht", () => saveResults(loadResults().filter((r) => r.date !== b.dataset.undo)), b);
+  if (b.dataset.undo) act("Eintrag rückgängig gemacht", () => saveResults(loadResults().filter((r) => r.date !== b.dataset.undo)), b);
   if ("won" in b.dataset) {
     const { name, team } = b.dataset, won = !!b.dataset.won, lg = market.leagues[league], bid = lg.bids.find((x) => x.name === name);
     const p = scorePlayers(lg, signals, loadTips(), Date.now(), market.leagues).find((x) => !x.own && x.name === name && (x.team || "") === team);
-    let amount = bid?.amount ?? p.bid.amount, ask = `Wie viel hast du für ${name} geboten?`;
-    for (;;) {
-      const text = prompt(`${ask}\nBetrag in Euro:`, amount.toLocaleString("de-DE"));
-      if (text == null) return;  // abgebrochen
-      const v = parseEuro(text);
-      if (v) { amount = v; break; }
-      ask = "Bitte den ganzen Betrag eingeben, zum Beispiel 12.500.000.";
-    }
+    const amount = askEuro(`Wie viel hast du für ${name} geboten?`, bid?.amount ?? p.bid.amount);
+    if (!amount) return;
     act(`${name} ${won ? "gewonnen" : "nicht bekommen"}`, () => {
       saveResults([...loadResults(), { date: new Date().toISOString(), league, name, team: team || undefined, amount, expires_at: bid?.expires_at, seller: p?.seller, won }]);
       for (const k of ["bid", "buy"]) for (const t of ["", team]) choice.delete(keyOf(k, league, { name, team: t }));
+    }, b);
+  }
+  if (b.dataset.sold) {
+    const p = scorePlayers(market.leagues[league], signals, loadTips(), Date.now(), market.leagues).find((x) => x.own && playerKey(x) === b.dataset.sold);
+    const amount = askEuro(`Für wie viel hast du ${p.name} verkauft?`, p.mv);
+    if (amount) act(`${p.name} verkauft`, () => {
+      saveResults([...loadResults(), { date: new Date().toISOString(), league, name: p.name, team: p.team, amount, sold: true }]);
+      choice.delete(keyOf("sell", league, p));
     }, b);
   }
   if (b.id === "reset") act("Auswahl zurückgesetzt", () => clearChoice(league), b);
@@ -815,7 +828,7 @@ function syncSoon() { clearTimeout(syncTimer); syncTimer = setTimeout(sync, 2000
 function sync() { return syncing ? syncing.then(sync) : (syncing = syncNow().finally(() => { syncing = null; })); }
 async function syncNow() {
   const say = (t) => { $("syncState").textContent = t; };
-  if (!localStorage.getItem("kb_gh_token")) return say("Tipps, Häkchen und eingetragene Gebote sind nur auf diesem Gerät gespeichert. Mit dem Schlüssel (unter „Markt und Kader hochladen“) gelten sie auf allen deinen Geräten.");
+  if (!localStorage.getItem("kb_gh_token")) return say("Tipps, Häkchen und Einträge sind nur auf diesem Gerät gespeichert. Mit dem Schlüssel (unter „Markt und Kader hochladen“) gelten sie auf allen deinen Geräten.");
   try {
     for (let attempt = 1; ; attempt++) {  // speichert ein anderes Gerät gleichzeitig: neu lesen
       const f = await gh(`${SETTINGS}?ref=${SETTINGS_BRANCH}`), remote = JSON.parse(fromB64(f.content));
@@ -827,9 +840,9 @@ async function syncNow() {
       localStorage.setItem("kb_synced", JSON.stringify(merged));
       if (!sameState(later, localState())) { useState(later); render(); }
       if (!sameState(later, merged)) syncSoon();
-      return say(`Tipps, Häkchen und eingetragene Gebote gelten auf allen Geräten mit deinem Schlüssel. Zuletzt abgeglichen um ${berlinTime(Date.now()).slice(11, 16)} Uhr.`);
+      return say(`Tipps, Häkchen und Einträge gelten auf allen Geräten mit deinem Schlüssel. Zuletzt abgeglichen um ${berlinTime(Date.now()).slice(11, 16)} Uhr.`);
     }
-  } catch (e) { say(`Tipps, Häkchen und eingetragene Gebote sind auf diesem Gerät gespeichert, der Abgleich hat nicht geklappt: ${e.message}`); }
+  } catch (e) { say(`Tipps, Häkchen und Einträge sind auf diesem Gerät gespeichert, der Abgleich hat nicht geklappt: ${e.message}`); }
 }
 // Häkchen für Spieler und Gebote, die es nach einem neuen Upload nicht mehr gibt, fallen weg
 function dropOldChoices() {

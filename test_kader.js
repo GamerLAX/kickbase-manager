@@ -230,6 +230,16 @@ assert.deepStrictEqual(matchdayPlan([...small, ...bench], [], [], 9e6, 5).best.t
   const none = L(); delete none.leagues.A.snapshots[0].budget;
   assert.strictEqual(tellResults(none, [res(true)]).leagues.A.snapshots[0].budget, undefined);
   assert.deepStrictEqual(tellResults(L(), [res(true, { league: "Weg" })]), L());
+  // Verkauft: Spieler geht, Geld kommt. Ein früher gewonnenes Gebot auf ihn bleibt gewonnen
+  const sale = (x) => ({ date: "2026-12-26T11:30:00.000Z", league: "A", name: "Alt", amount: 8.1e6, sold: true, ...x });
+  const sold = run(sale());
+  assert.deepStrictEqual(pick(sold), [[], ["Neu", "Rest"], 18.1e6, ["Neu", "Rest"]]);
+  sold.league.bid_log = [{ name: "Alt", date: "2026-12-23", amount: 7e6, expires_at: "2026-12-25T10:00:00" }];
+  assert.strictEqual(results(sold)[0][1], true);
+  assert.deepStrictEqual(pick(run(sale(), at("2026-12-26T12:31:00"))), [["Alt"], ["Neu", "Rest"], 10e6, ["Neu", "Rest"]]);  // späterer Upload zählt
+  assert.deepStrictEqual(pick(run(sale({ name: "Neu" }))), pick(run(res(true, { league: "Weg" }))));                        // gehört dir nicht: nichts passiert
+  const both = tellResults(L(), [res(true), sale(), sale({ name: "Neu", amount: 4e6, date: "2026-12-26T11:40:00.000Z" })]).leagues.A;  // gekauft und wieder verkauft
+  assert.deepStrictEqual([both.snapshots[0].players.map((p) => p.name), both.snapshots[0].budget, both.snapshots[0].sold], [["Rest"], 16.6e6, ["Alt"]]);
   assert.deepStrictEqual(["12.500.000", "12500000 €", "504.470,00", "12,5", "12,5 Mio", "", "abc", "-5.000.000"].map(parseEuro), [125e5, 125e5, 504470, null, null, null, null, null]);
 }
 
