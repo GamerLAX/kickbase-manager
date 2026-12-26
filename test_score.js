@@ -63,6 +63,14 @@ assert.deepStrictEqual(labels, ["MW +10,0 % (2 T)", "", "MW +2,0 % (1 T)", "MW s
 assert.deepStrictEqual([t[3], t[1], t[4]].map((p) => p.bid.pct.toFixed(1)), ["8.5", "1.0", "0.0"]);  // steigt, unbekannt, fällt
 assert.ok(t[3].bid.why.includes("geschätzt"));
 assert.ok(!t.some((p) => p.own));                                        // aus der anderen Liga kommt nur der Verlauf, kein Spieler
+// Verein eines Marktspielers: nur bei genau einem bekannten Verein und passendem Marktwert ergänzen
+{
+  const known = { snapshots: [{ date: "2026-12-20", players: [{ name: "Ein", team: "FCB", mv: 1e6 }, { name: "Zwei", team: "SGE", mv: 1e6 }, { name: "Zwei", team: "SCP", mv: 1e6 }, { name: "Vetter", team: "KOE", mv: 9e6 }] }] };
+  const here = { snapshots: [{ date: "2026-12-21", players: ["Ein", "Zwei", "Vetter", "Neu"].map((name) => ({ name, mv: 1.1e6 })) }] };
+  const got = scorePlayers(here, {}, [], Date.parse("2026-12-21"), { here, known });
+  assert.deepStrictEqual(got.map((p) => p.team), ["FCB", undefined, undefined, undefined]);
+  assert.deepStrictEqual(got.map((p) => p.signals.length), [1, 0, 0, 0]);  // nur beim sicheren zählt auch der Verlauf
+}
 // BIGBOYS: beliebt (Marktwert) UND punktstark (Ø), genannte Namen immer; deutlich höherer Aufschlag
 const { isBigboy } = require("./score.js");
 const big = (mv, avg, name = "X") => isBigboy({ name, mv: mv * 1e6, avg });

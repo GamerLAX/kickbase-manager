@@ -21,6 +21,11 @@ assert.strictEqual(ex.A1.exp, 40);                 // News: Ausfall halbiert
 assert.strictEqual(ex.X.pos, "ANG");               // ST wird zu ANG
 assert.ok(ex.X.why[0].startsWith("Ø geschätzt"));  // ohne Ø aus Marktwert geschätzt
 
+// Nächster Gegner zählt mit, ohne Verein bleibt er neutral
+const vs = expectedPoints([P("H", "MF", 100, 5, { team: "L" }), P("O", "MF", 100, 5)], { fixtures: { L: [{ opp: "X", home: false, ease: 0.9 }, { opp: "Y", home: true, ease: 1.2 }] } });
+assert.deepStrictEqual(vs.map((p) => p.exp), [90, 100]);
+assert.ok(vs[0].why.includes("gegen X (A) ×0,9") && !vs[1].game);
+
 // Aufstellung: 3 starke ANG, 2 starke MF -> 4-3-3 bzw. 3-4-3 schlägt Formationen mit 4 MF
 const pts = expectedPoints(squad);
 const lu = bestLineup(pts);
@@ -80,7 +85,7 @@ assert.ok(safe.lineup.gaps === 0 && !safe.sells.some((p) => p.name === "T") && s
 const M = (name, pos, avg, mv, extra = {}) => ({ name, pos, avg, mv: mv * 1e6, score: 0, signals: [], start: "sicher",
   bid: { amount: mv * 1e6 }, ...extra });
 const mine = squad.map((p) => ({ ...p, score: 0, signals: [] }));
-const g = (ease) => [{ md: 15, opp: "X", home: true, ease }];
+const g = (ease) => [{ md: 15, opp: "X", home: true, ease: 1 }, { md: 16, opp: "Y", home: true, ease }];
 const sig = { phase: { next_matchday: 15 }, fixtures: { L: g(1.15), S: g(0.85) } };
 const names = (ps) => ps.map((p) => p.name);
 const pick = (market, free = 100e6, bids = []) => buyPicks([...mine, ...market], { bids }, sig, free, Date.parse("2026-12-22"));

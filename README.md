@@ -61,7 +61,7 @@ Jede Liga zeigt immer die 5 sinnvollsten Spieler ihres erfassten Transfermarkts.
 - Markt-Score: Marktwerttrend, Status, News, Creator, eigene Tipps
 - Startelf: 0,3 Punkte je erwartetem Punkt, um den der Spieler deine beste Elf verstärkt, höchstens 30
 - Preis-Leistung: erwartete Punkte gegen das Übliche für diesen Marktwert, ±20
-- Gegner: Stärke der nächsten 3 Gegner (deren Punkte pro Spiel) und Heimvorteil, ±15
+- Gegner: Stärke der übernächsten 2 Gegner (deren Punkte pro Spiel) und Heimvorteil, ±15. Der nächste steckt schon in den erwarteten Punkten
 - Mitmanager: Abzug in Höhe des Overpays in Prozent, höchstens −20, weil Kickbase beim Verkauf nur den Marktwert zahlt
 - −10, wenn das Gebot über deinem freien Geld liegt (Kontostand − Gebote)
 
@@ -95,7 +95,8 @@ wird die Höhe geschätzt: mittlerer Anstieg der 5 ähnlich teuersten Spieler, d
 Die Prozentsätze sind geschätzt, nicht aus gewonnenen und verlorenen Geboten gelernt.
 
 ## Aufstellung und Budget-Rechner (`kader.js`)
-- **Erwartete Punkte** = Ø-Punkte × Status × Startelf-Chance × News.
+- **Erwartete Punkte** = Ø-Punkte × Status × Startelf-Chance × News × nächster Gegner (0,8 bis 1,2, aus dessen Punkten pro Spiel und Heimvorteil).
+- **Verein von Marktspielern:** Kickbase zeigt ihn auf dem Transfermarkt nicht. Er wird aus deinen anderen Ständen ergänzt, wenn der Name nur bei einem Verein vorkommt und der Marktwert passt (`teamOf` in `score.js`). Sonst bleibt der Gegner neutral.
 - **Aufstellung:** Aus 3-4-3, 3-5-2, 4-2-4, 4-3-3, 4-4-2, 4-5-1, 5-3-2 und 5-4-1 gewinnt die Formation mit den meisten erwarteten Punkten.
 - **Budget-Rechner:**
   - Saldo = Kontostand − angehakte Gebote.

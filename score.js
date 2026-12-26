@@ -73,15 +73,33 @@ function bidPrice(p, daily, buyTips, estimated = false) {
 
 // Marktwerte sind in allen Ligen gleich. Deshalb darf der Verlauf eines Spielers (nur Marktwerte, sonst nichts) aus allen
 // eigenen Ligen kommen: {"Name|Verein": {Datum: Marktwert}}. "Seit gestern" liefert den Vortag gleich mit.
+// Der Transfermarkt zeigt keinen Verein, diese Stände kommen im zweiten Durchgang dazu (siehe teamOf).
 function mvHistory(leagues) {
-  const h = {};
-  for (const lg of Object.values(leagues)) for (const s of lg.snapshots) for (const p of s.players) {
-    if (!p.team) continue;
-    const days = (h[`${p.name}|${p.team}`] ??= {});
-    days[s.date] ??= p.mv;
-    if (p.delta != null) days[new Date(Date.parse(s.date) - DAY).toISOString().slice(0, 10)] ??= p.mv - p.delta;
-  }
+  const h = {}, seen = Object.values(leagues).flatMap((lg) => lg.snapshots.flatMap((s) => s.players.map((p) => ({ p, date: s.date }))));
+  const add = (p, team, date) => {
+    const days = (h[`${p.name}|${team}`] ??= {});
+    days[date] ??= p.mv;
+    if (p.delta != null) days[new Date(Date.parse(date) - DAY).toISOString().slice(0, 10)] ??= p.mv - p.delta;
+  };
+  for (const { p, date } of seen) if (p.team) add(p, p.team, date);
+  const clubs = clubsByName(h);
+  for (const { p, date } of seen) if (!p.team) { const team = teamOf(h, clubs, p, date); if (team) add(p, team, date); }
   return h;
+}
+const clubsByName = (h) => {
+  const out = new Map();
+  for (const k of Object.keys(h)) { const [name, team] = k.split("|"); out.set(name, [...(out.get(name) || []), team]); }
+  return out;
+};
+// Verein eines Marktspielers: nur wenn der Name bei genau einem Verein bekannt ist und der Marktwert zum nächstgelegenen
+// Stand passt. Sonst könnte es ein Namensvetter sein (Götze/SGE und Götze/SCP), dann bleibt der Verein unbekannt.
+function teamOf(h, clubs, p, date) {
+  if (p.team) return p.team;
+  const teams = clubs.get(p.name) || [];
+  if (teams.length !== 1) return undefined;
+  const days = h[`${p.name}|${teams[0]}`], away = (d) => Math.abs(Date.parse(d) - Date.parse(date));
+  const near = days[Object.keys(days).sort((a, b) => away(a) - away(b))[0]];
+  return Math.max(p.mv / near, near / p.mv) <= 1.5 ? teams[0] : undefined;
 }
 
 // % pro Tag bis zum Datum date: gegen den jüngsten Stand, der mindestens 3 Tage alt ist, sonst gegen den ältesten
@@ -109,11 +127,12 @@ function scorePlayers(market, signals, tips, now = Date.now(), leagues = { marke
   // Vergleichsstand: der jüngste Snapshot, der mindestens 3 Tage älter ist, sonst der älteste
   const base = [...snaps].reverse().find((s) => lastT - Date.parse(s.date) >= 3 * DAY) || snaps[0];
   const phase = phaseSignal(signals.phase);
-  const history = mvHistory(leagues);
+  const history = mvHistory(leagues), clubs = clubsByName(history);
   const winter = signals.phase?.type === "pause" && signals.phase.pause === "winterpause";
   const freshTips = tips.filter((t) => now - Date.parse(t.date) <= 7 * DAY);
 
-  return last.players.map((p) => {
+  return last.players.map((q) => {
+    const team = teamOf(history, clubs, q, last.date), p = team ? { ...q, team } : q;
     const sig = [];
     let daily = null, estimated = false; // Marktwerttrend in % pro Tag, null = unbekannt
     const other = changeUntil(history[`${p.name}|${p.team}`], last.date);

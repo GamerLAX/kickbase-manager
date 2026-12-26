@@ -65,6 +65,7 @@
   .tag { position:absolute; left:50%; bottom:-9px; transform:translateX(-50%); background:#1f55c4; color:#fff; font:600 11px/1.4 var(--num); padding:0 6px; border-radius:3px; }
   .st { position:absolute; right:-6px; top:-4px; width:18px; height:18px; border-radius:50%; background:#f2c230; color:#1c2a22; font:700 12px/18px var(--num); text-align:center; }
   .nm { font:600 14px/1.25 var(--num); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .vs { opacity:.8; white-space:nowrap; }
   .pitch .pl { color:#fff; }
   .pl.in .av { animation:come-in .9s ease-out; }
   @keyframes come-in { from { box-shadow:0 0 0 16px #ffffff80; } }
@@ -251,7 +252,7 @@ function buyItem(p, league, money) {
   return item({ key, name: p.name, sub: posTeam(p) + (p.bigboy ? ", Bigboy" : ""), amount: `${eur(p.bid.amount)}`, more: `
     <div class="row2 meta"><span>${dec(p.exp)} erwartete Punkte</span><span>Marktwert ${mio(p.mv)}, ${pct(p.bid.pct)}</span></div>
     <div class="meta">${{ manager: "<b>Angebot von einem Mitmanager</b>", kickbase: "Angebot von Kickbase" }[p.seller] || "Anbieter noch nicht erfasst"}${p.price ? `, Preis ${mio(p.price)}` : ""}${
-      p.next.length ? `. Nächste Gegner: ${esc(p.next.map((g) => `${g.opp} (${g.home ? "H" : "A"})`).join(", "))}` : ""}</div>
+      p.next.length ? `. Nächste Gegner: ${esc(p.next.map(gameText).join(", "))}` : ""}</div>
     ${topReasons(p) ? `<div>${topReasons(p)}</div>` : ""}
     ${money >= 0 && money != null && !isOn(key) && p.bid.amount > money ? '<div class="neg">Mehr als dein freies Geld</div>' : ""}
     ${reasons(p, key)}` });
@@ -334,7 +335,7 @@ function renderLineup(preview, origin, sold, league) {
     ${Object.keys(faces).length || !localStorage.getItem("kb_gh_token") ? "" : '<p class="meta">Noch keine Gesichter: sie kommen mit den nächsten ausgewerteten Aufnahmen.</p>'}
     <details data-d="why-lineup"><summary>So kommen die Punkte zustande</summary>
       <table>${head("Startelf")}${byPos(lu.start).map(row).join("")}${lu.bench.length ? head("Bank") + byPos(lu.bench).map(row).join("") : ""}</table>
-      <p class="meta">Erwartete Punkte = Ø-Punkte × Status × Startelf-Chance × News. Aus den Formationen 3-4-3, 3-5-2, 4-2-4, 4-3-3,
+      <p class="meta">Erwartete Punkte = Ø-Punkte × Status × Startelf-Chance × News × nächster Gegner (H = Heimspiel, A = auswärts; schwacher Gegner bis ×1,2, starker bis ×0,8). Aus den Formationen 3-4-3, 3-5-2, 4-2-4, 4-3-3,
         4-4-2, 4-5-1, 5-3-2 und 5-4-1 gewinnt die mit den meisten einsatzfähigen Spielern, dann die mit den meisten erwarteten Punkten.</p></details>`;
 }
 
@@ -356,7 +357,7 @@ function token(p, origin, fresh) {
   const av = img && img.startsWith("data:image/jpeg;base64,") ? `<img src="${img}" alt="">` : esc(initials(p.name));
   const warn = p.status && p.status !== "fit" ? `<span class="st" title="${esc(p.status)}">!</span>` : "";
   return `<div class="pl ${origin ? "new" : ""} ${isReady(p) ? "" : "idle"} ${fresh ? "in" : ""}" title="${esc(p.why.join(", "))}"><div class="av">${av}${warn}${origin ? `<span class="tag">${origin}</span>` : ""}</div>
-    <div class="nm">${esc(p.name)}</div>${dec(p.exp)} P</div>`;
+    <div class="nm">${esc(p.name)}</div>${dec(p.exp)} P${p.game ? `<div class="vs">${esc(gameText(p.game))}</div>` : ""}</div>`;
 }
 async function loadFaces() {
   const t = localStorage.getItem("kb_gh_token");

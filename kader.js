@@ -16,6 +16,7 @@ const berlinMs = (iso) => {  // "2026-12-23T18:08:48" ohne Zeitzone ist deutsche
   const utc = Date.parse(iso + "Z");
   return utc - (Date.parse(berlinTime(utc) + "Z") - utc);
 };
+const gameText = (g) => `${g.opp} (${g.home ? "H" : "A"})`;
 const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b);
   return s.length ? (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2 : null;
@@ -24,7 +25,7 @@ const median = (xs) => {
 // Übliche Ø-Punkte je Wurzel-Million. Wurzel statt linear: 50 Mio bringen nicht zehnmal so viele Punkte wie 5 Mio.
 const pointsPerRoot = (ps) => median(ps.filter((p) => p.avg > 0 && p.mv).map((p) => p.avg / Math.sqrt(p.mv / 1e6)));
 
-// Erwartete Punkte = Ø-Punkte × Status × Startelf-Chance × News. Jeder Faktor landet als Begründung in "why".
+// Erwartete Punkte = Ø-Punkte × Status × Startelf-Chance × News × nächster Gegner. Jeder Faktor landet als Begründung in "why".
 function expectedPoints(squad, signals = {}) {
   // ohne Ø-Punkte: aus dem Marktwert schätzen, im Verhältnis der Spieler, deren Ø bekannt ist
   const ratio = pointsPerRoot(squad);
@@ -43,7 +44,9 @@ function expectedPoints(squad, signals = {}) {
     }
     const news = ((signals.players || {})[p.name] || {}).news || [];
     if (st === "fit" && news.some((n) => n.kind === "injury")) { f *= 0.5; why.push("News: Ausfall ×0,5"); }
-    return { ...p, pos: p.pos === "ST" ? "ANG" : p.pos, exp: r1(base * f), why };
+    const game = signals.fixtures?.[p.team]?.[0];  // ohne bekannten Verein bleibt der Gegner neutral
+    if (game) { f *= game.ease; why.push(`gegen ${gameText(game)} ×${dec(game.ease)}`); }
+    return { ...p, pos: p.pos === "ST" ? "ANG" : p.pos, exp: r1(base * f), why, game };
   });
 }
 
@@ -241,10 +244,11 @@ function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
     extra.push({ label: `Preis-Leistung ${exp >= normal ? "gut" : "schwach"}`, pts: limit((exp - normal) * 0.3, 20),
       why: `${dec(exp)} erwartete Punkte, für diesen Marktwert üblich sind ${dec(normal)}.` });
     const next = signals.fixtures?.[p.team] || [];
-    if (next.length) {
-      const ease = next.reduce((a, g) => a + g.ease, 0) / next.length;
+    const later = next.slice(1);  // das erste Spiel steckt schon in den erwarteten Punkten
+    if (later.length) {
+      const ease = later.reduce((a, g) => a + g.ease, 0) / later.length;
       extra.push({ label: `Gegner ${ease >= 1.02 ? "leicht" : ease <= 0.98 ? "schwer" : "mittel"}`, pts: limit((ease - 1) * 100, 15),
-        why: `Nächste Spiele: ${next.map((g) => `${g.opp} (${g.home ? "heim" : "auswärts"})`).join(", ")}.` });
+        why: `Übernächste Spiele: ${later.map((g) => `${g.opp} (${g.home ? "heim" : "auswärts"})`).join(", ")}.` });
     }
     if (p.bigboy) extra.push({ label: "BIGBOY", pts: 15, why: "Sehr beliebt und sehr punktstark. Solche Spieler kommen selten auf den Markt, deshalb bewusst deutlich über Wert bieten." });
     // Der Overpay an einen Mitmanager ist beim Weiterverkauf an Kickbase verloren und kostet deshalb Score
