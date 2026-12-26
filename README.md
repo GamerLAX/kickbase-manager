@@ -9,6 +9,7 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt unter „Begrün
 | News, Ausfälle, Startelf | RSS von kicker und Sportschau (`config.json`) | Alle 30 Minuten |
 | YouTube-Creator | RSS der Kanäle in `config.json` → `youtube`, jedes Video einmal in `data/creator_videos.json` | Alle 30 Minuten |
 | Untertitel der Creator-Videos | `transcripts.py` auf deinem PC (YouTube blockiert GitHub), einmal pro Video in `data/transcripts.json` | nur mit der PC-Aufgabe; pausiert, solange die Cloud auswertet |
+| Geprüfte Kauf- und Verkaufstipps der Creator | Claude liest die Untertitel und trägt echte Tipps mit wörtlichem Zitat in `data/checked_tips.json` ein. Alles andere zählt nur als „erwähnt“ | auf Anfrage; Tipps gelten 7 Tage ab Video |
 | Spielergesichter | aus deinen Aufnahmen ausgeschnitten, nur im privaten Repo (`faces.json`) | mit jeder Auswertung |
 | TikTok und andere Tipps | Eingabefeld auf der Seite (nur im Browser gespeichert) | Sofort |
 

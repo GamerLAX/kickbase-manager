@@ -3,7 +3,7 @@ on:
   schedule:
     - cron: "*/30 * * * *"   # GitHub startet geplante Läufe teils mit Verspätung
   push:
-    paths: [data/transcripts.json]   # neue Untertitel vom PC sofort einrechnen
+    paths: [data/transcripts.json, data/checked_tips.json]   # neue Untertitel und geprüfte Tipps sofort einrechnen
   workflow_dispatch:
 permissions:
   contents: write

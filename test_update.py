@@ -1,7 +1,7 @@
 """Selbsttest für update.py: python test_update.py"""
 from datetime import datetime, timedelta, timezone
 
-from update import CREATOR_RULES, NEWS_RULES, match_items, name_patterns, phase
+from update import NEWS_RULES, add_checked, match_items, name_patterns, phase
 
 T = lambda s: datetime.fromisoformat(s).replace(tzinfo=timezone.utc)
 # Spieltage: 14 am 18.12., Winterpause, 15 am 08.01., 16 am 15.01., LSP, 17 am 05.02.
@@ -23,8 +23,8 @@ hits = match_items([item("Kane trifft doppelt. Musiala fällt mit Muskelfaserris
 assert hits["Jamal Musiala"][0]["kind"] == "injury", hits
 assert hits["Harry Kane"][0]["kind"] == "neutral", hits  # Verletzung im anderen Satz zählt nicht
 assert "Thomas Müller" not in match_items([item("Müller verletzt")], pats, NEWS_RULES, "neutral")  # Nachname doppelt
-hits = match_items([item("Musiala jetzt verkaufen!"), item("Kane: Kauftipp der Woche")], pats, CREATOR_RULES, "mention")
-assert hits["Jamal Musiala"][0]["kind"] == "sell" and hits["Harry Kane"][0]["kind"] == "buy", hits
+hits = match_items([item("Musiala jetzt verkaufen!"), item("Kane: Kauftipp der Woche")], pats, [], "mention")
+assert hits["Jamal Musiala"][0]["kind"] == hits["Harry Kane"][0]["kind"] == "mention", hits  # ungeprüft ist nie ein Tipp
 # Gegner: schwacher Gegner zu Hause ist leicht, starker auswärts schwer; gespielte Spiele zählen nur für die Stärke
 from update import fixtures
 def game(md, day, h, a, res=None):
@@ -48,31 +48,33 @@ assert update_store(store, [vid("a", 1), vid("c", 0)], now) == ["c"]        # a 
 assert store["a"]["first_seen"] == first
 assert update_store(store, [], now + timedelta(days=9)) == [] and "b" not in store   # älter als 14 Tage
 assert [s["url"] for s in stored_items(store, now - timedelta(days=4))] == ["ua", "uc"]
-hits = match_items(stored_items(store, now - timedelta(days=4)), pats, CREATOR_RULES, "mention")
+hits = match_items(stored_items(store, now - timedelta(days=4)), pats, [], "mention")
 assert len(hits["Harry Kane"]) == 2                                           # a und c, je einmal
 
-# Untertitel: werden an den Text gehängt; jeder Satz stimmt ab, Mehrheit entscheidet, ein Beleg-Satz wird gezeigt
-subs = {"a": {"text": "Kane müsst ihr kaufen. Kane auf jeden Fall kaufen! Kane würde ich nicht verkaufen."}}
+# Geprüfte Tipps: ersetzen "erwähnt" aus demselben Video, Akzente egal, alte Videos und unbekannte Spieler zählen nicht
+st = {"a": {**store["a"], "date": now.isoformat()}, "alt": {**store["a"], "url": "ualt", "date": (now - timedelta(days=8)).isoformat()}}
+buy = lambda n: {"name": n, "kind": "buy", "quote": "Zitat"}
+ch = add_checked({"Hložek": [{"url": "ua", "kind": "mention"}, {"url": "anderes", "kind": "mention"}]}, st,
+                 {"a": [buy("Hlozek"), buy("Kane"), buy("Niemand")], "alt": [buy("Kane")], "weg": [buy("Kane")]}, ["Hložek", "Kane"], now - timedelta(days=7))
+assert [(e["url"], e["kind"]) for e in ch["Hložek"]] == [("anderes", "mention"), ("ua", "buy")] and [e["url"] for e in ch["Kane"]] == ["ua"] and len(ch) == 2, ch
+
+# Untertitel: werden an den Text gehängt, ein Beleg-Satz wird gezeigt
+subs = {"a": {"text": "Kane müsst ihr kaufen. Kane auf jeden Fall kaufen!"}}
 its = stored_items({"a": store["a"]}, now - timedelta(days=4), subs)
-h = match_items([{**its[0], "title": "Video"}], pats, CREATOR_RULES, "mention", vote=True)["Harry Kane"][0]
-assert h["kind"] == "buy", h            # 2x Kauf gegen 1x Verkauf
+h = match_items([{**its[0], "title": "Video"}], pats, [], "mention")["Harry Kane"][0]
 assert h["quote"].startswith("Kane müsst ihr kaufen"), h
-tie = {"text": "Musiala kaufen. Musiala verkaufen."}
-h = match_items([{**its[0], "title": "Video", "text": tie["text"]}], pats, CREATOR_RULES, "mention", vote=True)["Jamal Musiala"][0]
-assert h["kind"] == "mention"            # Gleichstand: nur erwähnt
-# Kleingeschriebene Treffer sind normale Wörter, keine Spieler; gesprochene Kauf-Floskeln zählen
+# Kleingeschriebene Treffer sind normale Wörter, keine Spieler
 p2 = name_patterns(["Patrik Schick", "Max Raum"])
 h2 = match_items([item("Video", "Das sieht schick aus. Schick ist ein Nobrainer. RAUM würde ich gehen lassen.")],
-                 p2, CREATOR_RULES, "mention", vote=True)
-assert h2["Patrik Schick"][0]["kind"] == "buy" and h2["Patrik Schick"][0]["quote"].startswith("Schick ist"), h2
-assert h2["Max Raum"][0]["kind"] == "sell", h2
-assert "Patrik Schick" not in match_items([item("Das sieht schick aus")], p2, CREATOR_RULES, "mention", vote=True)
+                 p2, [], "mention")
+assert h2["Patrik Schick"][0]["quote"].startswith("Schick ist") and "Max Raum" in h2, h2
+assert "Patrik Schick" not in match_items([item("Das sieht schick aus")], p2, [], "mention")
 
 
 # Akzente und Untertitel-Schreibweisen
 p3 = name_patterns(["Díaz", "Pavlović", "Grønbæk", "Müller"])
-h3 = match_items([item("Video", "Dias ist ein Nobrainer. Pavlovic verkaufen. Gronbæk läuft. Müller auch.")], p3, CREATOR_RULES, "mention", vote=True)
-assert {k: v[0]["kind"] for k, v in h3.items()} == {"Díaz": "buy", "Pavlović": "sell", "Grønbæk": "mention", "Müller": "mention"}, h3
+h3 = match_items([item("Video", "Dias ist ein Nobrainer. Pavlovic verkaufen. Gronbæk läuft. Müller auch.")], p3, [], "mention")
+assert set(h3) == {"Díaz", "Pavlović", "Grønbæk", "Müller"}, h3
 
 
 def test_transcripts():

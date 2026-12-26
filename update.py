@@ -22,9 +22,10 @@ ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 OPENLIGADB = "https://api.openligadb.de/getmatchdata/bl1/{}"
 BREAK_DAYS = 9  # so viele Tage ohne Spiel zwischen zwei Spieltagen = Pause
-NEWS_DAYS, CREATOR_DAYS, STORE_DAYS = 3, 4, 14
+NEWS_DAYS, CREATOR_DAYS, TIP_DAYS, STORE_DAYS = 3, 4, 7, 14  # geprüfte Tipps gelten so lange wie eigene (score.js)
 STORE = DATA / "creator_videos.json"
 TRANSCRIPTS = DATA / "transcripts.json"
+CHECKED = DATA / "checked_tips.json"
 RETRIES = 3
 
 A, M = "{http://www.w3.org/2005/Atom}", "{http://search.yahoo.com/mrss/}"
@@ -33,12 +34,6 @@ NEWS_RULES = [
     ("injury", ("verletz", "fällt aus", "fehlt", "ausfall", "muskel", "kreuzband", "sperre", "gesperrt",
                 "rote karte", "operation", "zwangspause", "angeschlagen", "fraglich", "krank", "bänder", "bruch")),
     ("lineup", ("startelf", "erste elf", "comeback", "rückkehr", "zurück im training", "stammplatz")),
-]
-# "verkauf" vor "kauf" prüfen, sonst ist jeder Verkaufstipp ein Kauftipp
-CREATOR_RULES = [
-    ("sell", ("verkauf", "sell", "loswerden", "abstoßen", "abgeben", "gehen lassen", "trennen", "raushauen")),
-    ("buy", ("kauf", "buy", "must have", "must-have", "schnapp", "pflicht", "nobrainer", "no-brainer", "no brainer",
-             "zuschlagen", "zugreifen", "investier", "würde ich gehen", "würde ich holen")),
 ]
 
 
@@ -195,10 +190,10 @@ def classify(text, rules, default):
     return next((k for k, words in rules if any(w in text for w in words)), default)
 
 
-def match_items(items, pats, rules, default, vote=False):
+def match_items(items, pats, rules, default):
     """{spieler: [eintrag]} – ein Eintrag pro Quelle und Spieler, bewertet werden nur Sätze, in denen er vorkommt.
-    News: ein Satz mit Ausfall-Wort reicht. Creator (vote=True, lange Untertitel): jeder Satz stimmt ab,
-    Kauf oder Verkauf braucht die Mehrheit, sonst nur "erwähnt". quote = ein Beleg-Satz für die Seite."""
+    News: ein Satz mit Ausfall-Wort reicht. Creator: ohne Regeln, also immer nur "erwähnt"; echte Tipps kommen aus
+    add_checked. quote = ein Beleg-Satz für die Seite."""
     hits = {}
     for it in items:
         orig = re.split(r"(?<=[.!?|])\s+", f"{it['title']}. {it['text']}")
@@ -207,16 +202,26 @@ def match_items(items, pats, rules, default, vote=False):
             idx = [i for i, s in enumerate(orig) if mentions(pat, s)]
             if not idx:
                 continue
-            if vote:
-                kinds = [classify(low[i], rules, default) for i in idx]
-                top = Counter(k for k in kinds if k != default).most_common(2)
-                kind = top[0][0] if top and (len(top) == 1 or top[0][1] > top[1][1]) else default
-                quote = orig[idx[kinds.index(kind)] if kind in kinds else idx[0]]
-            else:
-                kind, quote = classify(" ".join(low[i] for i in idx), rules, default), orig[idx[0]]
+            kind, quote = classify(" ".join(low[i] for i in idx), rules, default), orig[idx[0]]
             hits.setdefault(name, []).append({"source": it["source"], "title": it["title"], "url": it["url"],
                                               "date": it["date"].date().isoformat(), "kind": kind,
                                               "quote": quote.strip()[:160]})
+    return hits
+
+
+def add_checked(hits, store, checked, names, since):
+    """Kauf- und Verkaufstipps, die Claude beim Lesen der Untertitel geprüft hat (data/checked_tips.json, Video-ID -> Tipps).
+    Wörter wie "kaufen" im selben Satz reichen nicht: So wurden Rückblicke und Beispiele zu Tipps."""
+    by = {fold(n.lower()): n for n in names}
+    for vid, tips in checked.items():
+        s = store.get(vid)
+        if not s or datetime.fromisoformat(s["date"]) < since:
+            continue
+        for t in tips:
+            name = by.get(fold(t["name"].lower()))
+            if name:  # sonst gerade in keiner Liga zu sehen
+                hits[name] = [e for e in hits.get(name, []) if e["url"] != s["url"]] + [
+                    {"source": s["source"], "title": s["title"], "url": s["url"], "date": s["date"][:10], "kind": t["kind"], "quote": t["quote"]}]
     return hits
 
 
@@ -294,8 +299,10 @@ def main():
     since = now - timedelta(days=CREATOR_DAYS)
     with_subs = sum(1 for v, s in store.items() if transcripts.get(v, {}).get("text") and datetime.fromisoformat(s["date"]) >= since)
     log(f"{with_subs} von {len(vids)} zählenden Videos mit Untertiteln")
+    checked = json.loads(CHECKED.read_text("utf-8")) if CHECKED.exists() else {}
+    creators = add_checked(match_items(vids, pats, [], "mention"), store, checked, names, now - timedelta(days=TIP_DAYS))
     for key, hits in (("news", match_items(news, pats, NEWS_RULES, "neutral")),
-                      ("creators", match_items(vids, pats, CREATOR_RULES, "mention", vote=True))):
+                      ("creators", creators)):
         for name, entries in hits.items():
             out["players"].setdefault(name, {})[key] = entries
 
