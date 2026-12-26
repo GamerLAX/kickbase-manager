@@ -71,6 +71,21 @@ assert.ok(!t.some((p) => p.own));                                        // aus 
   assert.deepStrictEqual(got.map((p) => p.team), ["FCB", undefined, undefined, undefined]);
   assert.deepStrictEqual(got.map((p) => p.signals.length), [1, 0, 0, 0]);  // nur beim sicheren zählt auch der Verlauf
 }
+// Mitmanager: Der Betrag in der Liste ist der geforderte Preis und bleibt stehen. Er zählt nie als Marktwert.
+{
+  const { scorePlayers } = require("./score.js");
+  const mm = (extra) => ({ name: "Mo", team: "B04", seller: "manager", arrow: "up", mv: 100e5, own: false, ...extra }), kb = (mv, d) => ({ name: "Mo", team: "B04", mv, own: false, ...d });
+  const lg = (...days) => ({ snapshots: days.map((players, i) => ({ date: `2026-12-2${i + 1}`, players })), bids: [] });
+  const one = (a, ...others) => scorePlayers(a, {}, [], Date.parse("2026-12-24"), Object.fromEntries([a, ...others].map((l, i) => [i, l]))).find((p) => p.name === "Mo");
+  const alone = one(lg([mm()], [mm()], [mm()], [mm()]));
+  assert.ok(alone.daily == null && alone.curve == null && alone.signals.some((x) => x.label.startsWith("MW steigt ↗")), JSON.stringify(alone));
+  const known = one(lg([mm()], [mm()], [mm()], [mm()]), lg([kb(100e5)], [kb(102e5)], [kb(104e5)], [kb(106e5)]));
+  assert.deepStrictEqual([known.mv, known.price, known.curve.points.length], [106e5, 100e5, 4]);
+  assert.ok(known.daily > 1.9 && known.bid.amount > 106e5 * 1.08);
+  assert.strictEqual(one(lg([mm()], [mm({ team: undefined })])).team, "B04");  // der Verein bleibt bekannt
+  assert.strictEqual(one(lg([mm()], [mm({ team: undefined, mv: 5e5 })])).team, undefined);  // Namensvetter
+  assert.strictEqual(one(lg([mm()], [mm({ mv: 103e5, price: 120e5 })])).mv, 103e5);  // Spielerseite gesehen: echter Marktwert
+}
 // Marktwert-Kurve: sortiert, ab drei Tagen, erkennt einen nachlassenden Anstieg (auch mit fehlenden Tagen)
 {
   const { mvCurve } = require("./score.js");

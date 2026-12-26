@@ -71,6 +71,10 @@ function bidPrice(p, daily, buyTips, estimated = false) {
   return { amount, pct: (amount / p.mv - 1) * 100, why: why.join(", ") };
 }
 
+// Bei Mitmanagern zeigt die Marktliste den geforderten Preis. Der bleibt tagelang stehen und ist nicht der Marktwert,
+// außer die Spielerseite war zu sehen (dann gibt es delta oder einen eigenen price).
+const realMv = (p) => p.seller !== "manager" || p.price != null || p.delta != null;
+
 // Marktwerte sind in allen Ligen gleich. Deshalb darf der Verlauf eines Spielers (nur Marktwerte, sonst nichts) aus allen
 // eigenen Ligen kommen: {"Name|Verein": {Datum: Marktwert}}. "Seit gestern" liefert den Vortag gleich mit.
 // Der Transfermarkt zeigt keinen Verein, diese Stände kommen im zweiten Durchgang dazu (siehe teamOf).
@@ -78,6 +82,7 @@ function mvHistory(leagues) {
   const h = {}, seen = Object.values(leagues).flatMap((lg) => lg.snapshots.flatMap((s) => s.players.map((p) => ({ p, date: s.date }))));
   const add = (p, team, date) => {
     const days = (h[`${p.name}|${team}`] ??= {});
+    if (!realMv(p)) return Object.defineProperty(days, "asked", { value: p.mv, configurable: true });  // unsichtbar im Verlauf, nur Anhaltspunkt für teamOf
     days[date] ??= p.mv;
     if (p.delta != null) days[new Date(Date.parse(date) - DAY).toISOString().slice(0, 10)] ??= p.mv - p.delta;
   };
@@ -98,7 +103,7 @@ function teamOf(h, clubs, p, date) {
   const teams = clubs.get(p.name) || [];
   if (teams.length !== 1) return undefined;
   const days = h[`${p.name}|${teams[0]}`], away = (d) => Math.abs(Date.parse(d) - Date.parse(date));
-  const near = days[Object.keys(days).sort((a, b) => away(a) - away(b))[0]];
+  const near = days[Object.keys(days).sort((a, b) => away(a) - away(b))[0]] ?? days.asked;
   return Math.max(p.mv / near, near / p.mv) <= 1.5 ? teams[0] : undefined;
 }
 
@@ -141,11 +146,15 @@ function scorePlayers(market, signals, tips, now = Date.now(), leagues = { marke
   const freshTips = tips.filter((t) => now - Date.parse(t.date) <= 7 * DAY);
 
   return last.players.map((q) => {
-    const team = teamOf(history, clubs, q, last.date), p = team ? { ...q, team } : q;
+    const team = teamOf(history, clubs, q, last.date), p = team ? { ...q, team } : { ...q }, real = realMv(q);
+    if (!real) {  // Marktwert aus anderen Aufnahmen der letzten 3 Tage, der Betrag aus der Liste ist der geforderte Preis
+      const days = history[`${p.name}|${p.team}`] || {}, day = Object.keys(days).filter((d) => d <= last.date && lastT - Date.parse(d) <= 3 * DAY).sort().at(-1);
+      if (day) { p.mv = days[day]; p.price = q.mv; }
+    }
     const sig = [];
     let daily = null, estimated = false; // Marktwerttrend in % pro Tag, null = unbekannt
     const other = changeUntil(history[`${p.name}|${p.team}`], last.date);
-    const prev = base !== last && base.players.find((q) => q.name === p.name && (!q.team || !p.team || q.team === p.team));
+    const prev = real && base !== last && base.players.find((q) => realMv(q) && q.name === p.name && (!q.team || !p.team || q.team === p.team));
     if (prev) {
       const days = Math.round((lastT - Date.parse(base.date)) / DAY);
       const ch = ((p.mv - prev.mv) / prev.mv) * 100;
@@ -169,7 +178,7 @@ function scorePlayers(market, signals, tips, now = Date.now(), leagues = { marke
     }
     // Ohne bekannten Verein: Stände dieser Liga mit demselben Namen, außer es gibt Namensvettern
     const curve = mvCurve(team ? history[`${p.name}|${team}`] : (clubs.get(p.name) || []).length > 1 ? null
-      : Object.fromEntries(snaps.flatMap((s) => s.players.filter((x) => x.name === p.name).map((x) => [s.date, x.mv]))));
+      : Object.fromEntries(snaps.flatMap((s) => s.players.filter((x) => x.name === p.name && realMv(x)).map((x) => [s.date, x.mv]))));
     if (STATUS_PTS[p.status]) sig.push({ label: `Status: ${p.status}`, pts: STATUS_PTS[p.status] });
 
     const s = (signals.players || {})[p.name] || {};
@@ -194,4 +203,4 @@ function scorePlayers(market, signals, tips, now = Date.now(), leagues = { marke
   });
 }
 
-if (typeof module !== "undefined") module.exports = { scorePlayers, phaseSignal, bidPrice, isBigboy, mvCurve };
+if (typeof module !== "undefined") module.exports = { scorePlayers, phaseSignal, bidPrice, isBigboy, mvCurve, mvHistory, clubsByName, teamOf, realMv };
