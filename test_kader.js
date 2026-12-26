@@ -1,6 +1,6 @@
 // Selbsttest für kader.js: node test_kader.js
 const assert = require("node:assert");
-const { filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, berlinTime, berlinMs } = require("./kader.js");
+const { mergeState, sameState, filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, berlinTime, berlinMs } = require("./kader.js");
 
 const P = (name, pos, avg, mv, extra = {}) => ({ name, pos, avg, mv: mv * 1e6, own: true, ...extra });
 const squad = [
@@ -107,6 +107,12 @@ assert.deepStrictEqual(names(b), ["Alt"]);                                     /
 b = pick([M("Ersatz", "TW", 84, 1, { start: null, points: 420 })]);            // 5 von 14 Einsätzen
 assert.strictEqual(b[0].exp, 30);
 assert.strictEqual(pick([1, 2, 3, 4, 5, 6, 7].map((i) => M("P" + i, "MF", 50 + i, 5))).length, 5);
+
+// Abgleich: eigene Änderungen und Löschungen kommen dazu, fremde bleiben, bei Streit gewinnt die neuere eigene Änderung
+assert.deepStrictEqual(mergeState({ a: 1, b: 1, c: 1 }, { a: 2, c: 1, d: 1 }, { a: 1, b: 1, c: 5, e: 1 }), { a: 2, c: 5, d: 1, e: 1 });
+assert.deepStrictEqual(mergeState({}, { tip: { n: 1 } }, { other: true }), { tip: { n: 1 }, other: true });  // erster Abgleich: nichts geht verloren
+assert.deepStrictEqual(mergeState({ a: 1, b: 1 }, { a: 1, b: 1 }, { b: 1 }), { b: 1 });                       // woanders gelöscht
+assert.deepStrictEqual([sameState({ a: 1, b: { x: 1 } }, { b: { x: 1 }, a: 1 }), sameState({ a: 1 }, { a: true }), sameState({ a: 1 }, {})], [true, false, false]);
 
 // Ganzer Markt: filtern und sortieren, unbekannter Trend steht hinten
 const mk = [["A", "TW", 10, 60, 1, 5], ["B", "MF", 30, 90, 20, null], ["C", "MF", 20, 50, 2, 9]].map(([name, pos, score, exp, mio, daily]) => ({ name, pos, score, exp, daily, bid: { amount: mio * 1e6 } }));

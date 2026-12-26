@@ -174,7 +174,7 @@
 
     <section>
       <h2>Creator-Tipp eintragen</h2>
-      <p>Was hat jemand auf TikTok, YouTube oder Instagram empfohlen? Dein Tipp zählt 7 Tage und bleibt nur in diesem Browser gespeichert.</p>
+      <p>Was hat jemand auf TikTok, YouTube oder Instagram empfohlen? Dein Tipp zählt 7 Tage.</p>
       <form id="tipForm">
         <input name="name" list="names" placeholder="Spieler (wie in Kickbase)" aria-label="Spieler" required>
         <select name="kind" aria-label="Art des Tipps"><option value="buy">Kaufen</option><option value="sell">Verkaufen</option></select>
@@ -183,6 +183,7 @@
       </form>
       <datalist id="names"></datalist>
       <div id="tips"></div>
+      <p id="syncState" class="meta" role="status"></p>
     </section>
   </div>
 
@@ -202,7 +203,7 @@ const mio = (v, digits = 2) => sign(v) + Math.abs(v / 1e6).toLocaleString("de-DE
 const eur = (v) => sign(v) + Math.abs(Math.round(v)).toLocaleString("de-DE") + " €";
 const de = (d) => new Date(d).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "Europe/Berlin" });
 const loadTips = () => JSON.parse(localStorage.getItem("kb_tips") || "[]");
-const saveTips = (t) => { localStorage.setItem("kb_tips", JSON.stringify(t)); statuses = null; };
+const saveTips = (t) => { localStorage.setItem("kb_tips", JSON.stringify(t)); statuses = null; syncSoon(); };
 let market = { leagues: {}, pending: [] }, signals = {};
 const answered = new Set();  // schon beantwortete Liga-Nachfragen
 const POS_ORDER = { TW: 0, ABW: 1, MF: 2, ANG: 3 };
@@ -217,9 +218,10 @@ const timeLeft = (iso, now) => {
   return `noch ${h ? h + " h " : ""}${m} min`;
 };
 
-// ---------- Auswahl: Was wäre, wenn? Gilt bis zum Neuladen der Seite ----------
+// ---------- Auswahl: Was wäre, wenn? Bleibt gespeichert, siehe Abgleich ----------
 // Gebote zählen von selbst mit (sie laufen ja schon), Käufe und Verkäufe erst, wenn du sie anhakst.
-const choice = new Map();  // "bid|Liga|Spieler|Verein" → true/false, nur was du geändert hast
+const choice = new Map(JSON.parse(localStorage.getItem("kb_choice") || "[]"));  // "bid|Liga|Spieler|Verein" → true/false, nur was du geändert hast
+const saveChoice = () => { localStorage.setItem("kb_choice", JSON.stringify([...choice])); syncSoon(); };
 const keyOf = (kind, league, p) => `${kind}|${league}|${playerKey(p)}`;
 const isOn = (key) => choice.get(key) ?? key.startsWith("bid|");
 let view = "plan";     // Spielfeld zeigt "plan" (mit Auswahl) oder "today" (dein Kader jetzt)
@@ -235,6 +237,7 @@ function act(title, fn, el) {
   change = { title, before: shown };
   view = "plan";
   fn();
+  saveChoice();
   render();
   change.fresh = false;
   const again = document.querySelector(id);
@@ -641,7 +644,7 @@ document.getElementById("tips").addEventListener("click", (e) => {
 const UP = "https://api.github.com/repos/GamerLAX/kickbase-uploads";
 const MAX_BYTES = 500e6, CHUNK = 40e6;  // GitHub nimmt pro Datei max. 100 MB, große Videos gehen deshalb in Stücken hoch
 async function gh(path, method = "GET", body) {
-  const r = await fetch(path.startsWith("https://") ? path : UP + path, { method, body: body && JSON.stringify(body),
+  const r = await fetch(path.startsWith("https://") ? path : UP + path, { method, cache: "no-store", body: body && JSON.stringify(body),
     headers: { Authorization: "Bearer " + localStorage.getItem("kb_gh_token"), Accept: "application/vnd.github+json" } });
   if (r.status === 401 || r.status === 403 || (r.status === 404 && method !== "GET"))
     throw new Error("Schlüssel ungültig, abgelaufen oder ohne Schreibzugriff (siehe Anleitung zum Schlüssel)");
@@ -694,6 +697,49 @@ async function answer(pid, league) {
     } catch (e) { if (attempt >= 3) throw e; }
   }
 }
+// ---------- Abgleich: Tipps und Häkchen auf allen Geräten mit Schlüssel ----------
+// Liegt im privaten Repo in einem eigenen Zweig: Dort stört es weder den Upload noch das Leeren des Eingangs.
+const SETTINGS = "/contents/settings.json", SETTINGS_BRANCH = "einstellungen";
+const localState = () => ({ ...Object.fromEntries(loadTips().map((t) => [`tip|${t.date}`, t])), ...Object.fromEntries(choice) });
+function useState(s) {
+  const all = Object.entries(s);
+  localStorage.setItem("kb_tips", JSON.stringify(all.filter(([k]) => k.startsWith("tip|")).map(([, t]) => t).sort((a, b) => (a.date < b.date ? -1 : 1))));
+  choice.clear();
+  for (const [k, v] of all) if (!k.startsWith("tip|")) choice.set(k, v);
+  localStorage.setItem("kb_choice", JSON.stringify([...choice]));
+  statuses = null;
+}
+let syncTimer = null, syncing = null;
+function syncSoon() { clearTimeout(syncTimer); syncTimer = setTimeout(sync, 2000); }  // mehrere Klicks zusammen speichern
+function sync() { return syncing ? syncing.then(sync) : (syncing = syncNow().finally(() => { syncing = null; })); }
+async function syncNow() {
+  const say = (t) => { $("syncState").textContent = t; };
+  if (!localStorage.getItem("kb_gh_token")) return say("Tipps und Häkchen sind nur auf diesem Gerät gespeichert. Mit dem Schlüssel (unter „Markt und Kader hochladen“) gelten sie auf allen deinen Geräten.");
+  try {
+    for (let attempt = 1; ; attempt++) {  // speichert ein anderes Gerät gleichzeitig: neu lesen
+      const f = await gh(`${SETTINGS}?ref=${SETTINGS_BRANCH}`), remote = JSON.parse(fromB64(f.content));
+      const sent = localState(), merged = mergeState(JSON.parse(localStorage.getItem("kb_synced") || "{}"), sent, remote);
+      try {
+        if (!sameState(merged, remote)) await gh(SETTINGS, "PUT", { message: "Tipps und Häkchen", branch: SETTINGS_BRANCH, sha: f.sha, content: toB64(JSON.stringify(merged)) });
+      } catch (e) { if (attempt >= 3) throw e; continue; }
+      const later = mergeState(sent, localState(), merged);  // Klicks während des Speicherns bleiben
+      localStorage.setItem("kb_synced", JSON.stringify(merged));
+      if (!sameState(later, localState())) { useState(later); render(); }
+      if (!sameState(later, merged)) syncSoon();
+      return say(`Tipps und Häkchen gelten auf allen Geräten mit deinem Schlüssel. Zuletzt abgeglichen um ${berlinTime(Date.now()).slice(11, 16)} Uhr.`);
+    }
+  } catch (e) { say(`Tipps und Häkchen sind auf diesem Gerät gespeichert, der Abgleich hat nicht geklappt: ${e.message}`); }
+}
+// Häkchen für Spieler und Gebote, die es nach einem neuen Upload nicht mehr gibt, fallen weg
+function dropOldChoices() {
+  const valid = new Set(Object.entries(market.leagues || {}).flatMap(([name, l]) => [
+    ...scorePlayers(l, signals, [], Date.now(), market.leagues).map((p) => keyOf(p.own ? "sell" : "buy", name, p)), ...(l.bids || []).map((b) => keyOf("bid", name, b))]));
+  const old = [...choice.keys()].filter((k) => !valid.has(k));
+  for (const k of old) choice.delete(k);
+  if (old.length) { saveChoice(); render(); }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });
+
 document.getElementById("pending").addEventListener("click", async (e) => {
   const b = e.target.closest("button[data-pid]");
   if (!b) return;
@@ -726,9 +772,9 @@ function showUploadBox() {
 document.getElementById("tokenForm").addEventListener("submit", (e) => {
   e.preventDefault();
   localStorage.setItem("kb_gh_token", document.getElementById("token").value.trim());
-  e.target.reset(); showUploadBox(); loadFaces();
+  e.target.reset(); showUploadBox(); loadFaces(); sync();
 });
-document.getElementById("forget").addEventListener("click", () => { localStorage.removeItem("kb_gh_token"); showUploadBox(); });
+document.getElementById("forget").addEventListener("click", () => { localStorage.removeItem("kb_gh_token"); showUploadBox(); sync(); });
 document.getElementById("upForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = e.target.querySelector("button"); btn.disabled = true;
@@ -743,7 +789,8 @@ showUploadBox();
 loadFaces();
 
 Promise.all(["data/market.json", "data/signals.json"].map((u) => fetch(u, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))))
-  .then(([m, s]) => { market = m || market; signals = s || {}; render(); })
+  .then(([m, s]) => { market = m || market; signals = s || {}; render(); return sync(); })
+  .then(() => { if (leagueNames().length) dropOldChoices(); })
   .catch((err) => { document.getElementById("sub").textContent = "Daten konnten nicht geladen werden: " + err; });
 </script>
 </body>

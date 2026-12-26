@@ -277,6 +277,17 @@ const MARKET_SORT = { score: (p) => p.score, points: (p) => p.exp, price: (p) =>
 const filterMarket = (picks, { pos = "", max = 0, sort = "score" } = {}) => picks.filter((p) => (!pos || p.pos === pos) && (!+max || p.bid.amount <= max * 1e6))
   .sort((a, b) => { const x = MARKET_SORT[sort](a), y = MARKET_SORT[sort](b); return x === y ? 0 : y - x; });
 
+// Abgleich zwischen Geräten: Was hier seit dem letzten Abgleich (base) geändert oder gelöscht wurde, kommt zum Stand der anderen Geräte (remote) dazu.
+function mergeState(base, local, remote) {
+  const out = { ...remote };
+  for (const k of new Set([...Object.keys(base), ...Object.keys(local)])) {
+    if (JSON.stringify(base[k]) === JSON.stringify(local[k])) continue;
+    if (k in local) out[k] = local[k]; else delete out[k];
+  }
+  return out;
+}
+const sameState = (a, b) => Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => JSON.stringify(a[k]) === JSON.stringify(b[k]));
+
 // Verkaufs-Fahrplan: Wann bringt ein Verkauf am meisten? Kickbase zahlt genau den Marktwert, also lohnt Warten, solange er steigt.
 // Letzter guter Zeitpunkt ist nach dem letzten Marktwert-Update (22 Uhr) vor dem Anpfiff, danach steigt nichts mehr.
 // sells = Verkäufe aus dem Plan. Dazu kommen Bankspieler, deren Marktwert fällt. BIGBOYS gehen nur, wenn der Plan es verlangt.
@@ -320,4 +331,4 @@ function leagueStatus(players, league, signals, now = Date.now()) {
   return { ...s, best, times, step: steps.length ? steps.join(". ") + "." : "Alles bereit für den Spieltag." };
 }
 
-if (typeof module !== "undefined") module.exports = { kickoffOf, filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };
+if (typeof module !== "undefined") module.exports = { mergeState, sameState, kickoffOf, filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };

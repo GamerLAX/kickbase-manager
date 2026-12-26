@@ -11,7 +11,7 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt unter „Begrün
 | Untertitel der Creator-Videos | `transcripts.py` auf deinem PC (YouTube blockiert GitHub), einmal pro Video in `data/transcripts.json` | nur mit der PC-Aufgabe; pausiert, solange die Cloud auswertet |
 | Geprüfte Kauf- und Verkaufstipps der Creator | Claude liest die Untertitel und trägt echte Tipps mit wörtlichem Zitat in `data/checked_tips.json` ein. Alles andere zählt nur als „erwähnt“ | auf Anfrage; Tipps gelten 7 Tage ab Video |
 | Spielergesichter | aus deinen Aufnahmen ausgeschnitten, nur im privaten Repo (`faces.json`) | mit jeder Auswertung |
-| TikTok und andere Tipps | Eingabefeld auf der Seite (nur im Browser gespeichert) | Sofort |
+| TikTok und andere Tipps | Eingabefeld auf der Seite, gilt auf allen Geräten mit Schlüssel | Sofort |
 
 ## Tagesablauf
 1. Nach 22 Uhr deutscher Zeit auf der Seite unter „Markt und Kader hochladen“ eine Bildschirmaufnahme oder Screenshots hochladen.
@@ -50,7 +50,13 @@ Gebote, Käufe und Verkäufe lassen sich an- und abhaken. Das Spielfeld zeigt so
 - Laufende Gebote sind von selbst angehakt, Käufe und Verkäufe erst durch dich oder mit „Plan im Team ansehen“.
 - Über dem Feld stehen einsatzfähige Spieler, erwartete Punkte und Konto, jeweils mit dem Wert von heute.
 - Darunter steht, was der letzte Klick verändert hat: Zahlen, wer in die Startelf kommt und wer herausfällt.
-- „Heute“ zeigt den Kader ohne Auswahl. Die Auswahl gilt bis zum Neuladen der Seite und ändert nichts in Kickbase.
+- „Heute“ zeigt den Kader ohne Auswahl. Die Auswahl bleibt gespeichert und ändert nichts in Kickbase.
+
+## Tipps und Häkchen auf allen Geräten (`index.html`, `sync`; `kader.js`, `mergeState`)
+Eigene Tipps und Häkchen bleiben im Browser gespeichert. Auf Geräten mit GitHub-Schlüssel werden sie zusätzlich abgeglichen: beim Öffnen, beim Zurückkehren zur Seite und kurz nach jeder Änderung.
+- Sie liegen in `settings.json` im Zweig `einstellungen` des privaten Repos `kickbase-uploads`. `inbox.py clear` leert nur `main`, dort würden sie gelöscht.
+- Änderungen von zwei Geräten werden zusammengeführt. Bei demselben Häkchen gilt die letzte Änderung.
+- Häkchen für Spieler und Gebote, die nach einem neuen Upload fehlen, verschwinden von selbst.
 
 ## Plan bis zum Spieltag (`kader.js`, `matchdayPlan`)
 Ziel ist beides zugleich: 11 einsatzfähige Spieler in einer erlaubten Formation und ein Konto von mindestens 0 €.
