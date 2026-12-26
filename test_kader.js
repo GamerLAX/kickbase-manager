@@ -1,6 +1,6 @@
 // Selbsttest für kader.js: node test_kader.js
 const assert = require("node:assert");
-const { dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, berlinTime, berlinMs } = require("./kader.js");
+const { sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, berlinTime, berlinMs } = require("./kader.js");
 
 const P = (name, pos, avg, mv, extra = {}) => ({ name, pos, avg, mv: mv * 1e6, own: true, ...extra });
 const squad = [
@@ -182,6 +182,14 @@ const noKeeper = mine.filter((p) => p.pos !== "TW");
 assert.strictEqual(st([...noKeeper, M("TWx", "TW", 60, 1, { own: false })], 5e6).step, "Kaufen: TWx.");
 assert.ok(st(noKeeper, 5e6).step.includes("fehlt noch 1 Spieler"));
 assert.ok(st(mine, undefined).step.includes("Kontostand fehlt") && leagueStatus([], { snapshots: [] }, {}).age === null);
+// Verkaufs-Fahrplan: steigende halten bis zum letzten Update, fallende und stehende sofort, Bank mit fallendem Wert dazu
+const kick = "2027-01-08T19:30:00+00:00", w = (name, delta, extra) => ({ name, pos: "MF", exp: 50, mv: 5e6, delta, ...extra });
+const crew = [w("Steigt", 1e5), w("Faellt", -1e5), w("Steht", 0), w("Trend", undefined, { daily: 2 }), w("Offen", undefined), ...pts, w("Bank", -5e4, { exp: 0 }), w("Gross", -5e4, { exp: 0, bigboy: true })];
+let plan5 = sellTimes(crew, crew.slice(0, 5), kick, berlinMs("2026-12-26T12:00:00"));
+assert.deepStrictEqual([plan5.wait.map((x) => x.p.name), plan5.sellNow.map((x) => x.p.name)], [["Offen", "Trend", "Steigt"], ["Faellt", "Steht", "Bank"]]);
+assert.deepStrictEqual([berlinTime(plan5.last), berlinTime(plan5.end), plan5.wait[1].rise], ["2027-01-07T22:00:00", "2027-01-08T20:30:00", 98039]);
+assert.strictEqual(sellTimes(crew, crew.slice(0, 5), kick, berlinMs("2027-01-07T22:00:00")).wait.length, 0);  // letztes Update vorbei: alle jetzt
+assert.deepStrictEqual([sellTimes(pts, [], null).end, sellTimes(pts, [], null).sellNow], [null, []]);
 // Deutsche Zeit, egal wo das Gerät steht. Auch mit TZ=America/New_York und TZ=Asia/Bangkok laufen lassen.
 assert.strictEqual(berlinTime(Date.UTC(2026, 11, 22, 21, 5, 9)), "2026-12-22T22:05:09");   // Winterzeit
 assert.strictEqual(berlinTime(Date.UTC(2026, 11, 22, 23, 0, 0)), "2026-12-23T00:00:00");   // Mitternacht ist 00, nicht 24

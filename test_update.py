@@ -1,7 +1,7 @@
 """Selbsttest für update.py: python test_update.py"""
 from datetime import datetime, timedelta, timezone
 
-from update import NEWS_RULES, add_checked, match_items, name_patterns, phase
+from update import NEWS_RULES, add_checked, match_items, name_patterns, next_kickoff, phase
 
 T = lambda s: datetime.fromisoformat(s).replace(tzinfo=timezone.utc)
 # Spieltage: 14 am 18.12., Winterpause, 15 am 08.01., 16 am 15.01., LSP, 17 am 05.02.
@@ -15,6 +15,8 @@ p = phase(MDS, T("2027-01-16T12:00"))  # läuft gerade, danach LSP
 assert p["type"] == "vor_pause" and p["pause"] == "lsp", p
 assert phase(MDS, T("2027-01-25T12:00"))["pause"] == "lsp"
 assert phase(MDS, T("2027-03-01T12:00"))["type"] == "saisonende"
+assert next_kickoff(MDS, T("2026-12-21T12:00")) == MDS[[m[1] > T("2026-12-21T12:00") for m in MDS].index(True)][1].isoformat()
+assert next_kickoff(MDS, T("2027-01-16T12:00")) > "2027-01-16T12:00" and next_kickoff(MDS, T("2027-03-01T12:00")) is None
 
 pats = name_patterns(["Harry Kane", "Jamal Musiala", "Thomas Müller", "Gerd Müller"])
 now = datetime.now(timezone.utc)

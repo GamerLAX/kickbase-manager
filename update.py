@@ -126,6 +126,11 @@ def phase(mds, now):
     return {"type": "spielbetrieb", "next_matchday": md, "days_to_matchday": max(0, (start - now).days)}
 
 
+def next_kickoff(mds, now):
+    """Erster Anstoß des nächsten Spieltags, der noch nicht begonnen hat: bis dahin muss das Konto auf 0 sein."""
+    return next((start.isoformat() for _, start, _ in mds if start > now), None)
+
+
 # ---------- News und Creator ----------
 
 def rss_items(url):
@@ -277,7 +282,8 @@ def main():
 
     try:
         matches = json.loads(get(OPENLIGADB.format(season(now))))
-        out["phase"] = phase(matchdays(matches), now)
+        mds = matchdays(matches)
+        out["phase"] = {**phase(mds, now), "kickoff": next_kickoff(mds, now)}
         out["fixtures"] = fixtures(matches, now)
         missing = {p["team"] for lg in market["leagues"].values() for s in lg["snapshots"][-1:] for p in s["players"]
                    if p.get("team") and p["team"] not in out["fixtures"]}

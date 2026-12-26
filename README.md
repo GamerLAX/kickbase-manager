@@ -60,6 +60,12 @@ Ziel ist beides zugleich: 11 einsatzfähige Spieler in einer erlaubten Formation
 - Reihenfolge: wenigste Lücken, dann möglichst viele deiner Gebote behalten, dann meiste Punkte, dann meistes Geld.
 - Kaufempfehlungen, die eine Lücke schließen, bekommen +25. Der Verkaufsvorschlag unter „Konto“ verkauft niemanden aus einer vollen Elf, solange es anders geht.
 
+## Wann verkaufen? (`kader.js`, `sellTimes`)
+Kickbase zahlt genau den Marktwert, deshalb lohnt Warten, solange er steigt.
+- **Jetzt verkaufen:** Verkäufe aus dem Plan, deren Marktwert fällt oder stillsteht, und Bankspieler mit fallendem Marktwert.
+- **Noch halten:** Verkäufe aus dem Plan, deren Marktwert steigt. Bester Zeitpunkt ist der Abend vor dem ersten Spiel nach 22 Uhr, weil danach kein Update mehr kommt.
+- Der Anpfiff kommt aus dem Spielplan (`phase.kickoff` in `data/signals.json`). Wie lange ein Anstieg anhält, sagt die Seite nicht voraus.
+
 ## Kaufempfehlungen (`kader.js`, `buyPicks`)
 Jede Liga zeigt immer die 5 sinnvollsten Spieler ihres erfassten Transfermarkts. Der Score ist die Summe aus:
 - Markt-Score: Marktwerttrend, Status, News, Creator, eigene Tipps

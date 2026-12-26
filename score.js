@@ -178,7 +178,7 @@ function scorePlayers(market, signals, tips, now = Date.now(), leagues = { marke
     const buyTips = adviceOf("buy").length;
     const tippedBy = buyTips > adviceOf("sell").length ? adviceOf("buy") : []; // widersprechen sich die Tipps, zählt keiner als Empfehlung
     const bid = p.own ? null : bidPrice(p, daily, buyTips, estimated);
-    return { ...p, score, rec, bid, bigboy, tippedBy, signals: sig.filter((x) => x.pts !== 0) };
+    return { ...p, daily, score, rec, bid, bigboy, tippedBy, signals: sig.filter((x) => x.pts !== 0) };
   });
 }
 

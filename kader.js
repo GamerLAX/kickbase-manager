@@ -272,6 +272,30 @@ function buyPicks(players, league, signals, free, now = Date.now(), n = 5) {
 const leagueBids = (league, all, now) => (league.bids || []).map((b) => ({ ...b, expired: !!b.expires_at && berlinMs(b.expires_at) <= now,
   player: all.find((p) => !p.own && p.name === b.name) }));
 
+// Verkaufs-Fahrplan: Wann bringt ein Verkauf am meisten? Kickbase zahlt genau den Marktwert, also lohnt Warten, solange er steigt.
+// Letzter guter Zeitpunkt ist nach dem letzten Marktwert-Update (22 Uhr) vor dem Anpfiff, danach steigt nichts mehr.
+// sells = Verkäufe aus dem Plan. Dazu kommen Bankspieler, deren Marktwert fällt. BIGBOYS gehen nur, wenn der Plan es verlangt.
+const DAY_MS = 864e5;
+const riseOf = (p) => p.delta ?? (p.daily == null ? null : Math.round((p.mv * p.daily) / (100 + p.daily)));  // € seit gestern
+function sellTimes(own, sells, kickoff, now = Date.now()) {
+  const end = kickoff ? Date.parse(kickoff) : null;
+  const last = end && berlinMs(new Date(Date.parse(berlinTime(end).slice(0, 10)) - DAY_MS).toISOString().slice(0, 10) + "T22:00:00");
+  const gone = new Set(sells.map(playerKey)), stay = own.filter((p) => !gone.has(playerKey(p))), start = new Set(bestLineup(stay).start);
+  const out = { end, last, rise: own.reduce((a, p) => a + (riseOf(p) || 0), 0), sellNow: [], wait: [] };
+  for (const p of own) {
+    const rise = riseOf(p), e = { p, rise };
+    if (gone.has(playerKey(p))) {
+      if (last && now >= last) out.sellNow.push({ ...e, why: "Vor dem Anpfiff gibt es kein Marktwert-Update mehr." });
+      else if (rise != null && rise <= 0) out.sellNow.push({ ...e, why: rise ? "Der Marktwert fällt, Warten kostet Geld." : "Der Marktwert steht still, Warten bringt nichts." });
+      else out.wait.push(e);
+    } else if (rise < 0 && !p.bigboy && !start.has(p))
+      out.sellNow.push({ ...e, why: "Der Marktwert fällt, und er steht nicht in deiner Startelf." });
+  }
+  out.wait.sort((a, b) => (a.rise ?? 0) - (b.rise ?? 0));
+  return out;
+}
+const kickoffOf = (signals) => signals.phase?.kickoff || signals.phase?.restart || null;
+
 // Kurzfassung einer Liga für den Überblick: Konto, Startelf, Datenstand und der wichtigste nächste Schritt.
 // players = scorePlayers() dieser Liga. Rechnet mit dem Stand aus Kickbase, ohne die Häkchen auf der Seite.
 function leagueStatus(players, league, signals, now = Date.now()) {
@@ -284,9 +308,11 @@ function leagueStatus(players, league, signals, now = Date.now()) {
   const { best } = matchdayPlan(own, bids, buyPicks(players, league, signals, null, now, Infinity), budget);
   if (!best) return { ...s, step: "Das Minus ist mit 4 Verkäufen nicht auszugleichen. Zieh Gebote zurück oder verkaufe mehr." };
   const names = (xs) => xs.map((x) => x.name).join(", "), sells = [...best.sells, ...best.trim];
+  const times = sellTimes(own, sells, kickoffOf(signals), now), later = times.wait.map((x) => x.p), soon = times.sellNow.map((x) => x.p);
+  const until = times.end ? `Bis ${berlinTime(times.end).slice(8, 10)}.${berlinTime(times.end).slice(5, 7)}. verkaufen` : "Verkaufen";
   const steps = [best.drop.length && `Gebot zurückziehen: ${names(best.drop)}`, best.buys.length && `Kaufen: ${names(best.buys)}`,
-    sells.length && `Verkaufen: ${names(sells)}`, best.gaps && `Danach ${best.gaps === 1 ? "fehlt noch 1 Spieler" : `fehlen noch ${best.gaps} Spieler`}, schau täglich auf den Markt`].filter(Boolean);
-  return { ...s, best, step: steps.length ? steps.join(". ") + "." : "Alles bereit für den Spieltag." };
+    soon.length && `Jetzt verkaufen: ${names(soon)}`, later.length && `${until}: ${names(later)}`, best.gaps && `Danach ${best.gaps === 1 ? "fehlt noch 1 Spieler" : `fehlen noch ${best.gaps} Spieler`}, schau täglich auf den Markt`].filter(Boolean);
+  return { ...s, best, times, step: steps.length ? steps.join(". ") + "." : "Alles bereit für den Spieltag." };
 }
 
-if (typeof module !== "undefined") module.exports = { dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };
+if (typeof module !== "undefined") module.exports = { sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };
