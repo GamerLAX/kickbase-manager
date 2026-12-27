@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T08:38+00:00",
+ "generated": "2026-12-27T11:39+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -422,14 +422,6 @@
      "quote": "Pavlovic, Raum ist fast 75 Millionen."
     },
     {
-     "source": "KickbaseKing",
-     "title": "TOP 10 KICKBASE SPIELER für die Rückrunde - Bundesliga Topspieler RANKING I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=k7-rd-GXark",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Gerade, wenn Leipzig aus der Champions League ausscheiden sollte, wonach es ja aktuell aussieht, hatte ich ja schon bei Orban, bei Raum, bei Bruno darüber gespr"
-    },
-    {
      "source": "Kickbase United",
      "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
      "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
@@ -455,6 +447,18 @@
     }
    ]
   },
+  "Itakura": {
+   "news": [
+    {
+     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
+     "title": "Mohya begeistert, Itakura enttäuscht",
+     "url": "https://www.sportschau.de/regional/wdr/wdr-mohya-begeistert-itakura-enttaeuscht-100.html",
+     "date": "2026-12-26",
+     "kind": "neutral",
+     "quote": "Mohya begeistert, Itakura enttäuscht."
+    }
+   ]
+  },
   "Ryerson": {
    "news": [
     {
@@ -467,68 +471,8 @@
     }
    ]
   },
-  "Ebnoutalib": {
-   "news": [
-    {
-     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
-     "title": "Younes Ebnoutalibs Eintracht-Jahr: Die Heldenreise",
-     "url": "https://www.sportschau.de/regional/hr/hr-younes-ebnoutalibs-eintracht-jahr-die-heldenreise-100.html",
-     "date": "2026-12-24",
-     "kind": "neutral",
-     "quote": "Anfang 2026 kam Younes Ebnoutalib aus der zweiten Liga."
-    }
-   ]
-  },
-  "Bischof": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Ähm, ja und dann hatte ich immer noch mehr Kohle, dann wurde es irgendwann Tom Bischof."
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
-     "date": "2026-12-25",
-     "kind": "mention",
-     "quote": "Bischof Bischof ist weg, [schnauben] Chat."
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "TOP 10 KICKBASE SPIELER für die Rückrunde - Bundesliga Topspieler RANKING I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=k7-rd-GXark",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Ich hatte vor der Saison gedacht, dass der deutlich mehr mit Tom Bischof rotieren wird."
-    }
-   ]
-  },
-  "Caci": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Anthony Caci habe ich leider vor seinen Scorern abgegeben."
-    }
-   ]
-  },
   "Chabot": {
    "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Genau dasselbe gilt für 'nen Chabot, genau dasselbe gilt für 'nen Kleindienst."
-    },
     {
      "source": "Kickbase Guide",
      "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
@@ -544,354 +488,6 @@
      "date": "2026-12-25",
      "kind": "mention",
      "quote": "Ach, Derry Chabot."
-    }
-   ]
-  },
-  "García": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Ansonsten wird es auch genug Mittelklasse Big Boys geben, wie einen Maxi Mittelstädt, einen Garcia, einen Maatsen, you name it."
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
-     "date": "2026-12-25",
-     "kind": "mention",
-     "quote": "Also, ich denke mal Odell, Kimmich, Nüsca, Garcia, Schick, die werden alle weg sein."
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "TOP 10 KICKBASE SPIELER für die Rückrunde - Bundesliga Topspieler RANKING I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=k7-rd-GXark",
-     "date": "2026-12-23",
-     "kind": "buy",
-     "quote": "Aleix Garcia, wenn ihr den im Team habt, ihr macht absolut nichts falsch"
-    }
-   ]
-  },
-  "Kane": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Ich werde auf jeden Fall auch auf einen Big Boy gehen, deswegen habe ich auch die drei Spieler behalten, weil die halt alle sehr günstig sind und ähm ja, werde "
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
-     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
-     "date": "2026-12-24",
-     "kind": "mention",
-     "quote": "Selbst bei einem Kane konnte es schief gehen, da wirst du halt maximal geknallt."
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
-     "date": "2026-12-25",
-     "kind": "mention",
-     "quote": "Also war schon gut, aber jetzt Und wenn der wieder fit ist, kommt Kane bald auch wieder zurück."
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "TOP 10 KICKBASE SPIELER für die Rückrunde - Bundesliga Topspieler RANKING I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=k7-rd-GXark",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Jetzt kommen wir zum Top-Stürmer in diesem Ranking und das ist nicht Harry Kane."
-    },
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
-     "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Ich denke, dass die beiden gut äh gegen die Bayern äh aussehen werden und gute Punkte holen werden, weil die Bayern sind im Moment gerade ohne Kane weiterhin re"
-    }
-   ]
-  },
-  "Kimmich": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Ich bin ja noch mal so ein bisschen hin und her geschwappt und dann last second noch mal auf die Big Boy Strat gegangen mit Joshua Kimmich."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
-     "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
-     "date": "2026-12-24",
-     "kind": "mention",
-     "quote": "Und wenn euer Team für diese englische Woche nicht sitzt, dann seid ihr basically Und äh ich habe das letztes Jahr zu spüren bekommen, weil ich zum Beispiel Jos"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
-     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
-     "date": "2026-12-24",
-     "kind": "mention",
-     "quote": "Das sind halt keine Spieler wie 'nen Kimmich, den du dir holst oder 'nen Schlotterbeck oder 'nen Uduokhai oder wen auch immer, Mittelstädt."
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
-     "date": "2026-12-25",
-     "kind": "mention",
-     "quote": "Also, ich denke mal Odell, Kimmich, Nüsca, Garcia, Schick, die werden alle weg sein."
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "TOP 10 KICKBASE SPIELER für die Rückrunde - Bundesliga Topspieler RANKING I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=k7-rd-GXark",
-     "date": "2026-12-23",
-     "kind": "buy",
-     "quote": "Holt ihn euch einfach ins Team, wenn ihr könnt"
-    }
-   ]
-  },
-  "Kleindienst": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Ich habe jetzt auch wieder Kleindienst und so."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
-     "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
-     "date": "2026-12-24",
-     "kind": "mention",
-     "quote": "Wenn wir ganz ehrlich sind, 'n Kleindienst ist 0,0 einzigartig."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "buy",
-     "quote": "ein Kleindienst musst du eintüten für den Preis"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "buy",
-     "quote": "6,7 Millionen, auf den Mann würde ich auch definitiv gehen"
-    }
-   ]
-  },
-  "Ljubičić": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Wenn ich überlege, dass ich mir vielleicht einen Ljubicic, einen Schäfer, einen Bensebair, zwei 500 K Spieler und vielleicht noch einen Hansen oder so mitgenomm"
-    }
-   ]
-  },
-  "Mittelstädt": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Ansonsten wird es auch genug Mittelklasse Big Boys geben, wie einen Maxi Mittelstädt, einen Garcia, einen Maatsen, you name it."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
-     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
-     "date": "2026-12-24",
-     "kind": "mention",
-     "quote": "Das sind halt keine Spieler wie 'nen Kimmich, den du dir holst oder 'nen Schlotterbeck oder 'nen Uduokhai oder wen auch immer, Mittelstädt."
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "TOP 10 KICKBASE SPIELER für die Rückrunde - Bundesliga Topspieler RANKING I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=k7-rd-GXark",
-     "date": "2026-12-23",
-     "kind": "buy",
-     "quote": "Für mich ist Mittelstädt in dieser Saison absoluter Unterschiedsspieler"
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "TOP 3 Kickbase Verteidiger für die Rückrunde 📈 I Kickbaseking",
-     "url": "https://www.youtube.com/shorts/-RY3dGcJ-2E",
-     "date": "2026-12-26",
-     "kind": "buy",
-     "quote": "den Mann würde ich mir auch safe einpacken, auch wenn er teuer ist"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "buy",
-     "quote": "Mittelstädt für mich absoluter Nobrainer, auf den würde ich 100 prozentig gehen"
-    }
-   ]
-  },
-  "Philipp": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Ich glaube Philipp Sander?"
-    }
-   ]
-  },
-  "Pieper": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Auch solche Sachen wie Pieper mitgenommen."
-    },
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
-     "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Ich hätte auch Pieper nehmen können, kostet aber schon 20 Millionen, deswegen habe ich mich da auch für den günstigeren Spieler entschieden."
-    },
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase mit oder ohne Reset: Diese 11 Spieler solltet ihr jetzt kaufen für nach der Winterpause!",
-     "url": "https://www.youtube.com/watch?v=T8ddm5NJa-s",
-     "date": "2026-12-22",
-     "kind": "buy",
-     "quote": "Also da macht man so oder so nichts falsch. Sehr, sehr interessant als Spieler"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "buy",
-     "quote": "Auf Pieper würde ich gehen"
-    }
-   ]
-  },
-  "Poulsen": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Natürlich ist es bei mir auch gut gelaufen mit sowas wie 'nem Yussuf Poulsen und so weiter, aber ich habe das erste Mal in, boah, jetzt muss ich überlegen, seit"
-    }
-   ]
-  },
-  "Sander": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Ja, da hatte ich wieder ein bisschen die Borussia Mönchengladbach Krankheit mit Bolin und mit Sander."
-    }
-   ]
-  },
-  "Schlotterbeck": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "in der Woche habe ich dann auf Randon und Schlotterbeck mitgenommen, wo es eigentlich hieß, der fällt noch zwei Wochen aus."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
-     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
-     "date": "2026-12-24",
-     "kind": "mention",
-     "quote": "Das sind halt keine Spieler wie 'nen Kimmich, den du dir holst oder 'nen Schlotterbeck oder 'nen Uduokhai oder wen auch immer, Mittelstädt."
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
-     "date": "2026-12-25",
-     "kind": "mention",
-     "quote": "Schlotterbeck, Diaby ist teurer."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "buy",
-     "quote": "Schlotterbeck genauso, auf den würde ich auch gehen"
-    }
-   ]
-  },
-  "Svensson": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Ja, aber ich weiß nicht, das [musik] ähm mit mit mit Kimmich war dann auch noch mal ziemlich kacke, aber im Nachhinein, gut, mein Gott, dann hatte ich halt 60 M"
-    },
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
-     "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
-     "date": "2026-12-23",
-     "kind": "buy",
-     "quote": "mit 16,9 Millionen bei einer Spitzenmannschaft, das ist sehr sehr gut"
-    }
-   ]
-  },
-  "Zagadou": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Also gerade der Top-Steiger ist Dan Axel Zagadou mit 250 K."
     }
    ]
   },
@@ -932,6 +528,70 @@
      "date": "2026-12-23",
      "kind": "buy",
      "quote": "Luis Diaz wird weiterhin Top Spieler sein, deshalb hier Top 8"
+    }
+   ]
+  },
+  "Kimmich": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
+     "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Und wenn euer Team für diese englische Woche nicht sitzt, dann seid ihr basically Und äh ich habe das letztes Jahr zu spüren bekommen, weil ich zum Beispiel Jos"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
+     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Das sind halt keine Spieler wie 'nen Kimmich, den du dir holst oder 'nen Schlotterbeck oder 'nen Uduokhai oder wen auch immer, Mittelstädt."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
+     "date": "2026-12-25",
+     "kind": "mention",
+     "quote": "Also, ich denke mal Odell, Kimmich, Nüsca, Garcia, Schick, die werden alle weg sein."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "TOP 10 KICKBASE SPIELER für die Rückrunde - Bundesliga Topspieler RANKING I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=k7-rd-GXark",
+     "date": "2026-12-23",
+     "kind": "buy",
+     "quote": "Holt ihn euch einfach ins Team, wenn ihr könnt"
+    }
+   ]
+  },
+  "Kleindienst": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
+     "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Wenn wir ganz ehrlich sind, 'n Kleindienst ist 0,0 einzigartig."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
+     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
+     "date": "2026-12-22",
+     "kind": "buy",
+     "quote": "ein Kleindienst musst du eintüten für den Preis"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "buy",
+     "quote": "6,7 Millionen, auf den Mann würde ich auch definitiv gehen"
     }
    ]
   },
@@ -1015,6 +675,98 @@
     }
    ]
   },
+  "Kane": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
+     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Selbst bei einem Kane konnte es schief gehen, da wirst du halt maximal geknallt."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
+     "date": "2026-12-25",
+     "kind": "mention",
+     "quote": "Also war schon gut, aber jetzt Und wenn der wieder fit ist, kommt Kane bald auch wieder zurück."
+    },
+    {
+     "source": "Kickbase United",
+     "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
+     "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Ich denke, dass die beiden gut äh gegen die Bayern äh aussehen werden und gute Punkte holen werden, weil die Bayern sind im Moment gerade ohne Kane weiterhin re"
+    }
+   ]
+  },
+  "Mittelstädt": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
+     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Das sind halt keine Spieler wie 'nen Kimmich, den du dir holst oder 'nen Schlotterbeck oder 'nen Uduokhai oder wen auch immer, Mittelstädt."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "TOP 10 KICKBASE SPIELER für die Rückrunde - Bundesliga Topspieler RANKING I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=k7-rd-GXark",
+     "date": "2026-12-23",
+     "kind": "buy",
+     "quote": "Für mich ist Mittelstädt in dieser Saison absoluter Unterschiedsspieler"
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "TOP 3 Kickbase Verteidiger für die Rückrunde 📈 I Kickbaseking",
+     "url": "https://www.youtube.com/shorts/-RY3dGcJ-2E",
+     "date": "2026-12-26",
+     "kind": "buy",
+     "quote": "den Mann würde ich mir auch safe einpacken, auch wenn er teuer ist"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "buy",
+     "quote": "Mittelstädt für mich absoluter Nobrainer, auf den würde ich 100 prozentig gehen"
+    }
+   ]
+  },
+  "Schlotterbeck": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
+     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Das sind halt keine Spieler wie 'nen Kimmich, den du dir holst oder 'nen Schlotterbeck oder 'nen Uduokhai oder wen auch immer, Mittelstädt."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
+     "date": "2026-12-25",
+     "kind": "mention",
+     "quote": "Schlotterbeck, Diaby ist teurer."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "buy",
+     "quote": "Schlotterbeck genauso, auf den würde ich auch gehen"
+    }
+   ]
+  },
   "Gutiérrez": {
    "creators": [
     {
@@ -1060,6 +812,18 @@
      "date": "2026-12-21",
      "kind": "buy",
      "quote": "Da würde ich lieber auf einen Gruda gehen, El Aynaoui, Bansé, Baumgartner, Nusa"
+    }
+   ]
+  },
+  "Bischof": {
+   "creators": [
+    {
+     "source": "KickbaseKing",
+     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
+     "date": "2026-12-25",
+     "kind": "mention",
+     "quote": "Bischof Bischof ist weg, [schnauben] Chat."
     }
    ]
   },
@@ -1136,6 +900,26 @@
      "date": "2026-12-21",
      "kind": "buy",
      "quote": "Einen Diaby ist sehr, sehr interessant"
+    }
+   ]
+  },
+  "García": {
+   "creators": [
+    {
+     "source": "KickbaseKing",
+     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
+     "date": "2026-12-25",
+     "kind": "mention",
+     "quote": "Also, ich denke mal Odell, Kimmich, Nüsca, Garcia, Schick, die werden alle weg sein."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "TOP 10 KICKBASE SPIELER für die Rückrunde - Bundesliga Topspieler RANKING I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=k7-rd-GXark",
+     "date": "2026-12-23",
+     "kind": "buy",
+     "quote": "Aleix Garcia, wenn ihr den im Team habt, ihr macht absolut nichts falsch"
     }
    ]
   },
@@ -1391,6 +1175,34 @@
     }
    ]
   },
+  "Pieper": {
+   "creators": [
+    {
+     "source": "Kickbase United",
+     "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
+     "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Ich hätte auch Pieper nehmen können, kostet aber schon 20 Millionen, deswegen habe ich mich da auch für den günstigeren Spieler entschieden."
+    },
+    {
+     "source": "Kickbase United",
+     "title": "Kickbase mit oder ohne Reset: Diese 11 Spieler solltet ihr jetzt kaufen für nach der Winterpause!",
+     "url": "https://www.youtube.com/watch?v=T8ddm5NJa-s",
+     "date": "2026-12-22",
+     "kind": "buy",
+     "quote": "Also da macht man so oder so nichts falsch. Sehr, sehr interessant als Spieler"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "buy",
+     "quote": "Auf Pieper würde ich gehen"
+    }
+   ]
+  },
   "Rômulo": {
    "creators": [
     {
@@ -1420,6 +1232,18 @@
      "date": "2026-12-21",
      "kind": "buy",
      "quote": "Lienhart sehr geil, Suzuki sehr geil"
+    }
+   ]
+  },
+  "Svensson": {
+   "creators": [
+    {
+     "source": "Kickbase United",
+     "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
+     "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
+     "date": "2026-12-23",
+     "kind": "buy",
+     "quote": "mit 16,9 Millionen bei einer Spitzenmannschaft, das ist sehr sehr gut"
     }
    ]
   },
