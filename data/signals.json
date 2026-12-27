@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T05:37+00:00",
+ "generated": "2026-12-27T06:42+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -519,6 +519,34 @@
     }
    ]
   },
+  "Chabot": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Genau dasselbe gilt für 'nen Chabot, genau dasselbe gilt für 'nen Kleindienst."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
+     "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "unique ist, ist 'n Jeff Chabot und das liegt aber auch nur daran, dass der gerade halt einfach 10 Millionen zu günstig ist."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
+     "date": "2026-12-25",
+     "kind": "mention",
+     "quote": "Ach, Derry Chabot."
+    }
+   ]
+  },
   "García": {
    "creators": [
     {
@@ -544,6 +572,50 @@
      "date": "2026-12-23",
      "kind": "buy",
      "quote": "Aleix Garcia, wenn ihr den im Team habt, ihr macht absolut nichts falsch"
+    }
+   ]
+  },
+  "Kane": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Ich werde auf jeden Fall auch auf einen Big Boy gehen, deswegen habe ich auch die drei Spieler behalten, weil die halt alle sehr günstig sind und ähm ja, werde "
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
+     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Selbst bei einem Kane konnte es schief gehen, da wirst du halt maximal geknallt."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
+     "date": "2026-12-25",
+     "kind": "mention",
+     "quote": "Also war schon gut, aber jetzt Und wenn der wieder fit ist, kommt Kane bald auch wieder zurück."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "TOP 10 KICKBASE SPIELER für die Rückrunde - Bundesliga Topspieler RANKING I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=k7-rd-GXark",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Jetzt kommen wir zum Top-Stürmer in diesem Ranking und das ist nicht Harry Kane."
+    },
+    {
+     "source": "Kickbase United",
+     "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
+     "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Ich denke, dass die beiden gut äh gegen die Bayern äh aussehen werden und gute Punkte holen werden, weil die Bayern sind im Moment gerade ohne Kane weiterhin re"
     }
    ]
   },
@@ -683,18 +755,6 @@
     }
    ]
   },
-  "Musiala": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
-     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
-     "date": "2026-12-23",
-     "kind": "mention",
-     "quote": "Musiala hat sich dann direkt auch wieder nach einem Spiel verletzt."
-    }
-   ]
-  },
   "Philipp": {
    "creators": [
     {
@@ -740,6 +800,30 @@
      "date": "2026-12-21",
      "kind": "buy",
      "quote": "Auf Pieper würde ich gehen"
+    }
+   ]
+  },
+  "Poulsen": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Natürlich ist es bei mir auch gut gelaufen mit sowas wie 'nem Yussuf Poulsen und so weiter, aber ich habe das erste Mal in, boah, jetzt muss ich überlegen, seit"
+    }
+   ]
+  },
+  "Sander": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Mein KICKBASE Hinrunden Rückblick! 🏆 Fehler & Teams",
+     "url": "https://www.youtube.com/watch?v=DSD036w3wBY",
+     "date": "2026-12-23",
+     "kind": "mention",
+     "quote": "Ja, da hatte ich wieder ein bisschen die Borussia Mönchengladbach Krankheit mit Bolin und mit Sander."
     }
    ]
   },
@@ -851,7 +935,7 @@
     }
    ]
   },
-  "Querfeld": {
+  "Reis": {
    "creators": [
     {
      "source": "Kickbase Guide",
@@ -859,7 +943,7 @@
      "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
      "date": "2026-12-24",
      "kind": "mention",
-     "quote": "kann man die Kohle einfach für die großen Spieler benutzen und sich dann Leute holen wie, ihr habt's auch gerade schon in der Ansicht gesehen, wie 'n Ilic, 'n S"
+     "quote": "Selbst wenn die gar nicht mal so doll fallen und selbst wenn die irgendwie cooles Potential haben oder was auch immer, in den meisten Fällen, selbst wenn man zu"
     }
    ]
   },
@@ -872,6 +956,18 @@
      "date": "2026-12-24",
      "kind": "mention",
      "quote": "Bei dem gehe ich auf Matchups und natürlich auch, weil Baum die Rote gesehen hat."
+    }
+   ]
+  },
+  "Fábio Silva": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
+     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
+     "date": "2026-12-24",
+     "kind": "mention",
+     "quote": "Wenn Silva am Wochenende nicht bzw."
     }
    ]
   },
@@ -916,18 +1012,6 @@
      "date": "2026-12-21",
      "kind": "buy",
      "quote": "ich würde auch sagen, dass ich ihn jetzt definitiv eintüten würde"
-    }
-   ]
-  },
-  "Skarke": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "DIESE FEHLER MUSST DU ZUM RESET VERMEIDEN!🚨",
-     "url": "https://www.youtube.com/watch?v=R6lKp6K7L_8",
-     "date": "2026-12-24",
-     "kind": "mention",
-     "quote": "ein Skarke, den habe ich halt zugelost bekommen, war jetzt kein Skill oder so, weil ich den von Anfang an habe."
     }
    ]
   },
@@ -1359,30 +1443,6 @@
     }
    ]
   },
-  "Aebischer": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "buy",
-     "quote": "gerade für den Anfang nach dem Reset ist es aus meiner Sicht 'n No-Brainer, den einzustellen"
-    }
-   ]
-  },
-  "Karazor": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "buy",
-     "quote": "für mich nicht nur eine Kaufempfehlung, sondern ein Preis-Leistung sehr sehr attraktiver Spieler"
-    }
-   ]
-  },
   "Hložek": {
    "creators": [
     {
@@ -1508,5 +1568,10 @@
    ]
   }
  },
- "errors": []
+ "errors": [
+  "@kickbaseguide: HTTP Error 503: Service Unavailable",
+  "@KickbaseKing: HTTP Error 503: Service Unavailable",
+  "@KickbaseUnited: HTTP Error 503: Service Unavailable",
+  "@Punktelieferanten: HTTP Error 503: Service Unavailable"
+ ]
 }

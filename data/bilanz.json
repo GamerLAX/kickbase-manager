@@ -752,6 +752,222 @@
     }
    ],
    "sell": []
+  },
+  {
+   "date": "2026-12-26",
+   "league": "Buli 2027",
+   "buys": [
+    {
+     "name": "Kimmich",
+     "team": "FCB",
+     "mv": 53602429,
+     "bid": 60100000
+    },
+    {
+     "name": "Schick",
+     "team": "B04",
+     "mv": 36916786,
+     "bid": 41576000
+    },
+    {
+     "name": "Schlotterbeck",
+     "team": "BVB",
+     "mv": 34512368,
+     "bid": 38172000
+    },
+    {
+     "name": "Führich",
+     "mv": 24170525,
+     "bid": 25127000
+    },
+    {
+     "name": "Treu",
+     "mv": 15570509,
+     "bid": 15909000
+    }
+   ],
+   "wait": [
+    {
+     "name": "Kade",
+     "team": "FCA",
+     "mv": 18333111
+    },
+    {
+     "name": "Suzuki",
+     "team": "SCF",
+     "mv": 23765024
+    },
+    {
+     "name": "Diaby",
+     "team": "B04",
+     "mv": 21378777
+    },
+    {
+     "name": "Sylla",
+     "team": "S04",
+     "mv": 4838299
+    }
+   ],
+   "sell": []
+  },
+  {
+   "date": "2026-12-26",
+   "league": "Flutlicht-Mast",
+   "buys": [
+    {
+     "name": "Futkeu",
+     "team": "SVE",
+     "mv": 9520396,
+     "bid": 10270000
+    },
+    {
+     "name": "Sylla",
+     "team": "S04",
+     "mv": 4838299,
+     "bid": 5433000
+    },
+    {
+     "name": "Massengo",
+     "mv": 5760952,
+     "bid": 6209000
+    },
+    {
+     "name": "Leszczynski",
+     "mv": 1920958,
+     "bid": 2210000
+    },
+    {
+     "name": "Jeong",
+     "mv": 1497831,
+     "bid": 1723000
+    }
+   ],
+   "wait": [
+    {
+     "name": "Fellhauer",
+     "team": "FCA",
+     "mv": 11728286
+    },
+    {
+     "name": "Chaïbi",
+     "team": "SGE",
+     "mv": 18468459
+    },
+    {
+     "name": "Zimmerschied",
+     "team": "SVE",
+     "mv": 4893723
+    }
+   ],
+   "sell": []
+  },
+  {
+   "date": "2026-12-26",
+   "league": "Serhou Guirassiuuuuuuuuuu Liga",
+   "buys": [
+    {
+     "name": "Kimmich",
+     "team": "FCB",
+     "mv": 53602429,
+     "bid": 60100000
+    },
+    {
+     "name": "Hein",
+     "team": "SVW",
+     "mv": 16024240,
+     "bid": 17494000
+    },
+    {
+     "name": "Meyer",
+     "mv": 5100115,
+     "bid": 5627000
+    },
+    {
+     "name": "Machida",
+     "team": "TSG",
+     "mv": 17465984,
+     "bid": 18653000
+    },
+    {
+     "name": "Pieper",
+     "team": "SVW",
+     "mv": 20267891,
+     "bid": 23031000
+    }
+   ],
+   "wait": [
+    {
+     "name": "Quansah",
+     "team": "B04",
+     "mv": 25300347
+    },
+    {
+     "name": "Baumgartner",
+     "team": "RBL",
+     "mv": 18640546
+    },
+    {
+     "name": "Santos",
+     "team": "SGE",
+     "mv": 1621815
+    }
+   ],
+   "sell": []
+  },
+  {
+   "date": "2026-12-26",
+   "league": "Sunday League",
+   "buys": [
+    {
+     "name": "Castello Jr.",
+     "mv": 20942473,
+     "bid": 22273000
+    },
+    {
+     "name": "Suzuki",
+     "team": "SCF",
+     "mv": 23765024,
+     "bid": 24742000
+    },
+    {
+     "name": "Matanović",
+     "mv": 30301475,
+     "bid": 30777000
+    },
+    {
+     "name": "Obermair",
+     "mv": 9939036,
+     "bid": 10327000
+    },
+    {
+     "name": "Itakura",
+     "mv": 1595431,
+     "bid": 1835000
+    }
+   ],
+   "wait": [
+    {
+     "name": "Rômulo",
+     "team": "RBL",
+     "mv": 22506241
+    },
+    {
+     "name": "Gosens",
+     "team": "S04",
+     "mv": 6999160
+    },
+    {
+     "name": "Vušković",
+     "team": "HSV",
+     "mv": 12307523
+    },
+    {
+     "name": "Hwang",
+     "team": "S04",
+     "mv": 5614740
+    }
+   ],
+   "sell": []
   }
  ],
  "tips": {
@@ -1140,18 +1356,18 @@
  },
  "result": {
   "buys": {
-   "total": 71,
-   "measured": 28,
-   "good": 14,
-   "up": 27,
-   "paid": 14,
+   "total": 77,
+   "measured": 41,
+   "good": 21,
+   "up": 40,
+   "paid": 20,
    "items": [
     {
      "name": "Nusa",
      "date": "2026-12-21",
-     "to": "2026-12-25",
-     "change": 1.6,
-     "usual": 3.6,
+     "to": "2026-12-26",
+     "change": 2,
+     "usual": 4.6,
      "paid": false,
      "good": false
     },
@@ -1167,9 +1383,9 @@
     {
      "name": "Schlotterbeck",
      "date": "2026-12-21",
-     "to": "2026-12-25",
-     "change": 1.5,
-     "usual": 3.6,
+     "to": "2026-12-26",
+     "change": 1.9,
+     "usual": 4.6,
      "paid": false,
      "good": false
     },
@@ -1194,36 +1410,36 @@
     {
      "name": "Torunarigha",
      "date": "2026-12-21",
-     "to": "2026-12-25",
-     "change": 51.5,
-     "usual": 3.6,
+     "to": "2026-12-26",
+     "change": 69.7,
+     "usual": 4.6,
      "paid": true,
      "good": true
     },
     {
      "name": "Gruda",
      "date": "2026-12-21",
-     "to": "2026-12-25",
-     "change": 2.1,
-     "usual": 3.6,
+     "to": "2026-12-26",
+     "change": 2.7,
+     "usual": 4.6,
      "paid": true,
      "good": false
     },
     {
      "name": "Asllani",
      "date": "2026-12-21",
-     "to": "2026-12-25",
-     "change": 5.1,
-     "usual": 3.6,
+     "to": "2026-12-26",
+     "change": 6.3,
+     "usual": 4.6,
      "paid": true,
      "good": true
     },
     {
      "name": "Rohr",
      "date": "2026-12-21",
-     "to": "2026-12-25",
-     "change": 3.4,
-     "usual": 3.6,
+     "to": "2026-12-26",
+     "change": 4.1,
+     "usual": 4.6,
      "paid": true,
      "good": false
     },
@@ -1248,28 +1464,28 @@
     {
      "name": "Zagadou",
      "date": "2026-12-22",
-     "to": "2026-12-25",
-     "change": 19.9,
-     "usual": 3.2,
+     "to": "2026-12-26",
+     "change": 25,
+     "usual": 4.2,
      "paid": true,
      "good": true
     },
     {
      "name": "Diaby",
      "date": "2026-12-22",
-     "to": "2026-12-25",
-     "change": 2.7,
-     "usual": 3.2,
+     "to": "2026-12-26",
+     "change": 3.6,
+     "usual": 4.2,
      "paid": true,
      "good": false
     },
     {
      "name": "Svensson",
      "date": "2026-12-22",
-     "to": "2026-12-25",
-     "change": 1.9,
-     "usual": 3.2,
-     "paid": false,
+     "to": "2026-12-26",
+     "change": 2.7,
+     "usual": 4.2,
+     "paid": true,
      "good": false
     },
     {
@@ -1284,9 +1500,9 @@
     {
      "name": "Pavlović",
      "date": "2026-12-22",
-     "to": "2026-12-25",
-     "change": 0.9,
-     "usual": 3.2,
+     "to": "2026-12-26",
+     "change": 1.2,
+     "usual": 4.2,
      "paid": false,
      "good": false
     },
@@ -1300,11 +1516,20 @@
      "good": true
     },
     {
+     "name": "Obermair",
+     "date": "2026-12-23",
+     "to": "2026-12-26",
+     "change": 7.1,
+     "usual": 3.3,
+     "paid": true,
+     "good": true
+    },
+    {
      "name": "Brown",
      "date": "2026-12-23",
-     "to": "2026-12-25",
-     "change": 0.8,
-     "usual": 2.2,
+     "to": "2026-12-26",
+     "change": 1.1,
+     "usual": 3.3,
      "paid": false,
      "good": false
     },
@@ -1338,18 +1563,18 @@
     {
      "name": "Raum",
      "date": "2026-12-23",
-     "to": "2026-12-25",
-     "change": 0.8,
-     "usual": 2.2,
+     "to": "2026-12-26",
+     "change": 1.1,
+     "usual": 3.3,
      "paid": false,
      "good": false
     },
     {
      "name": "Kübler",
      "date": "2026-12-23",
-     "to": "2026-12-25",
-     "change": 32.8,
-     "usual": 2.2,
+     "to": "2026-12-26",
+     "change": 48.6,
+     "usual": 3.3,
      "paid": true,
      "good": true
     },
@@ -1365,10 +1590,10 @@
     {
      "name": "Karius",
      "date": "2026-12-23",
-     "to": "2026-12-25",
-     "change": 1.6,
-     "usual": 2.2,
-     "paid": false,
+     "to": "2026-12-26",
+     "change": 2.3,
+     "usual": 3.3,
+     "paid": true,
      "good": false
     },
     {
@@ -1376,16 +1601,16 @@
      "date": "2026-12-24",
      "to": "2026-12-25",
      "change": 0.6,
-     "usual": 1.2,
+     "usual": 1.1,
      "paid": false,
      "good": false
     },
     {
      "name": "Meyer",
      "date": "2026-12-24",
-     "to": "2026-12-25",
-     "change": 5.3,
-     "usual": 1.2,
+     "to": "2026-12-26",
+     "change": 10,
+     "usual": 2.1,
      "paid": false,
      "good": true
     },
@@ -1394,19 +1619,248 @@
      "date": "2026-12-24",
      "to": "2026-12-25",
      "change": 0.4,
-     "usual": 1.2,
+     "usual": 1.1,
      "paid": false,
      "good": false
+    },
+    {
+     "name": "Kimmich",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 0.1,
+     "usual": 1,
+     "paid": false,
+     "good": false
+    },
+    {
+     "name": "Schick",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 0.4,
+     "usual": 1,
+     "paid": false,
+     "good": false
+    },
+    {
+     "name": "Sosa",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 0.9,
+     "usual": 1,
+     "paid": false,
+     "good": false
+    },
+    {
+     "name": "Führich",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 0.6,
+     "usual": 1,
+     "paid": false,
+     "good": false
+    },
+    {
+     "name": "Sylla",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 6.3,
+     "usual": 1,
+     "paid": false,
+     "good": true
+    },
+    {
+     "name": "Karaman",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 2.3,
+     "usual": 1,
+     "paid": false,
+     "good": true
+    },
+    {
+     "name": "Jeong",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 24.5,
+     "usual": 1,
+     "paid": true,
+     "good": true
+    },
+    {
+     "name": "Ayhan",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 4.1,
+     "usual": 1,
+     "paid": false,
+     "good": true
+    },
+    {
+     "name": "Castello Jr.",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 0.7,
+     "usual": 1,
+     "paid": false,
+     "good": false
+    },
+    {
+     "name": "Matanović",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 0.3,
+     "usual": 1,
+     "paid": false,
+     "good": false
+    },
+    {
+     "name": "Kohr",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 20.7,
+     "usual": 1,
+     "paid": true,
+     "good": true
+    },
+    {
+     "name": "Itakura",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 21.2,
+     "usual": 1,
+     "paid": true,
+     "good": true
     }
    ]
   },
   "wait": {
-   "total": 15,
-   "measured": 0,
-   "good": 0,
-   "up": 0,
+   "total": 29,
+   "measured": 15,
+   "good": 15,
+   "up": 15,
    "paid": 0,
-   "items": []
+   "items": [
+    {
+     "name": "Suzuki",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 0.7,
+     "usual": 1,
+     "good": true
+    },
+    {
+     "name": "Diaby",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 0.9,
+     "usual": 1,
+     "good": true
+    },
+    {
+     "name": "Wójcik",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 7.8,
+     "usual": 1,
+     "good": true
+    },
+    {
+     "name": "Kleindienst",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 3.5,
+     "usual": 1,
+     "good": true
+    },
+    {
+     "name": "Fellhauer",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 0.4,
+     "usual": 1,
+     "good": true
+    },
+    {
+     "name": "Chaïbi",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 1.1,
+     "usual": 1,
+     "good": true
+    },
+    {
+     "name": "Zimmerschied",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 5.7,
+     "usual": 1,
+     "good": true
+    },
+    {
+     "name": "Quansah",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 0.4,
+     "usual": 1,
+     "good": true
+    },
+    {
+     "name": "Götze",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 6.3,
+     "usual": 1,
+     "good": true
+    },
+    {
+     "name": "Santos",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 19.7,
+     "usual": 1,
+     "good": true
+    },
+    {
+     "name": "Kohr",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 20.7,
+     "usual": 1,
+     "good": true
+    },
+    {
+     "name": "Rômulo",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 0.6,
+     "usual": 1,
+     "good": true
+    },
+    {
+     "name": "Gosens",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 2.4,
+     "usual": 1,
+     "good": true
+    },
+    {
+     "name": "Vušković",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 1.8,
+     "usual": 1,
+     "good": true
+    },
+    {
+     "name": "Ayhan",
+     "date": "2026-12-25",
+     "to": "2026-12-26",
+     "change": 4.1,
+     "usual": 1,
+     "good": true
+    }
+   ]
   },
   "sell": {
    "total": 0,
@@ -1420,16 +1874,16 @@
    "Bredka": {
     "total": 33,
     "measured": 19,
-    "good": 10,
+    "good": 11,
     "up": 19,
     "paid": 0,
     "items": [
      {
       "name": "Ayhan",
       "date": "2026-12-21",
-      "to": "2026-12-25",
-      "change": 17.3,
-      "usual": 3.6,
+      "to": "2026-12-26",
+      "change": 22.1,
+      "usual": 4.6,
       "kind": "buy",
       "good": true
      },
@@ -1445,72 +1899,72 @@
      {
       "name": "Kleindienst",
       "date": "2026-12-21",
-      "to": "2026-12-25",
-      "change": 15.4,
-      "usual": 3.6,
+      "to": "2026-12-26",
+      "change": 19.5,
+      "usual": 4.6,
       "kind": "buy",
       "good": true
      },
      {
       "name": "Füllkrug",
       "date": "2026-12-20",
-      "to": "2026-12-25",
-      "change": 2.2,
-      "usual": 4,
+      "to": "2026-12-26",
+      "change": 2.7,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      },
      {
       "name": "Zimmerschied",
       "date": "2026-12-20",
-      "to": "2026-12-25",
-      "change": 42.4,
-      "usual": 4,
+      "to": "2026-12-26",
+      "change": 50.6,
+      "usual": 4.2,
       "kind": "buy",
       "good": true
      },
      {
       "name": "Futkeu",
       "date": "2026-12-20",
-      "to": "2026-12-25",
-      "change": 17.5,
-      "usual": 4,
+      "to": "2026-12-26",
+      "change": 21,
+      "usual": 4.2,
       "kind": "buy",
       "good": true
      },
      {
       "name": "Posch",
       "date": "2026-12-20",
-      "to": "2026-12-25",
-      "change": 8.9,
-      "usual": 4,
+      "to": "2026-12-26",
+      "change": 10.5,
+      "usual": 4.2,
       "kind": "buy",
       "good": true
      },
      {
       "name": "Diaby",
       "date": "2026-12-21",
-      "to": "2026-12-25",
-      "change": 3.6,
-      "usual": 3.6,
+      "to": "2026-12-26",
+      "change": 4.5,
+      "usual": 4.6,
       "kind": "buy",
       "good": false
      },
      {
       "name": "Chaïbi",
       "date": "2026-12-20",
-      "to": "2026-12-25",
-      "change": 4.3,
-      "usual": 4,
+      "to": "2026-12-26",
+      "change": 5.4,
+      "usual": 4.2,
       "kind": "buy",
       "good": true
      },
      {
       "name": "Raum",
       "date": "2026-12-20",
-      "to": "2026-12-25",
-      "change": 1.7,
-      "usual": 4,
+      "to": "2026-12-26",
+      "change": 2,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      },
@@ -1526,72 +1980,72 @@
      {
       "name": "Gruda",
       "date": "2026-12-20",
-      "to": "2026-12-25",
-      "change": 2.6,
-      "usual": 4,
+      "to": "2026-12-26",
+      "change": 3.1,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      },
      {
       "name": "Baumgartner",
       "date": "2026-12-21",
-      "to": "2026-12-25",
-      "change": 4.9,
-      "usual": 3.6,
+      "to": "2026-12-26",
+      "change": 6.1,
+      "usual": 4.6,
       "kind": "buy",
       "good": true
      },
      {
       "name": "Nusa",
       "date": "2026-12-20",
-      "to": "2026-12-25",
-      "change": 1.9,
-      "usual": 4,
+      "to": "2026-12-26",
+      "change": 2.3,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      },
      {
       "name": "Schlotterbeck",
       "date": "2026-12-20",
-      "to": "2026-12-25",
-      "change": 1.7,
-      "usual": 4,
+      "to": "2026-12-26",
+      "change": 2.1,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      },
      {
       "name": "Suzuki",
       "date": "2026-12-20",
-      "to": "2026-12-25",
-      "change": 3.6,
-      "usual": 4,
+      "to": "2026-12-26",
+      "change": 4.3,
+      "usual": 4.2,
       "kind": "buy",
-      "good": false
+      "good": true
      },
      {
       "name": "Mittelstädt",
       "date": "2026-12-20",
-      "to": "2026-12-25",
-      "change": 1.6,
-      "usual": 4,
+      "to": "2026-12-26",
+      "change": 2,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      },
      {
       "name": "Machida",
       "date": "2026-12-20",
-      "to": "2026-12-25",
-      "change": 4.9,
-      "usual": 4,
+      "to": "2026-12-26",
+      "change": 6.1,
+      "usual": 4.2,
       "kind": "buy",
       "good": true
      },
      {
       "name": "Kleindienst",
       "date": "2026-12-21",
-      "to": "2026-12-25",
-      "change": 15.4,
-      "usual": 3.6,
+      "to": "2026-12-26",
+      "change": 19.5,
+      "usual": 4.6,
       "kind": "buy",
       "good": true
      }
@@ -1624,63 +2078,63 @@
      {
       "name": "Ayhan",
       "date": "2026-12-21",
-      "to": "2026-12-25",
-      "change": 17.3,
-      "usual": 3.6,
+      "to": "2026-12-26",
+      "change": 22.1,
+      "usual": 4.6,
       "kind": "buy",
       "good": true
      },
      {
       "name": "Hwang",
       "date": "2026-12-21",
-      "to": "2026-12-25",
-      "change": 30.6,
-      "usual": 3.6,
+      "to": "2026-12-26",
+      "change": 37,
+      "usual": 4.6,
       "kind": "buy",
       "good": true
      },
      {
       "name": "Svensson",
       "date": "2026-12-22",
-      "to": "2026-12-25",
-      "change": 1.9,
-      "usual": 3.2,
+      "to": "2026-12-26",
+      "change": 2.7,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      },
      {
       "name": "Machida",
       "date": "2026-12-22",
-      "to": "2026-12-25",
-      "change": 3.6,
-      "usual": 3.2,
+      "to": "2026-12-26",
+      "change": 4.7,
+      "usual": 4.2,
       "kind": "buy",
       "good": true
      },
      {
       "name": "Baumgartner",
       "date": "2026-12-22",
-      "to": "2026-12-25",
-      "change": 3.7,
-      "usual": 3.2,
+      "to": "2026-12-26",
+      "change": 4.9,
+      "usual": 4.2,
       "kind": "buy",
       "good": true
      },
      {
       "name": "Asllani",
       "date": "2026-12-22",
-      "to": "2026-12-25",
-      "change": 3.8,
-      "usual": 3.2,
+      "to": "2026-12-26",
+      "change": 5,
+      "usual": 4.2,
       "kind": "buy",
       "good": true
      },
      {
       "name": "Kade",
       "date": "2026-12-22",
-      "to": "2026-12-25",
-      "change": 2.6,
-      "usual": 3.2,
+      "to": "2026-12-26",
+      "change": 3.4,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      }
@@ -1688,80 +2142,98 @@
    },
    "KickbaseKing": {
     "total": 17,
-    "measured": 8,
+    "measured": 10,
     "good": 0,
-    "up": 8,
+    "up": 10,
     "paid": 0,
     "items": [
      {
       "name": "Mittelstädt",
       "date": "2026-12-22",
-      "to": "2026-12-25",
-      "change": 1.1,
-      "usual": 3.2,
+      "to": "2026-12-26",
+      "change": 1.5,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      },
      {
       "name": "Díaz",
       "date": "2026-12-22",
-      "to": "2026-12-25",
-      "change": 0.8,
-      "usual": 3.2,
+      "to": "2026-12-26",
+      "change": 1.1,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      },
      {
       "name": "García",
       "date": "2026-12-22",
-      "to": "2026-12-25",
-      "change": 0.9,
-      "usual": 3.2,
+      "to": "2026-12-26",
+      "change": 1.2,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      },
      {
       "name": "Pavlović",
       "date": "2026-12-22",
-      "to": "2026-12-25",
-      "change": 0.9,
-      "usual": 3.2,
+      "to": "2026-12-26",
+      "change": 1.2,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      },
      {
       "name": "Schick",
       "date": "2026-12-22",
-      "to": "2026-12-25",
-      "change": 1.2,
-      "usual": 3.2,
+      "to": "2026-12-26",
+      "change": 1.7,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      },
      {
       "name": "Nusa",
       "date": "2026-12-22",
-      "to": "2026-12-25",
-      "change": 1.2,
-      "usual": 3.2,
+      "to": "2026-12-26",
+      "change": 1.6,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      },
      {
       "name": "Kimmich",
       "date": "2026-12-22",
-      "to": "2026-12-25",
-      "change": 0.2,
-      "usual": 3.2,
+      "to": "2026-12-26",
+      "change": 0.3,
+      "usual": 4.2,
       "kind": "buy",
       "good": false
      },
      {
       "name": "Veerman",
       "date": "2026-12-24",
-      "to": "2026-12-25",
-      "change": 1,
-      "usual": 1.2,
+      "to": "2026-12-26",
+      "change": 2.1,
+      "usual": 2.1,
+      "kind": "buy",
+      "good": false
+     },
+     {
+      "name": "Raum",
+      "date": "2026-12-25",
+      "to": "2026-12-26",
+      "change": 0.4,
+      "usual": 1,
+      "kind": "buy",
+      "good": false
+     },
+     {
+      "name": "Mittelstädt",
+      "date": "2026-12-25",
+      "to": "2026-12-26",
+      "change": 0.4,
+      "usual": 1,
       "kind": "buy",
       "good": false
      }
