@@ -995,7 +995,7 @@
      "name": "Schlotterbeck",
      "team": "BVB",
      "mv": 34645677,
-     "bid": 38315000
+     "bid": 37622000
     },
     {
      "name": "Poulsen",
@@ -1033,12 +1033,6 @@
    "league": "Flutlicht-Mast",
    "buys": [
     {
-     "name": "Futkeu",
-     "team": "SVE",
-     "mv": 9780604,
-     "bid": 10518000
-    },
-    {
      "name": "Massengo",
      "team": "FCA",
      "mv": 6002718,
@@ -1049,6 +1043,12 @@
      "team": "FCU",
      "mv": 1779903,
      "bid": 2047000
+    },
+    {
+     "name": "Futkeu",
+     "team": "SVE",
+     "mv": 9780604,
+     "bid": 10323000
     },
     {
      "name": "Pejčinović",
@@ -1108,13 +1108,13 @@
      "name": "Machida",
      "team": "TSG",
      "mv": 17648468,
-     "bid": 18833000
+     "bid": 18480000
     },
     {
-     "name": "Pieper",
-     "team": "SVW",
-     "mv": 20059493,
-     "bid": 22792000
+     "name": "Kade",
+     "team": "FCA",
+     "mv": 18463263,
+     "bid": 19313000
     }
    ],
    "wait": [
@@ -1587,7 +1587,7 @@
  },
  "result": {
   "buys": {
-   "total": 81,
+   "total": 82,
    "measured": 51,
    "good": 29,
    "up": 50,
