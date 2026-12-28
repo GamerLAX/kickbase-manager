@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T08:42+00:00",
+ "generated": "2026-12-28T10:47+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -401,44 +401,6 @@
     }
    ]
   },
-  "Raum": {
-   "news": [
-    {
-     "source": "kicker Bundesliga News",
-     "title": "Kritik am Bayer-Kader? Rolfes: \"Erinnert mich ein wenig an den Herbst 2022\"",
-     "url": "https://www.kicker.de/kritik-am-bayer-kader-rolfes-erinnert-mich-ein-wenig-an-den-herbst-2022-1282438/artikel#omrss",
-     "date": "2026-12-25",
-     "kind": "neutral",
-     "quote": "Und wirft drei Namen für die Nationalelf der Zukunft in den Raum."
-    }
-   ],
-   "creators": [
-    {
-     "source": "KickbaseKing",
-     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
-     "date": "2026-12-25",
-     "kind": "mention",
-     "quote": "Pavlovic, Raum ist fast 75 Millionen."
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "TOP 3 Kickbase Verteidiger für die Rückrunde 📈 I Kickbaseking",
-     "url": "https://www.youtube.com/shorts/-RY3dGcJ-2E",
-     "date": "2026-12-26",
-     "kind": "buy",
-     "quote": "Richtig geiles Punktepotenzial, auch wenn der ziemlich teuer ist"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
-     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
-     "date": "2026-12-21",
-     "kind": "buy",
-     "quote": "auf Castello, Orban und Raum, das sind wirklich für mich auch absolute Nobrainer in der Verteidigung"
-    }
-   ]
-  },
   "Itakura": {
    "news": [
     {
@@ -744,6 +706,34 @@
      "date": "2026-12-26",
      "kind": "buy",
      "quote": "holt er euch die grünen Balken, also safe mitnehmen"
+    }
+   ]
+  },
+  "Raum": {
+   "creators": [
+    {
+     "source": "KickbaseKing",
+     "title": "Habe ich GEKOCHT? Mein KICKBASE Rückrunden Draft + Ersten Käufe nach dem Reset I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=Yz0ZmsZDiCI",
+     "date": "2026-12-25",
+     "kind": "mention",
+     "quote": "Pavlovic, Raum ist fast 75 Millionen."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "TOP 3 Kickbase Verteidiger für die Rückrunde 📈 I Kickbaseking",
+     "url": "https://www.youtube.com/shorts/-RY3dGcJ-2E",
+     "date": "2026-12-26",
+     "kind": "buy",
+     "quote": "Richtig geiles Punktepotenzial, auch wenn der ziemlich teuer ist"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIESE SPIELER SOLLTET IHR ZUM RESET AUF DEM ZETTEL HABEN!🚨 I KICKBASE",
+     "url": "https://www.youtube.com/watch?v=tyXZBsgDUVw",
+     "date": "2026-12-21",
+     "kind": "buy",
+     "quote": "auf Castello, Orban und Raum, das sind wirklich für mich auch absolute Nobrainer in der Verteidigung"
     }
    ]
   },
