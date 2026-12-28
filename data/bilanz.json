@@ -1105,28 +1105,28 @@
      "bid": 17490000
     },
     {
+     "name": "Machida",
+     "team": "TSG",
+     "mv": 17648468,
+     "bid": 18833000
+    },
+    {
      "name": "Pieper",
      "team": "SVW",
      "mv": 20059493,
      "bid": 22792000
-    },
-    {
-     "name": "Kade",
-     "team": "FCA",
-     "mv": 18463263,
-     "bid": 19313000
     }
    ],
    "wait": [
     {
-     "name": "Asllani",
-     "team": "TSG",
-     "mv": 19563471
-    },
-    {
      "name": "Baumgartner",
      "team": "RBL",
      "mv": 18860946
+    },
+    {
+     "name": "Santos",
+     "team": "SGE",
+     "mv": 1857258
     },
     {
      "name": "Assignon",
@@ -1587,7 +1587,7 @@
  },
  "result": {
   "buys": {
-   "total": 82,
+   "total": 81,
    "measured": 51,
    "good": 29,
    "up": 50,
