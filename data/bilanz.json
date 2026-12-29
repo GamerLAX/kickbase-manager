@@ -980,16 +980,16 @@
      "bid": 60145000
     },
     {
-     "name": "Gnabry",
-     "team": "FCB",
-     "mv": 13644730,
-     "bid": 14672000
-    },
-    {
      "name": "Gutiérrez",
      "team": "B04",
      "mv": 31124726,
      "bid": 32232000
+    },
+    {
+     "name": "Gnabry",
+     "team": "FCB",
+     "mv": 13644730,
+     "bid": 14399000
     },
     {
      "name": "Schlotterbeck",
@@ -1146,16 +1146,16 @@
    "league": "Sunday League",
    "buys": [
     {
-     "name": "Karazor",
-     "team": "VfB",
-     "mv": 7904173,
-     "bid": 8575000
-    },
-    {
      "name": "Obermair",
      "team": "SCP",
      "mv": 10140171,
      "bid": 10593000
+    },
+    {
+     "name": "Karazor",
+     "team": "VfB",
+     "mv": 7904173,
+     "bid": 8417000
     },
     {
      "name": "Itakura",

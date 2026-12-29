@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T12:10+00:00",
+ "generated": "2026-12-29T13:33+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -454,14 +454,6 @@
   "Ayhan": {
    "creators": [
     {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "buy",
-     "quote": "absolut ein absoluter Nobrainer für den Preis. Kann man sich zu 100% eintüten"
-    },
-    {
      "source": "Kickbase United",
      "title": "Kickbase mit oder ohne Reset: Diese 11 Spieler solltet ihr jetzt kaufen für nach der Winterpause!",
      "url": "https://www.youtube.com/watch?v=T8ddm5NJa-s",
@@ -474,64 +466,12 @@
   "Gnabry": {
    "creators": [
     {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "buy",
-     "quote": "Overpay kannst du auf jeden Fall machen ohne Bedenken mit die größte Kaufempfehlung in diesem Video"
-    },
-    {
      "source": "Kickbase United",
      "title": "Kickbase mit oder ohne Reset: Diese 11 Spieler solltet ihr jetzt kaufen für nach der Winterpause!",
      "url": "https://www.youtube.com/watch?v=T8ddm5NJa-s",
      "date": "2026-12-22",
      "kind": "buy",
      "quote": "Insofern ganz, ganz stark und äh so einen muss man sich auf jeden Fall holen"
-    }
-   ]
-  },
-  "Karazor": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "buy",
-     "quote": "für mich nicht nur eine Kaufempfehlung, sondern ein Preis-Leistung sehr sehr attraktiver Spieler"
-    }
-   ]
-  },
-  "Kleindienst": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "buy",
-     "quote": "ein Kleindienst musst du eintüten für den Preis"
-    }
-   ]
-  },
-  "Hložek": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN PREISLEISTUNGSSPIELER IN KICKBASE!🚨",
-     "url": "https://www.youtube.com/watch?v=PuP8nMnN0dQ",
-     "date": "2026-12-22",
-     "kind": "buy",
-     "quote": "Ich würde auf jeden Fall diesen Mann mir eintüten"
-    },
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase mit oder ohne Reset: Diese 11 Spieler solltet ihr jetzt kaufen für nach der Winterpause!",
-     "url": "https://www.youtube.com/watch?v=T8ddm5NJa-s",
-     "date": "2026-12-22",
-     "kind": "buy",
-     "quote": "Stürmermarkt ist ja sowieso ein bisschen schwierig und dann ist ein Logez so für den Start erstmal auf jeden Fall sehr sehr äh stark"
     }
    ]
   },
@@ -544,6 +484,18 @@
      "date": "2026-12-22",
      "kind": "buy",
      "quote": "Also da macht man so oder so nichts falsch. Sehr, sehr interessant als Spieler"
+    }
+   ]
+  },
+  "Hložek": {
+   "creators": [
+    {
+     "source": "Kickbase United",
+     "title": "Kickbase mit oder ohne Reset: Diese 11 Spieler solltet ihr jetzt kaufen für nach der Winterpause!",
+     "url": "https://www.youtube.com/watch?v=T8ddm5NJa-s",
+     "date": "2026-12-22",
+     "kind": "buy",
+     "quote": "Stürmermarkt ist ja sowieso ein bisschen schwierig und dann ist ein Logez so für den Start erstmal auf jeden Fall sehr sehr äh stark"
     }
    ]
   },
