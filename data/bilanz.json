@@ -1093,16 +1093,16 @@
      "bid": 13983000
     },
     {
-     "name": "Kimmich",
-     "team": "FCB",
-     "mv": 53643863,
-     "bid": 60145000
-    },
-    {
      "name": "Hein",
      "team": "SVW",
      "mv": 16024240,
      "bid": 17490000
+    },
+    {
+     "name": "Kimmich",
+     "team": "FCB",
+     "mv": 53643863,
+     "bid": 60145000
     },
     {
      "name": "Machida",
