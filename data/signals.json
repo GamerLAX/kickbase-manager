@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T08:05+00:00",
+ "generated": "2026-12-29T10:19+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -424,18 +424,6 @@
      "date": "2026-12-25",
      "kind": "mention",
      "quote": "Und ihr habt's gesehen, es ist Füllkrug Aslani geworden."
-    }
-   ]
-  },
-  "Itakura": {
-   "news": [
-    {
-     "source": "Bundesliga: Alle Fußball-News, Highlights und Spiele",
-     "title": "Mohya begeistert, Itakura enttäuscht",
-     "url": "https://www.sportschau.de/regional/wdr/wdr-mohya-begeistert-itakura-enttaeuscht-100.html",
-     "date": "2026-12-26",
-     "kind": "neutral",
-     "quote": "Mohya begeistert, Itakura enttäuscht."
     }
    ]
   },
