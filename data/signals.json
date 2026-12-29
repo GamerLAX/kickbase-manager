@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T06:49+00:00",
+ "generated": "2026-12-29T08:05+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -968,11 +968,5 @@
    ]
   }
  },
- "errors": [
-  "@kickbaseguide: HTTP Error 503: Service Unavailable",
-  "@Bredka: HTTP Error 503: Service Unavailable",
-  "@KickbaseKing: HTTP Error 503: Service Unavailable",
-  "@KickbaseUnited: HTTP Error 503: Service Unavailable",
-  "@Punktelieferanten: HTTP Error 503: Service Unavailable"
- ]
+ "errors": []
 }
