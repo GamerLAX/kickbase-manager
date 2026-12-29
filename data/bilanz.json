@@ -986,16 +986,16 @@
      "bid": 32232000
     },
     {
-     "name": "Gnabry",
-     "team": "FCB",
-     "mv": 13644730,
-     "bid": 14399000
-    },
-    {
      "name": "Schlotterbeck",
      "team": "BVB",
      "mv": 34645677,
      "bid": 37622000
+    },
+    {
+     "name": "Gnabry",
+     "team": "FCB",
+     "mv": 13644730,
+     "bid": 14126000
     },
     {
      "name": "Poulsen",
