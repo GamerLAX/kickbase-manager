@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T11:37+00:00",
+ "generated": "2026-12-30T17:37+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -407,98 +407,6 @@
     }
    ]
   },
-  "Svensson": {
-   "creators": [
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
-     "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
-     "date": "2026-12-23",
-     "kind": "buy",
-     "quote": "mit 16,9 Millionen bei einer Spitzenmannschaft, das ist sehr sehr gut"
-    }
-   ]
-  },
-  "Castello Jr.": {
-   "creators": [
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
-     "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
-     "date": "2026-12-23",
-     "kind": "buy",
-     "quote": "Insofern Lukebakio finde ich sehr sehr interessant für den Auftakt nach der Winterpause"
-    }
-   ]
-  },
-  "Machida": {
-   "creators": [
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
-     "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
-     "date": "2026-12-23",
-     "kind": "buy",
-     "quote": "wirklich einer der besten Punkter und deswegen Machida sehr sehr interessant"
-    }
-   ]
-  },
-  "Baumgartner": {
-   "creators": [
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
-     "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
-     "date": "2026-12-23",
-     "kind": "buy",
-     "quote": "deswegen Baumgartner sehr, sehr interessant. 17,8 Millionen"
-    }
-   ]
-  },
-  "Chaïbi": {
-   "creators": [
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
-     "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
-     "date": "2026-12-23",
-     "kind": "buy",
-     "quote": "17,6 Millionen ist für so einen Top-Mann direkt nach der Winterpause auch echt in Ordnung"
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "Overrated oder Underrated KICKBASE Edition 👍👎 I Kickbaseking",
-     "url": "https://www.youtube.com/shorts/wsI8ZqXpULg",
-     "date": "2026-12-24",
-     "kind": "buy",
-     "quote": "Würde ich mir holen. Underrated"
-    }
-   ]
-  },
-  "Asllani": {
-   "creators": [
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
-     "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
-     "date": "2026-12-23",
-     "kind": "buy",
-     "quote": "Aslani auf jeden Fall ein sehr, sehr interessanter Mann"
-    }
-   ]
-  },
-  "Kade": {
-   "creators": [
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase-Spieler 15–25 Mio. mit & ohne Reset | 11 Top-Transfers für nach der Winterpause!",
-     "url": "https://www.youtube.com/watch?v=BqVR81cZOeY",
-     "date": "2026-12-23",
-     "kind": "buy",
-     "quote": "aber jetzt kann man ihn auf jeden Fall holen"
-    }
-   ]
-  },
   "Veerman": {
    "creators": [
     {
@@ -508,6 +416,18 @@
      "date": "2026-12-24",
      "kind": "buy",
      "quote": "Wenn man von Dortmund einen holen will, dann Veerman"
+    }
+   ]
+  },
+  "Chaïbi": {
+   "creators": [
+    {
+     "source": "KickbaseKing",
+     "title": "Overrated oder Underrated KICKBASE Edition 👍👎 I Kickbaseking",
+     "url": "https://www.youtube.com/shorts/wsI8ZqXpULg",
+     "date": "2026-12-24",
+     "kind": "buy",
+     "quote": "Würde ich mir holen. Underrated"
     }
    ]
   },
