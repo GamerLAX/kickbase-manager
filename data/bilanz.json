@@ -1211,15 +1211,15 @@
      "bid": 18460000
     },
     {
-     "name": "Knauff",
-     "mv": 12466682,
-     "bid": 12864000
-    },
-    {
      "name": "Schlotterbeck",
      "team": "BVB",
      "mv": 34905612,
      "bid": 37897000
+    },
+    {
+     "name": "Knauff",
+     "mv": 12466682,
+     "bid": 12864000
     },
     {
      "name": "Ribeiro",
@@ -1390,15 +1390,15 @@
      "bid": 9576000
     },
     {
+     "name": "Stanišić",
+     "mv": 21144976,
+     "bid": 21615000
+    },
+    {
      "name": "Torunarigha",
      "team": "HSV",
      "mv": 3429733,
      "bid": 3945000
-    },
-    {
-     "name": "Stanišić",
-     "mv": 21144976,
-     "bid": 21615000
     }
    ],
    "wait": [
