@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-30T17:37+00:00",
+ "generated": "2026-12-30T19:44+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
-  "days_to_restart": 9,
+  "days_to_restart": 8,
   "restart": "2027-01-08T19:30:00+00:00",
   "next_matchday": 15,
   "kickoff": "2027-01-08T19:30:00+00:00"
@@ -404,6 +404,42 @@
      "date": "2026-12-28",
      "kind": "neutral",
      "quote": "Fischers Frühstart und die Risiko-Abwägung im Fall Kohr."
+    }
+   ]
+  },
+  "Regeer": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
+     "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
+     "date": "2026-12-24",
+     "kind": "buy",
+     "quote": "Die würde ich aber alle drei mitnehmen, finde ich wirklich super für das Programm"
+    }
+   ]
+  },
+  "Dinkçi": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
+     "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
+     "date": "2026-12-24",
+     "kind": "buy",
+     "quote": "Die würde ich aber alle drei mitnehmen, finde ich wirklich super für das Programm"
+    }
+   ]
+  },
+  "Matsima": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "SO startet ihr PERFEKT in die Kickbase Rückrunde! 💡",
+     "url": "https://www.youtube.com/watch?v=j4NeP7XSy5Q",
+     "date": "2026-12-24",
+     "kind": "buy",
+     "quote": "einfach die günstigen Augsburger eintüten"
     }
    ]
   },
