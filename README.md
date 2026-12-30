@@ -8,8 +8,8 @@ Tägliche Kauf- und Verkaufsempfehlungen. Jede Empfehlung zeigt unter „Begrün
 | Winterpause / Länderspielpause | Spielplan von OpenLigaDB | Alle 30 Minuten per GitHub Actions |
 | News, Ausfälle, Startelf | RSS von kicker und Sportschau (`config.json`) | Alle 30 Minuten |
 | YouTube-Creator | RSS der Kanäle in `config.json` → `youtube`, jedes Video einmal in `data/creator_videos.json` | Alle 30 Minuten |
-| Untertitel der Creator-Videos | `transcripts.py` auf deinem PC (YouTube blockiert GitHub), einmal pro Video in `data/transcripts.json` | nur mit der PC-Aufgabe; pausiert, solange die Cloud auswertet |
-| Geprüfte Kauf- und Verkaufstipps der Creator | Claude liest die Untertitel und trägt echte Tipps mit wörtlichem Zitat in `data/checked_tips.json` ein. Alles andere zählt nur als „erwähnt“ | auf Anfrage oder über „Ganzes Video auswerten lassen“ auf der Seite; Tipps gelten 7 Tage ab Video |
+| Untertitel der Creator-Videos | `transcripts.py` auf deinem PC (YouTube blockiert GitHub), einmal pro Video in `data/transcripts.json` | wenn die PC-Aufgabe läuft und der PC an ist |
+| Geprüfte Kauf- und Verkaufstipps der Creator | Claude liest die Untertitel und trägt echte Tipps mit wörtlichem Zitat in `data/checked_tips.json` ein. Alles andere zählt nur als „erwähnt“ | stündlich in der Cloud, sobald Untertitel vom PC da sind (`inbox.py subtitles`), oder über „Ganzes Video auswerten lassen“ auf der Seite; Tipps gelten 7 Tage ab Video |
 | Spielergesichter | aus deinen Aufnahmen ausgeschnitten, nur im privaten Repo (`faces.json`) | mit jeder Auswertung |
 | TikTok und andere Tipps | Eingabefeld auf der Seite, gilt auf allen Geräten mit Schlüssel | Sofort |
 

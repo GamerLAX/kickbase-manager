@@ -97,6 +97,14 @@ good, bad = check_tips([tip(), tip(name="Goetze"), tip(kind="hold"), tip(quote="
 assert good == [tip()] and len(bad) == 5, (good, bad)
 assert VIDEO_TEXT.search("2026-12-26T15-00-00_0_youtube_-a_b1234567.txt").group(1) == "-a_b1234567" and not VIDEO_TEXT.search("2026-12-26T15-00-00_0_rec.mp4")
 
+# Untertitel vom PC: nur ungelesene Videos mit Text, deren Tipps noch zählen, neueste zuerst
+from datetime import timezone
+from inbox import open_subtitles
+video = lambda tag: {"date": f"2026-12-{tag}T11:00:00+00:00"}
+videos = {"alt": video(20), "a": video(27), "b": video(29), "gelesen": video(29), "ohne_tipps": video(29), "leer": video(29), "fehlt": video(29)}
+subs = {v: {"text": "" if v == "leer" else "Text"} for v in videos if v != "fehlt"}
+assert open_subtitles(videos, subs, {"gelesen": [tip()], "ohne_tipps": []}, datetime(2026, 12, 30, tzinfo=timezone.utc)) == ["b", "a"]
+
 # Stücke werden in der richtigen Reihenfolge zusammengesetzt, andere Dateien bleiben
 import tempfile
 from pathlib import Path

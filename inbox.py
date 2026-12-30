@@ -3,6 +3,7 @@
   python inbox.py fetch        Eingang holen, aus Videos Standbilder ziehen -> JSON {head, market_day, files, images, texts}
   python inbox.py add DATEI    ausgelesene Tagesstände (JSON, einer oder eine Liste) prüfen und der Liga zuordnen
   python inbox.py tips-add ID TEXT TIPPS  Tipps aus einem eingefügten Video-Text prüfen und in data/checked_tips.json eintragen
+  python inbox.py subtitles    noch nicht ausgewertete Untertitel vom PC (transcripts.py) als Textdateien ablegen -> JSON [{id, path}]
   python inbox.py apply        Liga-Zuordnungen aus data/answers.json übernehmen (GitHub-Action nach Klick auf der Seite)
   python inbox.py clear HEAD   Eingang samt Verlauf leeren, außer es kam seit fetch etwas Neues dazu
   python inbox.py faces-missing         eigene Spieler (alle Ligen) ohne Gesicht auflisten
@@ -22,14 +23,18 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timedelta
+import textwrap
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+from update import TIP_DAYS
 
 ROOT = Path(__file__).parent
 MARKET = ROOT / "data" / "market.json"
 ANSWERS = ROOT / "data" / "answers.json"
 CHECKED = ROOT / "data" / "checked_tips.json"
 VIDEOS = ROOT / "data" / "creator_videos.json"
+TRANSCRIPTS = ROOT / "data" / "transcripts.json"
 DISCARD = "__verwerfen__"
 START = {"sicher", "wahrscheinlich", "unsicher", "unwahrscheinlich", "ausgeschlossen"}
 POS = {"TW", "ABW", "MF", "ANG"}
@@ -38,6 +43,7 @@ SELLER = {"kickbase", "manager"}  # wer den Spieler anbietet; keine Namen, die S
 REPO = "https://github.com/GamerLAX/kickbase-uploads.git"
 WORK = Path(tempfile.gettempdir()) / "kb-uploads"
 FRAMES = Path(tempfile.gettempdir()) / "kb-frames"
+SUBTITLES = Path(tempfile.gettempdir()) / "kb-untertitel"
 FACES = WORK / "faces.json"
 FACE_PX = 160
 VIDEO = {".mp4", ".mov", ".m4v", ".webm", ".mkv"}
@@ -324,6 +330,26 @@ def tips_add(vid, text_file, tips_file):
         print(f"ABGELEHNT {b}")
 
 
+def open_subtitles(videos, transcripts, checked, now):
+    """Videos mit Untertiteln, deren Tipps noch zählen und die noch niemand gelesen hat, neueste zuerst.
+    Ein leerer Eintrag in checked heißt: gelesen, keine Tipps."""
+    since = now - timedelta(days=TIP_DAYS)
+    return sorted((v for v, s in videos.items() if v not in checked and transcripts.get(v, {}).get("text")
+                   and datetime.fromisoformat(s["date"]) >= since), key=lambda v: videos[v]["date"], reverse=True)
+
+
+def subtitles():
+    transcripts = load_json(TRANSCRIPTS, {})
+    SUBTITLES.mkdir(exist_ok=True)
+    out = []
+    for vid in open_subtitles(load_json(VIDEOS, {}), transcripts, load_json(CHECKED, {}), datetime.now(timezone.utc)):
+        path = SUBTITLES / f"{vid}.txt"
+        # kurze Zeilen: Untertitel sind sonst eine einzige Zeile, die sich nicht in Teilen lesen lässt
+        path.write_text(textwrap.fill(transcripts[vid]["text"], 200), "utf-8")
+        out.append({"id": vid, "path": str(path)})
+    print(json.dumps(out, indent=1))
+
+
 def faces_missing():
     market, faces = load_json(MARKET, {"leagues": {}}), load_json(FACES, {})
     seen, out = set(), []
@@ -392,5 +418,5 @@ def clear(head):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cmd, *args = sys.argv[1:]
-    {"fetch": fetch, "add": add, "tips-add": tips_add, "apply": apply, "clear": clear,
+    {"fetch": fetch, "add": add, "tips-add": tips_add, "subtitles": subtitles, "apply": apply, "clear": clear,
      "faces-missing": faces_missing, "faces-add": faces_add, "faces-drop": faces_drop}[cmd](*args)
