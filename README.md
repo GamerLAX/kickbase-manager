@@ -47,7 +47,8 @@ Link und Text eines YouTube-Videos einfügen, den Rest macht die Cloud-Auswertun
 - `tips-add` lehnt jeden Tipp ab, dessen Zitat nicht wörtlich im Text steht oder dessen Spieler in keiner Liga vorkommt.
 
 ## Alle Ligen auf einen Blick (`kader.js`, `leagueStatus`)
-Oben steht pro Liga eine Kachel: Konto, einsatzfähige Startelf, Datenstand und der nächste Schritt aus dem Plan bis zum Spieltag. Ein Tipp darauf öffnet die Liga.
+Oben steht pro Liga eine Kachel: Konto, einsatzfähige Startelf und Datenstand. Ein Tipp darauf öffnet die Liga.
+Darunter steht „Heute zu tun“ für alle Ligen (`tasksOf` in `index.html`): neu hochladen, Gebotsergebnis eintragen, Gebot zurückziehen, jetzt verkaufen, bieten, bester Tausch, bestes Trading. Ein Tipp darauf springt zum passenden Bereich. Häkchen ändern die Liste nicht.
 „Neue Marktwerte da“ heißt: Seit deinem Stand gab es mindestens ein Update um 22 Uhr deutscher Zeit (`dataAge`).
 
 ## Team-Vorschau (`kader.js`, `teamPreview` und `teamDiff`)
@@ -104,6 +105,13 @@ Schlägt vor, wen du kaufst und wer dafür geht. Der Plan bis zum Spieltag ist e
 - **Wer geht:** wer die Startelf am wenigsten Punkte kostet, bei Gleichstand der mit dem schlechteren Markt-Score. Zwei gehen nur, wenn der Erlös von einem nicht reicht.
 - **Nie:** BIGBOYS abgeben, eine neue Lücke reißen oder das Konto unter 0 bringen.
 - Gezeigt werden die 3 besten Tausche und immer alle empfohlenen Spieler. Jeder Tausch gilt für sich allein.
+
+## Trading (`kader.js`, `tradePicks`)
+Hier geht es nur um Marktwertgewinn bis zum Spieltag: einen Spieler, der laut Plan ohnehin geht, früher verkaufen und dafür einen halten, der schneller steigt.
+- Gewinn = halber bisheriger Anstieg des Neuen bis zum letzten Update vor dem Anpfiff − Overpay − voller Anstieg, den der Alte noch gebracht hätte. Das erste Update zählt nicht mit, weil das Gebot erst gewonnen sein muss.
+- Gezeigt werden höchstens 3 Vorschläge ab 250.000 €. Ist Platz und Geld da, muss niemand gehen. Kader- und 33-%-Grenze gelten auch hier.
+- Nicht dabei: Angebote von Mitmanagern, nur geschätzte Trends (Pfeil), Bigboys als Abgang, Spieler, die schon unter „Tauschen“ stehen, und alles, wenn weniger als 2 volle Tage bis zum letzten Update bleiben.
+- Die Hälfte ist vorsichtig geschätzt: Vom 21. bis 29.12.2026 hielten Anstiege in den erfassten Daten meist zu 70 bis 100 % an. Das waren wenige Spieler und nur Winterpause.
 
 ## Bietpreis (`score.js`, `bidPrice`)
 Jede Kaufempfehlung bekommt in jeder Liga einen Bietpreis:
@@ -175,6 +183,9 @@ Das Daten-Update merkt sich zu jedem Tagesstand die Empfehlungen jeder Liga und 
 Der Video-Wächter prüft bei jedem Lauf, ob vor dem nächsten Anpfiff noch eine Liga im Minus ist oder die Startelf Lücken hat, und schickt dann eine Push-Nachricht.
 - Ab 3 Tagen vorher einmal täglich um 17 Uhr, in den letzten 30 Stunden bei jedem Lauf (12, 17 und 21 Uhr deutscher Zeit). Am letzten Abend erinnert er an den Verkauf nach 22 Uhr.
 - Ist alles bereit, kommt nichts. Der Alarm kennt nur deinen letzten Upload.
+
+## Upload-Erinnerung aufs Handy (`alarm.js upload`)
+Die stündliche Auswertung prüft im Lauf nach 23 Uhr deutscher Zeit, ob in einer Liga die Marktwerte von 22 Uhr noch fehlen, und schickt dann eine Push-Nachricht. Höchstens einmal am Tag.
 
 ## Lokal ansehen und testen
 ```

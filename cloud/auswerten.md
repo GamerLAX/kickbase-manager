@@ -14,6 +14,8 @@ Untertitel holst du nie direkt von YouTube, das sperrt Cloud-Server. Den Text ne
    Dann: python3 inbox.py subtitles
    Ausgabe: untertitel = Liste [{"id","path"}] der Videos, die noch nicht ausgewertet sind. Dafür gilt Schritt 5b.
    Dann den Eingang prüfen: gh api repos/GamerLAX/kickbase-uploads/contents --jq '.[].name'
+   - UPLOAD-ERINNERUNG: Kommt "inbox" darin nicht vor, immer zuerst: node alarm.js upload
+     Gibt es Text aus, genau diesen Text als Push-Nachricht aufs Handy schicken (Werkzeug PushNotification), nichts dazuerfinden. Keine Ausgabe: nichts tun. Fehlt PushNotification, kein Issue anlegen, nur in der Zusammenfassung nennen. Danach weiter mit den nächsten Punkten.
    - Kommt "inbox" darin nicht vor und ist untertitel leer: mit "Kein neuer Upload" beenden, nichts weiter tun.
    - Kommt "inbox" darin nicht vor, aber untertitel hat Einträge: NUR UNTERTITEL. Direkt zu Schritt 5b, dann 6 und 8. Kein fetch, kein clear.
    - Schlägt der Befehl fehl: siehe "Wenn etwas scheitert".

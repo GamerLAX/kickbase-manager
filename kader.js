@@ -366,6 +366,39 @@ function sellTimes(own, sells, kickoff, now = Date.now()) {
 }
 const kickoffOf = (signals) => signals.phase?.kickoff || signals.phase?.restart || null;
 
+// Trading: einen Spieler, der laut Plan ohnehin geht, früher verkaufen und bis zum Spieltag einen halten, dessen Marktwert schneller steigt.
+// Gerechnet wird vorsichtig: vom bisherigen Anstieg des Neuen zählt nur die Hälfte, beim Alten der ganze, der Overpay ist verloren
+// und das erste Marktwert-Update fällt weg, weil das Gebot erst gewonnen sein muss. Ist noch Platz und Geld da, geht niemand (out = null).
+// cash = Konto minus offene Gebote, open = Anzahl offener Gebote, last = letztes Update vor dem Anpfiff, skip = schon als Tausch gezeigt.
+// Die Vorschläge bauen aufeinander auf, jeder Spieler kommt nur einmal vor.
+// shortcut: die Hälfte ist vorsichtig geschätzt (21. bis 29.12.2026 hielten Anstiege meist zu 70 bis 100 % an); mit Daten nach der Winterpause nachjustieren
+const TRADE_KEEP = 0.5, TRADE_MIN = 250e3;
+function tradePicks(own, plan, picks, { cash, open, limit, last, now, skip = [] }, n = 3) {
+  const updates = last > now ? Math.floor((last - now) / DAY_MS) : 0;
+  if (updates < 2) return [];
+  const taken = new Set([...plan.buys, ...skip].map(playerKey)), trades = [];
+  const cands = picks.filter((p) => p.seller !== "manager" && !p.estimated && p.daily > 0 && !taken.has(playerKey(p)));
+  const outs = [...plan.sells, ...plan.trim].filter((p) => !p.bigboy && p.daily != null);
+  const growth = (p) => (p.mv * p.daily * updates) / 100;
+  while (trades.length < n) {
+    let best = null;
+    for (const p of cands) {
+      const won = growth(p) * TRADE_KEEP, over = p.bid.amount - p.mv;
+      for (const out of [null, ...outs]) {
+        if (bidBlock(bidRoom(own.filter((q) => q !== out), cash + (out?.mv || 0), open, limit), p.bid.amount).length) continue;
+        const missed = out ? Math.max(0, growth(out)) : 0, net = Math.round(won - over - missed);
+        if (net >= TRADE_MIN && (!best || net > best.net)) best = { in: p, out, net, risk: Math.round(over + missed), updates };
+      }
+    }
+    if (!best) break;
+    trades.push(best);
+    cands.splice(cands.indexOf(best.in), 1);
+    if (best.out) { outs.splice(outs.indexOf(best.out), 1); own = own.filter((q) => q !== best.out); cash += best.out.mv; }
+    cash -= best.in.bid.amount; open++;
+  }
+  return trades;
+}
+
 // Kurzfassung einer Liga für den Überblick: Konto, Startelf, Datenstand und der wichtigste nächste Schritt.
 // players = scorePlayers() dieser Liga. Rechnet mit dem Stand aus Kickbase, ohne die Häkchen auf der Seite.
 function leagueStatus(players, league, signals, now = Date.now()) {
@@ -374,15 +407,18 @@ function leagueStatus(players, league, signals, now = Date.now()) {
   const own = expectedPoints(players.filter((p) => p.own), signals), budget = last.budget ?? null;
   const s = { date: last.date, age: dataAge(last.date, now), budget, gaps: own.length ? bestLineup(own).gaps : null };
   if (!own.length || budget == null) return { ...s, step: "Kader oder Kontostand fehlt. Zeig beides in der nächsten Aufnahme." };
-  const bids = leagueBids(league, expectedPoints(players, signals), now).filter((b) => !b.expired);
-  const { best } = matchdayPlan(own, bids, buyPicks(players, league, signals, null, now, Infinity), budget, squadLimit(league));
+  const allBids = leagueBids(league, expectedPoints(players, signals), now), bids = allBids.filter((b) => !b.expired), limit = squadLimit(league);
+  s.expired = allBids.filter((b) => b.expired);
+  const cands = buyPicks(players, league, signals, null, now, Infinity), { best } = matchdayPlan(own, bids, cands, budget, limit);
   if (!best) return { ...s, step: "Das Minus ist mit 4 Verkäufen nicht auszugleichen. Zieh Gebote zurück oder verkaufe mehr." };
   const names = (xs) => xs.map((x) => x.name).join(", "), sells = [...best.sells, ...best.trim];
   const times = sellTimes(own, sells, kickoffOf(signals), now), later = times.wait.map((x) => x.p), soon = times.sellNow.map((x) => x.p);
   const until = times.end ? `Bis ${berlinTime(times.end).slice(8, 10)}.${berlinTime(times.end).slice(5, 7)}. verkaufen` : "Verkaufen";
   const steps = [best.drop.length && `Gebot zurückziehen: ${names(best.drop)}`, best.buys.length && `Kaufen${best.sellFirst.length ? " (erst nach einem Verkauf möglich)" : ""}: ${names(best.buys)}`,
     soon.length && `Jetzt verkaufen: ${names(soon)}`, later.length && `${until}: ${names(later)}`, best.gaps && `Danach ${best.gaps === 1 ? "fehlt noch 1 Spieler" : `fehlen noch ${best.gaps} Spieler`}, schau täglich auf den Markt`].filter(Boolean);
-  return { ...s, best, times, step: steps.length ? steps.join(". ") + "." : "Alles bereit für den Spieltag." };
+  const swaps = swapPicks(own, best, cands);
+  const trades = tradePicks(own, best, cands, { cash: budget - bids.reduce((a, b) => a + b.amount, 0), open: bids.length, limit, last: times.last, now, skip: swaps.map((x) => x.in) });
+  return { ...s, best, times, swap: swaps.find((x) => x.better), trade: trades[0], later: later.length ? `${until}: ${names(later)}.` : "", step: steps.length ? steps.join(". ") + "." : "Alles bereit für den Spieltag." };
 }
 
-if (typeof module !== "undefined") module.exports = { tellResults, stillTold, parseEuro, bidRoom, bidBlock, squadLimit, median, leagueBids, mergeState, sameState, kickoffOf, filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };
+if (typeof module !== "undefined") module.exports = { tellResults, stillTold, parseEuro, bidRoom, bidBlock, squadLimit, median, leagueBids, mergeState, sameState, kickoffOf, filterMarket, sellTimes, tradePicks, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, playerKey, berlinTime, berlinMs, FORMATIONS };

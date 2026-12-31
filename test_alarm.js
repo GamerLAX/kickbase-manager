@@ -1,6 +1,6 @@
 // Selbsttest für alarm.js: node test_alarm.js
 const assert = require("node:assert");
-const { alarmText } = require("./alarm.js"), { berlinMs } = require("./kader.js");
+const { alarmText, uploadText } = require("./alarm.js"), { berlinMs } = require("./kader.js");
 const P = (name, pos, mv, delta = 1e5) => ({ name, pos, mv: mv * 1e6, avg: 50, own: true, status: "fit", start: "sicher", delta });
 const eleven = [P("T", "TW", 5), ...[1, 2, 3, 4].map((i) => P("A" + i, "ABW", i)), ...[1, 2, 3, 4].map((i) => P("M" + i, "MF", i)), P("S1", "ANG", 9), P("S2", "ANG", 8), P("S3", "ANG", 7)];
 const L = (budget, players = eleven) => ({ snapshots: [{ date: "2027-01-05", ...(budget == null ? {} : { budget }), players }], bids: [] });
@@ -19,4 +19,9 @@ assert.strictEqual(at("2027-01-08T20:31:00", bad), "");                 // Anpfi
 assert.strictEqual(at("2027-01-08T17:12:00", { Drei: L(1e6) }), "");    // alles bereit: kein Alarm
 assert.ok(at("2027-01-08T17:12:00", { Drei: L(null) }).includes("Stand unbekannt: Drei"));
 assert.strictEqual(alarmText({ leagues: bad }, {}, 0), "");             // kein Spielplan
+// Upload-Erinnerung: nur im Lauf nach 23 Uhr und nur für Ligen ohne die neuen Marktwerte
+const day = (date) => ({ snapshots: [{ date, players: [] }] }), up = (iso, leagues) => uploadText({ leagues }, berlinMs(iso));
+assert.ok(up("2026-12-30T23:10:00", { Alt: day("2026-12-29"), Neu: day("2026-12-30"), Leer: { snapshots: [] } }).endsWith("Lade noch hoch: Alt, Leer."));
+assert.strictEqual(up("2026-12-30T22:10:00", { Alt: day("2026-12-29") }), "");
+assert.strictEqual(up("2026-12-30T23:10:00", { Neu: day("2026-12-30") }), "");
 console.log("ok");

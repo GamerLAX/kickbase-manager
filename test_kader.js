@@ -1,6 +1,6 @@
 // Selbsttest für kader.js: node test_kader.js
 const assert = require("node:assert");
-const { bidRoom, bidBlock, squadLimit, mergeState, sameState, filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, berlinTime, berlinMs } = require("./kader.js");
+const { tradePicks, bidRoom, bidBlock, squadLimit, mergeState, sameState, filterMarket, sellTimes, dataAge, leagueStatus, expectedPoints, bestLineup, sellPlan, buyPicks, elevenPlan, matchdayPlan, swapPicks, teamPreview, teamDiff, berlinTime, berlinMs } = require("./kader.js");
 
 const P = (name, pos, avg, mv, extra = {}) => ({ name, pos, avg, mv: mv * 1e6, own: true, ...extra });
 const squad = [
@@ -262,6 +262,19 @@ assert.deepStrictEqual([plan5.wait.map((x) => x.p.name), plan5.sellNow.map((x) =
 assert.deepStrictEqual([berlinTime(plan5.last), berlinTime(plan5.end), plan5.wait[1].rise], ["2027-01-07T22:00:00", "2027-01-08T20:30:00", 98039]);
 assert.strictEqual(sellTimes(crew, crew.slice(0, 5), kick, berlinMs("2027-01-07T22:00:00")).wait.length, 0);  // letztes Update vorbei: alle jetzt
 assert.deepStrictEqual([sellTimes(pts, [], null).end, sellTimes(pts, [], null).sellNow], [null, []]);
+// Trading: 4 Updates zählen (5 minus das erste). Neu: 10 Mio × 10 % × 4 × ½ = 2 Mio, minus 0,2 Mio Overpay; Alt verpasst 8 Mio × 1 % × 4 = 0,32 Mio
+const T = (name, mv, daily, extra) => ({ name, pos: "MF", exp: 1, mv: mv * 1e6, daily, bid: { amount: mv * 1.02e6 }, ...extra });
+const alt = T("Alt", 8, 1), planT = { buys: [], sells: [alt], trim: [] }, kern = T("Kern", 90, 0), t0 = berlinMs("2027-01-03T12:00:00"), lastT = berlinMs("2027-01-07T22:00:00");
+const trade = (cands, extra, plan = planT) => tradePicks([kern, alt], plan, cands, { cash: 0, open: 0, limit: 2, last: lastT, now: t0, ...extra });
+let tr = trade([T("Neu", 10, 10), T("Lahm", 10, 0.5)]);
+assert.deepStrictEqual(tr.map((x) => [x.in.name, x.out.name, x.net, x.risk, x.updates]), [["Neu", "Alt", 1480000, 520000, 4]]);
+assert.deepStrictEqual(trade([T("Neu", 10, 10)], { limit: 3 }).map((x) => [x.out, x.net]), [[null, 1800000]]);                       // Platz und Geld da: niemand geht
+assert.deepStrictEqual(trade([T("A", 10, 10), T("B", 10, 9)], { limit: 3 }).map((x) => [x.in.name, x.out?.name]), [["A", undefined], ["B", "Alt"]]);  // bauen aufeinander auf
+for (const extra of [{ seller: "manager" }, { estimated: true }, { daily: -1 }, { daily: null }]) assert.deepStrictEqual(trade([T("Neu", 10, 10, extra)]), []);
+assert.deepStrictEqual(trade([T("Neu", 60, 10)]), []);                                                                                // über der 33-%-Grenze
+assert.deepStrictEqual(trade([T("Neu", 10, 10)], { now: berlinMs("2027-01-06T12:00:00") }), []);                                       // zu kurz vor dem Spieltag
+assert.deepStrictEqual(trade([T("Neu", 10, 10)], { skip: [T("Neu", 10, 10)] }), []);                                                   // schon als Tausch gezeigt
+assert.deepStrictEqual(trade([T("Neu", 10, 10)], {}, { buys: [], sells: [{ ...alt, bigboy: true }], trim: [] }), []);                   // Bigboys gehen nie
 // Deutsche Zeit, egal wo das Gerät steht. Auch mit TZ=America/New_York und TZ=Asia/Bangkok laufen lassen.
 assert.strictEqual(berlinTime(Date.UTC(2026, 11, 22, 21, 5, 9)), "2026-12-22T22:05:09");   // Winterzeit
 assert.strictEqual(berlinTime(Date.UTC(2026, 11, 22, 23, 0, 0)), "2026-12-23T00:00:00");   // Mitternacht ist 00, nicht 24

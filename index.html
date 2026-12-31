@@ -26,6 +26,7 @@
   header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 24px; }
   .notice { margin:12px 0 0; max-width:none; } .notice.warn { border-left:3px solid var(--bad); padding-left:12px; }
 
+  #todoBox { margin-top:24px; } .todo { padding:10px 0; border-bottom:1px solid var(--line); } .todo ul { margin:0; padding:0; list-style:none; } .todo button.link { text-align:left; font-size:16px; }
   .work { margin-top:28px; }
   .lists > section, .below > section { margin-top:40px; }
   .below { border-top:1px solid var(--line); margin-top:48px; }
@@ -48,7 +49,7 @@
     .lists > section:first-child { margin-top:8px; }
     .below { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 6fr); gap:56px; }
   }
-  @media (max-width: 899px) { .team { display:contents; } html { scroll-padding-top:150px; } }  /* Platz unter der klebenden Vorschau */
+  @media (max-width: 899px) { .team { display:contents; } html { scroll-padding-top:170px; } }  /* Platz unter der klebenden Vorschau */
 
   /* Spielfeldhälfte: oben Mittellinie, unten der eigene Strafraum */
   .pitch { position:relative; background:var(--turf); border-radius:6px; padding:14px 6px 10px; display:flex; flex-direction:column; gap:10px; overflow:hidden; }
@@ -113,6 +114,7 @@
   <header><h1>Kickbase-Manager</h1>
     <label>Liga <select id="league"></select></label></header>
   <div id="leagues" class="leagues" role="group" aria-label="Alle Ligen auf einen Blick"></div>
+  <section id="todoBox"><h2>Heute zu tun</h2><div id="todo"></div></section>
   <p class="meta" id="sub">Lade Daten …</p>
   <div id="pending"></div>
   <div id="banners"></div>
@@ -127,6 +129,7 @@
       <section><h2 id="readyHead">Plan bis zum Spieltag</h2><div id="ready"></div></section>
       <section><h2>Wann verkaufen?</h2><div id="when"></div></section>
       <section><h2>Tauschen</h2><div id="swaps"></div></section>
+      <section><h2>Trading</h2><div id="trades"></div></section>
       <section><h2>Laufende Gebote</h2><div id="bids"></div></section>
       <section id="buySection"><h2>Kaufen</h2>
         <div class="bar"><div class="view"><button data-buy="top" aria-pressed="true">Empfehlungen</button><button data-buy="all" aria-pressed="false">Ganzer Markt</button></div></div>
@@ -309,14 +312,14 @@ function limitText(room, blockedNow, expired) {
 const resultButtons = (name, team) => `<div class="btns">${[["1", "Gewonnen"], ["", "Nicht bekommen"]].map(([won, text]) =>
   `<button data-key="${esc(`res|${name}`)}" data-won="${won}" data-name="${esc(name)}" data-team="${esc(team || "")}" aria-label="${text}: ${esc(name)}">${text}</button>`).join("")}</div>`;
 function buyItem(p, league, money, room) {
-  const key = keyOf("buy", league, p), block = isOn(key) ? [] : bidBlock(room, p.bid.amount);
+  const key = keyOf("buy", league, p), block = isOn(key) ? [] : bidBlock(room, p.bid.amount), own = block.filter((b) => b === "minus" && room.left > 0);  // voller Kader und erreichte Grenze stehen schon einmal oben
   return item({ key, disabled: block.length > 0, name: p.name, sub: posTeam(p) + (p.bigboy ? ", Bigboy" : ""), amount: `${eur(p.bid.amount)}`, more: `
     <div class="row2 meta"><span>${dec(p.exp)} erwartete Punkte</span><span>Marktwert ${mio(p.mv)}, ${pct(p.bid.pct)}</span></div>
     <div class="meta">${{ manager: "<b>Angebot von einem Mitmanager</b>", kickbase: "Angebot von Kickbase" }[p.seller] || "Anbieter noch nicht erfasst"}${p.price ? `, Preis ${mio(p.price)}` : ""}${
       p.next.length ? `. Nächste Gegner: ${esc(p.next.map(gameText).join(", "))}` : ""}</div>
     ${curveHtml(p.curve)}
     ${topReasons(p) ? `<div>${topReasons(p)}</div>` : ""}
-    ${block.length ? `<div class="neg"><b>Bieten nicht möglich.</b> ${block.map((b) => BLOCK_TEXT[b](room)).join(" ")}</div>` : money >= 0 && money != null && !isOn(key) && p.bid.amount > money ? '<div class="neg">Mehr als dein freies Geld</div>' : ""}
+    ${own.length ? `<div class="neg"><b>Bieten nicht möglich.</b> ${BLOCK_TEXT.minus(room)}</div>` : block.length ? "" : money >= 0 && money != null && !isOn(key) && p.bid.amount > money ? '<div class="neg">Mehr als dein freies Geld</div>' : ""}
     ${reasons(p, key)}
     <details data-d="${esc(`res|${key}`)}"><summary>Schon geboten? Ergebnis eintragen</summary>${resultButtons(p.name, p.team)}</details>` });
 }
@@ -522,6 +525,7 @@ function renderBilanz({ buys, wait, sell, creators }) {
 function renderSwaps(swaps, off, league, roomAfter) {
   const names = (ps) => ps.map((p) => p.name).join(" und ");
   $("swaps").innerHTML = swaps.length ? `<p class="meta">Der beste Tausch steht oben. Der Plan bis zum Spieltag ist schon eingerechnet. Mach immer nur einen Tausch und lade danach neu hoch.</p>
+    ${roomAfter([]).slots < 1 ? `<p class="neg">${BLOCK_TEXT.kader(roomAfter([]))} Verkaufe deshalb zuerst, sonst kannst du nicht bieten. Es ist nicht sicher, dass du den Neuen danach bekommst.</p>` : ""}
     ${swaps.map((s, i) => {
       const steps = [[keyOf("buy", league, s.in), true], ...s.out.map((p) => [keyOf("sell", league, p), true])], same = isApplied([...planned, ...steps], off, league);
       const points = s.gain > 0 ? `<b class="pos">+${dec(s.gain)} erwartete Punkte</b> für deine Startelf` : s.gain < 0 ? `<b class="neg">${sign(s.gain)}${dec(Math.abs(s.gain))} erwartete Punkte</b> für deine Startelf` : "Deine Startelf bleibt gleich stark";
@@ -534,10 +538,24 @@ function renderSwaps(swaps, off, league, roomAfter) {
         <details data-d="swap|${esc(steps[0][0])}"><summary>Warum dieser Tausch?</summary>
           ${[s.in, ...s.out].map((p) => `<p>${esc(p.name)} (${esc(posTeam(p))}): ${dec(p.exp)} erwartete Punkte. ${esc(p.why.join(", "))}.</p>`).join("")}
           <p>${esc(names(s.out))} ${s.out.length > 1 ? "gehen, weil das zusammen genug Geld bringt und dich" : "geht, weil das genug Geld bringt und dich"} am wenigsten Punkte kostet. Bigboys gehen nie.</p></details>
-        ${block.length ? `<p class="neg">${block.map((b) => BLOCK_TEXT[b](roomAfter([]))).join(" ")} Verkaufe deshalb zuerst ${esc(names(s.out))}${still.length ? " und die Spieler aus dem Plan" : ""}, sonst kannst du nicht bieten. Es ist nicht sicher, dass du ${esc(s.in.name)} danach bekommst.</p>`
+        ${block.length === 1 && block[0] === "kader" ? (still.length ? '<p class="neg">Dafür müssen vorher auch die Spieler aus dem Plan weg.</p>' : "")
+          : block.length ? `<p class="neg">${block.filter((b) => b !== "kader").map((b) => BLOCK_TEXT[b](roomAfter([]))).join(" ")} Verkaufe deshalb zuerst ${esc(names(s.out))}${still.length ? " und die Spieler aus dem Plan" : ""}, sonst kannst du nicht bieten. Es ist nicht sicher, dass du ${esc(s.in.name)} danach bekommst.</p>`
           : `<p class="meta">Verkaufe erst, wenn du ${esc(s.in.name)} wirklich bekommen hast.</p>`}
         <button id="swap${i}" data-steps="${esc(JSON.stringify(steps))}" ${same ? "disabled" : ""}>${same ? "Tausch ist im Team übernommen" : "Tausch im Team ansehen"}</button></div></div>`; }).join("")}`
     : `<p>Gerade lohnt sich kein Tausch. Hier steht einer, sobald ein Spieler auf dem Markt deine Startelf um mindestens ${SWAP_MIN} Punkte verbessert oder ein YouTuber ihn empfiehlt.</p>`;
+}
+
+// Trading-Vorschläge: Geld bis zum Spieltag in Spieler stecken, die schneller steigen
+function renderTrades(trades, last) {
+  $("trades").innerHTML = trades.length ? `<p>Hier geht es nur um Geld, nicht um Punkte: Kaufe einen Spieler, der gerade stark steigt, und verkaufe ihn am <b>${de(last)} nach 22 Uhr</b> wieder.</p>
+    ${trades.map((t) => `<div class="item swap"><div class="more">
+      <h3>${esc(t.in.name)} kaufen${t.out ? `, ${esc(t.out.name)} jetzt schon verkaufen` : ""}</h3>
+      <div><b class="pos">etwa +${mio(t.net, 1)}</b> bis zum Spieltag, wenn der Anstieg halb so stark weitergeht.</div>
+      <div class="meta">${esc(t.in.name)} (${esc(posTeam(t.in))}): zuletzt ${pct(t.in.daily)} pro Tag, bieten bis ${eur(t.in.bid.amount)}.</div>
+      ${t.out ? `<div class="meta">${esc(t.out.name)} (${esc(posTeam(t.out))}): zuletzt ${pct(t.out.daily)} pro Tag, Erlös ${eur(t.out.mv)}. Laut Plan geht er ohnehin.</div>` : ""}
+      <div class="meta">Steigt ${esc(t.in.name)} gar nicht mehr, verlierst du etwa ${mio(t.risk, 1)}, fällt er, auch mehr.</div></div></div>`).join("")}
+    <p class="meta">Geh von oben nach unten vor. Verkaufe zuerst, wenn dein Kader voll ist. Ob du das Gebot gewinnst, ist nicht sicher. Lade täglich neu hoch: Steigt einer nicht mehr, verkaufe ihn sofort.</p>`
+    : "<p>Gerade lohnt sich kein Trading. Hier steht etwas, sobald ein Spieler auf dem Markt deutlich schneller steigt als einer, der laut Plan geht, und bis zum Spieltag genug Zeit bleibt.</p>";
 }
 
 function renderBids(name, bids, players, now) {
@@ -586,6 +604,24 @@ function renderCalc(last, own, bids, buys, sells, preview, league) {
   el.innerHTML = out;
 }
 
+// Heute zu tun, für alle Ligen. to = Bereich, zu dem ein Tipp darauf springt
+function tasksOf(s) {
+  const names = (xs) => xs.map((x) => x.name).join(", "), offer = (p) => `${p.name} (bis ${mio(p.bid.amount, 1)})`;
+  if (!s.best) return [[s.step, s.date ? "ready" : "upStatus"]];
+  const soon = s.times.sellNow.map((x) => x.p);
+  return [s.expired.length && [`Ergebnis eintragen: ${names(s.expired)}`, "bids"], s.best.drop.length && [`Gebot zurückziehen: ${names(s.best.drop)}`, "ready"],
+    soon.length && [`Jetzt verkaufen: ${names(soon)}`, "when"], s.best.buys.length && [`Für die Startelf bieten: ${s.best.buys.map(offer).join(", ")}`, "ready"],
+    s.swap && [`Tauschen: ${offer(s.swap.in)} für ${names(s.swap.out)}`, "swaps"],
+    s.trade && [`Trading: ${offer(s.trade.in)}${s.trade.out ? ` für ${s.trade.out.name}` : ""}`, "trades"]].filter(Boolean);
+}
+function renderTodo() {
+  const link = (text, to, league = "") => `<button class="link" data-to="${to}" data-league="${esc(league)}">${esc(text)}</button>`;
+  const old = statuses.filter(([, s]) => s.age).map(([name]) => name);
+  $("todo").innerHTML = (old.length ? `<p><b>Zuerst:</b> ${link(`Neu hochladen: ${old.length === statuses.length ? "alle Ligen" : old.join(", ")}`, "upStatus")}<br><span class="meta">Es gibt neue Marktwerte. Die Punkte unten beruhen noch auf dem alten Stand.</span></p>` : "")
+    + statuses.map(([name, s]) => { const tasks = tasksOf(s);
+      return `<div class="todo"><b>${esc(name)}</b>${tasks.length ? `<ul>${tasks.map(([text, to]) => `<li>${link(text, to, name)}</li>`).join("")}</ul>` : "<div>Heute nichts.</div>"}${s.later ? `<div class="meta">${esc(s.later)}</div>` : ""}</div>`; }).join("");
+}
+
 // Alle Ligen auf einen Blick. Hängt nicht von den Häkchen ab, deshalb nur neu rechnen, wenn sich Daten oder Tipps ändern.
 let statuses = null;
 function renderLeagues(current, now) {
@@ -594,8 +630,8 @@ function renderLeagues(current, now) {
   $("leagues").innerHTML = statuses.map(([name, s]) => `<button class="lg" data-league="${esc(name)}" aria-pressed="${name === current}">
     <b class="name">${esc(name)}</b>
     <span class="nums">${s.budget == null ? "" : num(s.budget < 0, `Konto ${mio(s.budget, 1)}`)}${s.gaps == null ? "" : num(s.gaps, `Startelf ${11 - s.gaps} von 11`)}</span>
-    <span class="meta">${s.date ? `Stand ${de(s.date)}${s.age ? ", neue Marktwerte da" : ", aktuell"}` : "Noch keine Daten"}</span>
-    <span>${esc(s.step)}</span></button>`).join("");
+    <span class="meta">${s.date ? `Stand ${de(s.date)}${s.age ? ", neue Marktwerte da" : ", aktuell"}` : "Noch keine Daten"}</span></button>`).join("");
+  renderTodo();
 }
 
 function render() {
@@ -636,12 +672,15 @@ function render() {
     const cands = buyPicks(players, league, signals, null, now, Infinity), md = matchdayPlan(exp, activeBids, cands, budget, limit);
     const off = running.filter((b) => !activeBids.includes(b));
     renderReady(md, budget, off, name, limit);
-    renderSwaps(md.best ? swapPicks(exp, md.best, cands) : [], off, name, roomAfter);
+    const swaps = md.best ? swapPicks(exp, md.best, cands) : [];
+    renderSwaps(swaps, off, name, roomAfter);
     wanted = (md.best?.buys || []).map(playerKey);
     const out = md.best ? [...md.best.sells, ...md.best.trim] : [];
     leaving = new Set(out.map(playerKey));
-    renderWhen(sellTimes(exp, out, kickoffOf(signals), now), md.best?.sellFirst.length);
-  } else $("ready").innerHTML = $("when").innerHTML = $("swaps").innerHTML = "<p>Dafür brauche ich Kader und Kontostand aus einer Aufnahme.</p>";
+    const times = sellTimes(exp, out, kickoffOf(signals), now);
+    renderWhen(times, md.best?.sellFirst.length);
+    renderTrades(md.best ? tradePicks(exp, md.best, cands, { cash: free, open: running.length, limit, last: times.last, now, skip: swaps.map((s) => s.in) }) : [], times.last);
+  } else $("ready").innerHTML = $("when").innerHTML = $("swaps").innerHTML = $("trades").innerHTML = "<p>Dafür brauche ich Kader und Kontostand aus einer Aufnahme.</p>";
   // Wer für eine volle Startelf gebraucht wird, darf erst weg, wenn Ersatz da ist
   for (const p of squad) p.needed = p.rec === "Verkaufen" && bestLineup(exp.filter((q) => playerKey(q) !== playerKey(p))).gaps > lu.gaps;
 
@@ -649,7 +688,6 @@ function render() {
   const banners = [], ph = phaseSignal(signals.phase);
   const notice = (t, warn) => `<p class="notice ${warn ? "warn" : ""}">${t}</p>`;
   if (!last) banners.push(notice(`<b>Keine Marktdaten für ${esc(name || "diese Liga")}.</b> Lade unten eine Aufnahme von Transfermarkt, Geboten und Kader hoch.`, true));
-  else if (dataAge(last.date, now)) banners.push(notice(`<b>Es gibt neue Marktwerte.</b> Deine Daten sind vom ${de(last.date)}. Lade unten eine neue Aufnahme hoch.`, true));
   if (ph) banners.push(notice(`<b>${esc(ph.label)}.</b> ${esc(ph.why)}`));
   else if (signals.phase?.type === "spielbetrieb") banners.push(notice(`${signals.phase.next_matchday}. Spieltag in ${signals.phase.days_to_matchday} Tagen`));
   $("banners").innerHTML = banners.join("");
@@ -875,6 +913,13 @@ document.getElementById("league").addEventListener("change", (e) => pickLeague(e
 document.getElementById("leagues").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (b) { pickLeague(b.dataset.league); document.querySelector(`#leagues [data-league="${CSS.escape(b.dataset.league)}"]`).focus({ preventScroll: true }); }
+});
+
+$("todo").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.league) pickLeague(b.dataset.league);
+  $(b.dataset.to).closest("section").scrollIntoView();
 });
 
 function showUploadBox() {

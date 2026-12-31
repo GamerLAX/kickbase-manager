@@ -1,7 +1,8 @@
 // Spieltag-Alarm: node alarm.js  -> Text für die Push-Nachricht, oder nichts, wenn gerade kein Alarm nötig ist.
+// Upload-Erinnerung: node alarm.js upload, läuft in der stündlichen Auswertung mit (cloud/auswerten.md).
 // Läuft im Video-Wächter mit (cloud/waechter.md, 12, 17 und 21 Uhr deutscher Zeit).
 const { scorePlayers } = require("./score.js");
-const { leagueStatus, kickoffOf, berlinTime } = require("./kader.js");
+const { leagueStatus, kickoffOf, berlinTime, dataAge } = require("./kader.js");
 const HOUR = 36e5;
 
 // Ab 3 Tagen vor dem Anpfiff einmal am Tag (17-Uhr-Lauf), in den letzten 30 Stunden bei jedem Lauf
@@ -25,9 +26,16 @@ function alarmText(market, signals, now = Date.now()) {
     "Schon erledigt? Dann lade neu hoch."].filter(Boolean).join(" ");
 }
 
+// Einmal am Tag im Lauf nach 23 Uhr deutscher Zeit: Die neuen Marktwerte sind seit einer Stunde da, aber noch nicht hochgeladen
+function uploadText(market, now = Date.now()) {
+  if (berlinTime(now).slice(11, 13) !== "23") return "";
+  const old = Object.entries(market.leagues).filter(([, l]) => !l.snapshots.length || dataAge(l.snapshots.at(-1).date, now)).map(([name]) => name);
+  return old.length ? `Kickbase: Neue Marktwerte sind da. Lade noch hoch: ${old.join(", ")}.` : "";
+}
+
 if (require.main === module) {
   const read = (f) => JSON.parse(require("node:fs").readFileSync(`${__dirname}/data/${f}`, "utf8"));
-  const text = alarmText(read("market.json"), read("signals.json"));
+  const text = process.argv[2] === "upload" ? uploadText(read("market.json")) : alarmText(read("market.json"), read("signals.json"));
   if (text) console.log(text);
 }
-module.exports = { alarmText };
+module.exports = { alarmText, uploadText };
