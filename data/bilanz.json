@@ -1431,36 +1431,40 @@
    "league": "Buli 2027",
    "buys": [
     {
-     "name": "Machida",
-     "team": "TSG",
-     "mv": 18175540,
-     "bid": 19356000
-    },
-    {
-     "name": "Kohr",
-     "team": "M05",
-     "mv": 2960930,
-     "bid": 3406000
-    },
-    {
-     "name": "Schlotterbeck",
-     "team": "BVB",
-     "mv": 35034446,
-     "bid": 38735000
-    },
-    {
-     "name": "Stanišić",
-     "mv": 21311740,
-     "bid": 21785000
-    },
-    {
      "name": "Jeong",
      "team": "FCU",
      "mv": 2541996,
      "bid": 2924000
+    },
+    {
+     "name": "Okon-Engstler",
+     "team": "KOE",
+     "mv": 6665014,
+     "bid": 7135000
+    },
+    {
+     "name": "Pavlović",
+     "team": "FCB",
+     "mv": 41189115,
+     "bid": 45474000
+    },
+    {
+     "name": "Gregoritsch",
+     "mv": 21933777,
+     "bid": 22298000
+    },
+    {
+     "name": "Meyer",
+     "mv": 5567097,
+     "bid": 5923000
     }
    ],
    "wait": [
+    {
+     "name": "Svensson",
+     "team": "BVB",
+     "mv": 17906417
+    },
     {
      "name": "Wójcik",
      "team": "SVW",
@@ -1472,9 +1476,9 @@
      "mv": 22079309
     },
     {
-     "name": "Günter",
-     "team": "SCF",
-     "mv": 1955898
+     "name": "Darvich",
+     "team": "SVE",
+     "mv": 2854299
     }
    ],
    "sell": []
@@ -1541,28 +1545,28 @@
      "bid": 11617000
     },
     {
+     "name": "Díaz",
+     "team": "FCB",
+     "mv": 46104146,
+     "bid": 51811000
+    },
+    {
      "name": "Posch",
      "team": "M05",
      "mv": 12721276,
      "bid": 13630000
     },
     {
+     "name": "Schlotterbeck",
+     "team": "BVB",
+     "mv": 35034446,
+     "bid": 36647000
+    },
+    {
      "name": "Gruda",
      "team": "RBL",
      "mv": 28152572,
      "bid": 31752000
-    },
-    {
-     "name": "Moreira",
-     "team": "B04",
-     "mv": 21956235,
-     "bid": 24737000
-    },
-    {
-     "name": "Kade",
-     "team": "FCA",
-     "mv": 18698511,
-     "bid": 20847000
     }
    ],
    "wait": [
@@ -2447,11 +2451,11 @@
  },
  "result": {
   "buys": {
-   "total": 104,
+   "total": 108,
    "measured": 65,
-   "good": 38,
+   "good": 37,
    "up": 63,
-   "paid": 31,
+   "paid": 33,
    "items": [
     {
      "name": "Nusa",
@@ -2699,9 +2703,9 @@
     {
      "name": "Mensah",
      "date": "2026-12-23",
-     "to": "2026-12-30",
-     "change": 315,
-     "usual": 7.9,
+     "to": "2026-12-24",
+     "change": 20,
+     "usual": 1,
      "paid": true,
      "good": true
     },
@@ -2726,10 +2730,10 @@
     {
      "name": "Meyer",
      "date": "2026-12-24",
-     "to": "2026-12-26",
-     "change": 10,
-     "usual": 2.2,
-     "paid": false,
+     "to": "2026-12-30",
+     "change": 20,
+     "usual": 6.7,
+     "paid": true,
      "good": true
     },
     {
@@ -2764,7 +2768,7 @@
      "date": "2026-12-25",
      "to": "2026-12-30",
      "change": 0.4,
-     "usual": 5.3,
+     "usual": 5.4,
      "paid": false,
      "good": false
     },
@@ -2773,7 +2777,7 @@
      "date": "2026-12-25",
      "to": "2026-12-30",
      "change": 2,
-     "usual": 5.3,
+     "usual": 5.4,
      "paid": false,
      "good": false
     },
@@ -2782,7 +2786,7 @@
      "date": "2026-12-25",
      "to": "2026-12-30",
      "change": 3.6,
-     "usual": 5.3,
+     "usual": 5.4,
      "paid": true,
      "good": false
     },
@@ -2800,7 +2804,7 @@
      "date": "2026-12-25",
      "to": "2026-12-30",
      "change": 23.9,
-     "usual": 5.3,
+     "usual": 5.4,
      "paid": true,
      "good": true
     },
@@ -2827,7 +2831,7 @@
      "date": "2026-12-25",
      "to": "2026-12-30",
      "change": 111.2,
-     "usual": 5.3,
+     "usual": 5.4,
      "paid": true,
      "good": true
     },
@@ -2836,7 +2840,7 @@
      "date": "2026-12-25",
      "to": "2026-12-30",
      "change": 19.2,
-     "usual": 5.3,
+     "usual": 5.4,
      "paid": true,
      "good": true
     },
@@ -2854,7 +2858,7 @@
      "date": "2026-12-25",
      "to": "2026-12-30",
      "change": 1.5,
-     "usual": 5.3,
+     "usual": 5.4,
      "paid": false,
      "good": false
     },
@@ -2863,7 +2867,7 @@
      "date": "2026-12-25",
      "to": "2026-12-30",
      "change": 96.3,
-     "usual": 5.3,
+     "usual": 5.4,
      "paid": true,
      "good": true
     },
@@ -2890,7 +2894,7 @@
      "date": "2026-12-26",
      "to": "2026-12-30",
      "change": 8.8,
-     "usual": 4,
+     "usual": 4.1,
      "paid": true,
      "good": true
     },
@@ -2908,9 +2912,9 @@
      "date": "2026-12-26",
      "to": "2026-12-30",
      "change": 4.1,
-     "usual": 4,
+     "usual": 4.1,
      "paid": false,
-     "good": true
+     "good": false
     },
     {
      "name": "Suzuki",
@@ -2920,6 +2924,15 @@
      "usual": 3,
      "paid": false,
      "good": false
+    },
+    {
+     "name": "Sander",
+     "date": "2026-12-27",
+     "to": "2026-12-30",
+     "change": 8.6,
+     "usual": 3,
+     "paid": true,
+     "good": true
     },
     {
      "name": "Schlotterbeck",
@@ -2938,15 +2951,6 @@
      "usual": 1,
      "paid": false,
      "good": false
-    },
-    {
-     "name": "Muheim",
-     "date": "2026-12-29",
-     "to": "2026-12-30",
-     "change": 3.6,
-     "usual": 1,
-     "paid": false,
-     "good": true
     },
     {
      "name": "Matsima",
@@ -3041,7 +3045,7 @@
    ]
   },
   "wait": {
-   "total": 73,
+   "total": 74,
    "measured": 57,
    "good": 57,
    "up": 57,
@@ -3931,7 +3935,7 @@
       "date": "2026-12-26",
       "to": "2026-12-30",
       "change": 5.8,
-      "usual": 4,
+      "usual": 4.1,
       "kind": "buy",
       "good": true
      },
@@ -3940,7 +3944,7 @@
       "date": "2026-12-26",
       "to": "2026-12-30",
       "change": 5.8,
-      "usual": 4,
+      "usual": 4.1,
       "kind": "buy",
       "good": true
      },
@@ -3949,7 +3953,7 @@
       "date": "2026-12-26",
       "to": "2026-12-30",
       "change": 2.1,
-      "usual": 4,
+      "usual": 4.1,
       "kind": "buy",
       "good": false
      },
@@ -3967,7 +3971,7 @@
       "date": "2026-12-26",
       "to": "2026-12-30",
       "change": 8.4,
-      "usual": 4,
+      "usual": 4.1,
       "kind": "buy",
       "good": true
      }
@@ -4156,7 +4160,7 @@
       "date": "2026-12-25",
       "to": "2026-12-30",
       "change": 1.8,
-      "usual": 5.3,
+      "usual": 5.4,
       "kind": "buy",
       "good": false
      },
@@ -4165,7 +4169,7 @@
       "date": "2026-12-25",
       "to": "2026-12-30",
       "change": 1.8,
-      "usual": 5.3,
+      "usual": 5.4,
       "kind": "buy",
       "good": false
      },
@@ -4174,7 +4178,7 @@
       "date": "2026-12-26",
       "to": "2026-12-30",
       "change": 2.1,
-      "usual": 4,
+      "usual": 4.1,
       "kind": "buy",
       "good": false
      },

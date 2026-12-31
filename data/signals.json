@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T16:17+00:00",
+ "generated": "2026-12-31T17:15+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -425,6 +425,18 @@
     }
    ]
   },
+  "Albert": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Stuttgart, Paderborn, Hamburg, Schalke, Gladbach & Union?",
+     "url": "https://www.youtube.com/watch?v=jWsYuYMZN0s",
+     "date": "2026-12-28",
+     "kind": "mention",
+     "quote": "Selbst ein Albert Grönbeck, der geht auf 16 Millionen zu."
+    }
+   ]
+  },
   "Batz": {
    "creators": [
     {
@@ -593,6 +605,26 @@
     }
    ]
   },
+  "Heuer Fernandes": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Stuttgart, Paderborn, Hamburg, Schalke, Gladbach & Union?",
+     "url": "https://www.youtube.com/watch?v=jWsYuYMZN0s",
+     "date": "2026-12-28",
+     "kind": "mention",
+     "quote": "Feuer Fernandes ist ganz cool, ähm Woskovič ist ganz cool und Sambi Lokonga ist für den Preis ganz cool."
+    },
+    {
+     "source": "Bredka",
+     "title": "MEIN ERSTES MAL IN EINER CREATOR LIGA! ALLE TEAMS & REGELN🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=7Hm46K5gEd0",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "Der gute Mann hat einen Garu zugelost bekommen, hat sich jetzt Heuer Fernandes, glaube ich, geholt, müsste, glaube ich, gerade abgelaufen gewesen sein."
+    }
+   ]
+  },
   "Hwang": {
    "creators": [
     {
@@ -713,6 +745,26 @@
     }
    ]
   },
+  "Kobel": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Stuttgart, Paderborn, Hamburg, Schalke, Gladbach & Union?",
+     "url": "https://www.youtube.com/watch?v=jWsYuYMZN0s",
+     "date": "2026-12-28",
+     "kind": "mention",
+     "quote": "Batz hat ja schon eine Hinrunde in 133er Average gefahren, das genau auf demselben Level wie ein Gregor Kobel, der glaube ich, der zweitbeste Torhüter der App w"
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bayern, Dortmund, RB, Leverkusen, Augsburg & Freiburg?",
+     "url": "https://www.youtube.com/watch?v=HH9EaNnC8cE",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "Und bei Gregor Kobel muss man abwarten, ob er rechtzeitig fit wird."
+    }
+   ]
+  },
   "Mittelstädt": {
    "creators": [
     {
@@ -785,18 +837,6 @@
     }
    ]
   },
-  "Tiago Tomás": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Stuttgart, Paderborn, Hamburg, Schalke, Gladbach & Union?",
-     "url": "https://www.youtube.com/watch?v=jWsYuYMZN0s",
-     "date": "2026-12-28",
-     "kind": "mention",
-     "quote": "Ich würde generell von allen Rotationsspielern wegbleiben, ein Vagnoman, ein Asignon, ein Thiago Tomás, das ist einfach alles nicht wert."
-    }
-   ]
-  },
   "Tigges": {
    "creators": [
     {
@@ -806,6 +846,18 @@
      "date": "2026-12-28",
      "kind": "mention",
      "quote": "Offensive ist für mich komplett tot, egal, ob wer da am Ende zockt, ob es ein Tigges ist, ob es ein Zeitler ist, da bin ich sowas von raus."
+    }
+   ]
+  },
+  "Trimmel": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Stuttgart, Paderborn, Hamburg, Schalke, Gladbach & Union?",
+     "url": "https://www.youtube.com/watch?v=jWsYuYMZN0s",
+     "date": "2026-12-28",
+     "kind": "mention",
+     "quote": "Jeong, Aebischer, Schäfer, Trimmel, weil er nur 800k kostet."
     }
    ]
   },
@@ -1353,26 +1405,6 @@
     }
    ]
   },
-  "Baumann": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bremen, TSG, Frankfurt, Köln, Mainz, Elversberg?",
-     "url": "https://www.youtube.com/watch?v=P2aHFuTm8Ls",
-     "date": "2026-12-29",
-     "kind": "mention",
-     "quote": "Dann haben wir noch Oliver Baumann, der ist auch solide für den Preis knapp über 10 Millionen, gibt's nichts dran zu meckern."
-    },
-    {
-     "source": "Bredka",
-     "title": "MEIN ERSTES MAL IN EINER CREATOR LIGA! ALLE TEAMS & REGELN🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=7Hm46K5gEd0",
-     "date": "2026-12-30",
-     "kind": "mention",
-     "quote": "Dann hat er noch einen Oliver Baumann, auch ein sehr, sehr guter Keeper."
-    }
-   ]
-  },
   "Becker": {
    "creators": [
     {
@@ -1853,18 +1885,6 @@
     }
    ]
   },
-  "Köhn": {
-   "creators": [
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase: Auf diese Teams solltet ihr nach der Winterpause setzen! | Spieltag 15–17 | Spiele-Check",
-     "url": "https://www.youtube.com/watch?v=tUAbn5w4xTg",
-     "date": "2026-12-29",
-     "kind": "mention",
-     "quote": "So und Hoffenheim nicht Hoffenheim, Union spielt jetzt wie eben gesehen bei Bremen, ja, ist schwierig, aber es ist nicht so, dass Bremen ganz klar immer zu null"
-    }
-   ]
-  },
   "Sabitzer": {
    "creators": [
     {
@@ -2046,6 +2066,18 @@
      "date": "2026-12-30",
      "kind": "mention",
      "quote": "Tapsoba und Quansah sind mir auch ein bisschen zu teuer für das, was ich von denen erwarte, deswegen auch nur gelb und Mark Flekken ehrlicherweise jetzt auch ni"
+    }
+   ]
+  },
+  "Gregoritsch": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bayern, Dortmund, RB, Leverkusen, Augsburg & Freiburg?",
+     "url": "https://www.youtube.com/watch?v=HH9EaNnC8cE",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "Der Gregoritsch tatsächlich auch."
     }
    ]
   },
@@ -2441,6 +2473,18 @@
     }
    ]
   },
+  "Meyer": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "MEIN ERSTES MAL IN EINER CREATOR LIGA! ALLE TEAMS & REGELN🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=7Hm46K5gEd0",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "Er hat einen Meyer, er hat Schlotti und Rómulo bekommen."
+    }
+   ]
+  },
   "Nebel": {
    "creators": [
     {
@@ -2510,6 +2554,18 @@
      "date": "2026-12-30",
      "kind": "mention",
      "quote": "Also Klostermann, Arold waren jetzt erstmal Kauf- Lückenfüller, die du da reinholen musst und in der Hoffnung, dass da noch natürlich Upgrades passieren."
+    }
+   ]
+  },
+  "Kristof": {
+   "creators": [
+    {
+     "source": "Kickbase Punktelieferanten",
+     "title": "KICKBASE RESET: Wen holst du dir JETZT für die Rückrunde?",
+     "url": "https://www.youtube.com/watch?v=B_kxUT9Z198",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "22:12 FOMO und die englische Woche\n24:57 Kaufempfehlungen: die Regeln\n27:34 Melos Elf mit Stanišić, Machida und Moreira\n32:48 Mats' Urteil: Kristof, Machida, Gn"
     }
    ]
   },
