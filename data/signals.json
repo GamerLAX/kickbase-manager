@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-31T17:15+00:00",
+ "generated": "2026-12-31T20:07+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
-  "days_to_restart": 8,
+  "days_to_restart": 7,
   "restart": "2027-01-08T19:30:00+00:00",
   "next_matchday": 15,
   "kickoff": "2027-01-08T19:30:00+00:00"
@@ -400,28 +400,6 @@
      "date": "2026-12-29",
      "kind": "neutral",
      "quote": "Stage, Weiser & Co.: Wer bei Werder wann zurückerwartet wird."
-    }
-   ]
-  },
-  "Brown": {
-   "news": [
-    {
-     "source": "kicker Bundesliga News",
-     "title": "Brown: Tore, viele Positionen - und ein kleiner Makel",
-     "url": "https://www.kicker.de/brown-tore-viele-positionen-und-ein-kleiner-makel-1283159/artikel#omrss",
-     "date": "2026-12-28",
-     "kind": "neutral",
-     "quote": "Brown: Tore, viele Positionen - und ein kleiner Makel."
-    }
-   ],
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bayern, Dortmund, RB, Leverkusen, Augsburg & Freiburg?",
-     "url": "https://www.youtube.com/watch?v=HH9EaNnC8cE",
-     "date": "2026-12-30",
-     "kind": "mention",
-     "quote": "Orbik Rotation mit Neuer at some point, deswegen auch nur super und dann die Brown und Tah Position, das sind für mich so die zwei mit Abstand am kämpftesten, w"
     }
    ]
   },
@@ -2014,6 +1992,18 @@
      "date": "2026-12-30",
      "kind": "mention",
      "quote": "Ich glaube, Bensebaini hat er sich geholt, also es sind schon die ein oder anderen Transfers getätigt, obwohl nicht mal ja, 18 Stunden vorbei sind seit Neuauslo"
+    }
+   ]
+  },
+  "Brown": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bayern, Dortmund, RB, Leverkusen, Augsburg & Freiburg?",
+     "url": "https://www.youtube.com/watch?v=HH9EaNnC8cE",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "Orbik Rotation mit Neuer at some point, deswegen auch nur super und dann die Brown und Tah Position, das sind für mich so die zwei mit Abstand am kämpftesten, w"
     }
    ]
   },
