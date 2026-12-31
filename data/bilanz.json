@@ -1211,15 +1211,15 @@
      "bid": 18460000
     },
     {
+     "name": "Knauff",
+     "mv": 12466682,
+     "bid": 12864000
+    },
+    {
      "name": "Schlotterbeck",
      "team": "BVB",
      "mv": 34905612,
      "bid": 37897000
-    },
-    {
-     "name": "Knauff",
-     "mv": 12466682,
-     "bid": 12864000
     },
     {
      "name": "Ribeiro",
@@ -1268,25 +1268,25 @@
      "bid": 11795000
     },
     {
-     "name": "Moffi",
-     "mv": 955210,
-     "bid": 1099000
-    },
-    {
      "name": "Wolf",
      "team": "FCA",
      "mv": 11679203,
      "bid": 11966000
     },
     {
+     "name": "Sabitzer",
+     "mv": 2652531,
+     "bid": 3051000
+    },
+    {
+     "name": "Moffi",
+     "mv": 955210,
+     "bid": 1099000
+    },
+    {
      "name": "Baack",
      "mv": 4635206,
      "bid": 5095000
-    },
-    {
-     "name": "Haberer",
-     "mv": 4714261,
-     "bid": 5182000
     }
    ],
    "wait": [
@@ -1331,16 +1331,16 @@
      "bid": 13122000
     },
     {
-     "name": "Pieper",
-     "team": "SVW",
-     "mv": 20059493,
-     "bid": 21971000
-    },
-    {
      "name": "Hein",
      "team": "SVW",
      "mv": 16024240,
      "bid": 17464000
+    },
+    {
+     "name": "Gruda",
+     "team": "RBL",
+     "mv": 28012165,
+     "bid": 30478000
     }
    ],
    "wait": [
@@ -1372,10 +1372,10 @@
    "league": "Sunday League",
    "buys": [
     {
-     "name": "Posch",
-     "team": "M05",
-     "mv": 12544184,
-     "bid": 12940000
+     "name": "Kleindienst",
+     "team": "BMG",
+     "mv": 9026598,
+     "bid": 9576000
     },
     {
      "name": "Kade",
@@ -1384,10 +1384,10 @@
      "bid": 19072000
     },
     {
-     "name": "Kleindienst",
-     "team": "BMG",
-     "mv": 9026598,
-     "bid": 9576000
+     "name": "Posch",
+     "team": "M05",
+     "mv": 12544184,
+     "bid": 12940000
     },
     {
      "name": "Stanišić",
