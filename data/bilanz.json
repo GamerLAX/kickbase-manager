@@ -1443,6 +1443,12 @@
      "bid": 3406000
     },
     {
+     "name": "Schlotterbeck",
+     "team": "BVB",
+     "mv": 35034446,
+     "bid": 38735000
+    },
+    {
      "name": "Stanišić",
      "mv": 21311740,
      "bid": 21785000
@@ -1452,12 +1458,6 @@
      "team": "FCU",
      "mv": 2541996,
      "bid": 2924000
-    },
-    {
-     "name": "Schlotterbeck",
-     "team": "BVB",
-     "mv": 35034446,
-     "bid": 38034000
     }
    ],
    "wait": [
@@ -2395,6 +2395,52 @@
     {
      "name": "Onyeka",
      "kind": "sell"
+    }
+   ]
+  },
+  "GL_EqkX-t5A": {
+   "source": "Kickbase United",
+   "date": "2026-12-31T12:45:38+00:00",
+   "tips": [
+    {
+     "name": "Batz",
+     "kind": "buy"
+    },
+    {
+     "name": "Mittelstädt",
+     "kind": "buy"
+    },
+    {
+     "name": "Schlotterbeck",
+     "kind": "buy"
+    },
+    {
+     "name": "Orban",
+     "kind": "buy"
+    },
+    {
+     "name": "Gutiérrez",
+     "kind": "buy"
+    },
+    {
+     "name": "Nusa",
+     "kind": "buy"
+    },
+    {
+     "name": "García",
+     "kind": "buy"
+    },
+    {
+     "name": "Veerman",
+     "kind": "buy"
+    },
+    {
+     "name": "Kimmich",
+     "kind": "buy"
+    },
+    {
+     "name": "Schick",
+     "kind": "buy"
     }
    ]
   }
@@ -3928,7 +3974,7 @@
     ]
    },
    "Kickbase United": {
-    "total": 28,
+    "total": 38,
     "measured": 9,
     "good": 6,
     "up": 9,
