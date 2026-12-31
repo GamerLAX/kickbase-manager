@@ -3,7 +3,7 @@
   python inbox.py fetch        Eingang holen, aus Videos Standbilder ziehen -> JSON {head, market_day, files, images, texts}
   python inbox.py add DATEI    ausgelesene Tagesstände (JSON, einer oder eine Liste) prüfen und der Liga zuordnen
   python inbox.py tips-add ID TEXT TIPPS  Tipps aus einem eingefügten Video-Text prüfen und in data/checked_tips.json eintragen
-  python inbox.py subtitles    noch nicht ausgewertete Untertitel vom PC (transcripts.py) als Textdateien ablegen -> JSON [{id, path}]
+  python inbox.py subtitles    noch nicht ausgewertete Video-Texte (transcripts.py) als Textdateien ablegen -> JSON [{id, path}]
   python inbox.py apply        Liga-Zuordnungen aus data/answers.json übernehmen (GitHub-Action nach Klick auf der Seite)
   python inbox.py clear HEAD   Eingang samt Verlauf leeren, außer es kam seit fetch etwas Neues dazu
   python inbox.py faces-missing         eigene Spieler (alle Ligen) ohne Gesicht auflisten

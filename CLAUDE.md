@@ -33,7 +33,7 @@ Die Seite wird aus `main` gebaut. Der Nutzer möchte, dass seine Aufträge direk
 Nach dem Push dauert es einige Minuten, bis die Seite neu ist. Der Browser kann den alten Stand noch 10 Minuten zeigen.
 
 ## YouTube-Tipps eintragen
-YouTube sperrt Cloud-Server. Untertitel holt nur `transcripts.py` auf dem PC. In der Cloud schickt der Nutzer deshalb das Transkript oder den Tipp im Chat.
+YouTube sperrt Cloud-Server. Den Text neuer Videos holt die stündliche Auswertung über Gemini (`transcripts.py --gemini`) und trägt die Tipps selbst ein. Von Hand nur, wenn der Nutzer ein Transkript oder einen Tipp im Chat schickt.
 1. Video in `data/creator_videos.json` suchen (Schlüssel = Video-ID aus dem Link). Fehlt es, zählt der Tipp noch nicht: dem Nutzer sagen und nach dem nächsten Daten-Update erneut prüfen.
 2. Den ganzen Text lesen und nur echte Kauf- oder Verkaufstipps nehmen. Rückblicke, Beispiele und bloße Erwähnungen sind keine Tipps.
 3. In `data/checked_tips.json` eintragen: `"<Video-ID>": [{"name": "…", "kind": "buy" oder "sell", "quote": "…"}]`. Vorhandene Einträge behalten.

@@ -38,6 +38,7 @@ assert [(g["md"], g["opp"], g["home"]) for g in fx["BVB"]] == [(2, "FCU", True),
 assert fx["BVB"][0]["ease"] == 1.2 and fx["BVB"][2]["ease"] == 0.8, fx
 
 # Videos werden genau einmal gespeichert, alte fliegen raus, gezählt wird nur das Fenster
+import json
 import urllib.error
 import update
 from update import stored_items, transient, update_store
@@ -100,6 +101,34 @@ def test_transcripts():
     assert "x" not in tx and "weg" not in tx                   # Netzfehler: später erneut; alte Einträge raus
     assert tr.todo(store_t, tx) == ["l", "x"]                  # beide werden später erneut versucht
 
+
+def test_gemini():
+    """Nur frische Videos; 403 und Zeitüberschreitung überspringen ein Video, eine abgebrochene Mitschrift zählt nicht, 429 beendet den Lauf."""
+    import io
+    import transcripts as tr
+    since = datetime(2026, 12, 20, tzinfo=timezone.utc)
+    videos = {v: {"date": f"2026-12-{tag}T10:00:00+00:00"} for v, tag in [("privat", 29), ("halb", 28), ("lang", 28), ("gut", 27), ("limit", 26), ("danach", 25), ("alt", 10)]}
+    asked = []
+
+    def urlopen(req, timeout):
+        v = json.loads(req.data)["contents"][0]["parts"][0]["file_data"]["file_uri"].split("=")[1]
+        asked.append(v)
+        if v == "lang":
+            raise TimeoutError
+        if v in ("privat", "limit"):
+            raise urllib.error.HTTPError("u", 403 if v == "privat" else 429, "", {}, None)
+        return io.BytesIO(json.dumps({"candidates": [{"finishReason": "MAX_TOKENS" if v == "halb" else "STOP",
+                                                      "content": {"parts": [{"text": "Kane kaufen"}]}}]}).encode())
+    old, tr.urllib.request.urlopen = tr.urllib.request.urlopen, urlopen
+    try:
+        tx = {}
+        got, msgs = tr.run(videos, tx, tr.fetch_gemini, since=since)
+    finally:
+        tr.urllib.request.urlopen = old
+    assert asked == ["privat", "halb", "lang", "gut", "limit"] and got == 1 and list(tx) == ["gut"] and len(msgs) == 4, (asked, tx, msgs)
+
+
+test_gemini()
 
 import importlib.util
 # die Untertitel-Bibliothek gibt es nur auf dem PC (YouTube blockiert GitHub), deshalb dort ohne diesen Teil
