@@ -1431,6 +1431,12 @@
    "league": "Buli 2027",
    "buys": [
     {
+     "name": "Machida",
+     "team": "TSG",
+     "mv": 18175540,
+     "bid": 19356000
+    },
+    {
      "name": "Stanišić",
      "mv": 21311740,
      "bid": 21785000
@@ -1451,19 +1457,9 @@
      "name": "El Aynaoui",
      "mv": 19391565,
      "bid": 19876000
-    },
-    {
-     "name": "Karl",
-     "mv": 23347505,
-     "bid": 23736000
     }
    ],
    "wait": [
-    {
-     "name": "Svensson",
-     "team": "BVB",
-     "mv": 17906417
-    },
     {
      "name": "Wójcik",
      "team": "SVW",
@@ -2404,7 +2400,7 @@
  },
  "result": {
   "buys": {
-   "total": 106,
+   "total": 105,
    "measured": 65,
    "good": 38,
    "up": 63,
@@ -2998,7 +2994,7 @@
    ]
   },
   "wait": {
-   "total": 74,
+   "total": 73,
    "measured": 57,
    "good": 57,
    "up": 57,
