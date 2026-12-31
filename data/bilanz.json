@@ -1208,12 +1208,12 @@
      "name": "Machida",
      "team": "TSG",
      "mv": 18002758,
-     "bid": 18460000
+     "bid": 19180000
     },
     {
      "name": "Knauff",
      "mv": 12466682,
-     "bid": 12864000
+     "bid": 13362000
     },
     {
      "name": "Schlotterbeck",
@@ -1265,7 +1265,13 @@
      "name": "Matsima",
      "team": "FCA",
      "mv": 11229229,
-     "bid": 11795000
+     "bid": 12019000
+    },
+    {
+     "name": "Rots",
+     "team": "TSG",
+     "mv": 6347018,
+     "bid": 7344000
     },
     {
      "name": "Wolf",
@@ -1282,11 +1288,6 @@
      "name": "Moffi",
      "mv": 955210,
      "bid": 1099000
-    },
-    {
-     "name": "Baack",
-     "mv": 4635206,
-     "bid": 5095000
     }
    ],
    "wait": [
@@ -1316,31 +1317,31 @@
      "name": "Mittelstädt",
      "team": "VfB",
      "mv": 34677846,
-     "bid": 39027000
+     "bid": 39721000
     },
     {
      "name": "Regeer",
      "team": "SVW",
      "mv": 10745382,
-     "bid": 11253000
+     "bid": 11468000
     },
     {
      "name": "Posch",
      "team": "M05",
      "mv": 12544184,
-     "bid": 13122000
-    },
-    {
-     "name": "Hein",
-     "team": "SVW",
-     "mv": 16024240,
-     "bid": 17464000
+     "bid": 13442000
     },
     {
      "name": "Gruda",
      "team": "RBL",
      "mv": 28012165,
-     "bid": 30478000
+     "bid": 31598000
+    },
+    {
+     "name": "Moreira",
+     "team": "B04",
+     "mv": 21956235,
+     "bid": 24758000
     }
    ],
    "wait": [
@@ -1372,22 +1373,22 @@
    "league": "Sunday League",
    "buys": [
     {
+     "name": "Posch",
+     "team": "M05",
+     "mv": 12544184,
+     "bid": 13442000
+    },
+    {
      "name": "Kleindienst",
      "team": "BMG",
      "mv": 9026598,
-     "bid": 9576000
+     "bid": 9757000
     },
     {
      "name": "Kade",
      "team": "FCA",
      "mv": 18698511,
-     "bid": 19072000
-    },
-    {
-     "name": "Posch",
-     "team": "M05",
-     "mv": 12544184,
-     "bid": 12940000
+     "bid": 19446000
     },
     {
      "name": "Stanišić",
@@ -1808,11 +1809,379 @@
      "kind": "buy"
     }
    ]
+  },
+  "35amysGQJ9k": {
+   "source": "KickbaseKing",
+   "date": "2026-12-27T11:00:22+00:00",
+   "tips": [
+    {
+     "name": "Gruda",
+     "kind": "buy"
+    }
+   ]
+  },
+  "9QEf4hL3-UA": {
+   "source": "KickbaseKing",
+   "date": "2026-12-29T10:20:46+00:00",
+   "tips": [
+    {
+     "name": "Moreira",
+     "kind": "buy"
+    },
+    {
+     "name": "Díaz",
+     "kind": "buy"
+    },
+    {
+     "name": "Schick",
+     "kind": "buy"
+    }
+   ]
+  },
+  "kKgKHAKkJCA": {
+   "source": "KickbaseKing",
+   "date": "2026-12-28T11:00:30+00:00",
+   "tips": [
+    {
+     "name": "Vieira",
+     "kind": "buy"
+    },
+    {
+     "name": "Moreira",
+     "kind": "buy"
+    },
+    {
+     "name": "Matsima",
+     "kind": "buy"
+    },
+    {
+     "name": "Gnabry",
+     "kind": "buy"
+    },
+    {
+     "name": "Rieder",
+     "kind": "buy"
+    }
+   ]
+  },
+  "KHtbB5xpWfY": {
+   "source": "KickbaseKing",
+   "date": "2026-12-30T11:00:24+00:00",
+   "tips": [
+    {
+     "name": "Burkardt",
+     "kind": "sell"
+    }
+   ]
+  },
+  "tUAbn5w4xTg": {
+   "source": "Kickbase United",
+   "date": "2026-12-29T16:00:16+00:00",
+   "tips": [
+    {
+     "name": "Guirassy",
+     "kind": "buy"
+    },
+    {
+     "name": "Reis",
+     "kind": "buy"
+    },
+    {
+     "name": "Arthur",
+     "kind": "buy"
+    },
+    {
+     "name": "Knauff",
+     "kind": "buy"
+    }
+   ]
+  },
+  "P2aHFuTm8Ls": {
+   "source": "Kickbase Guide",
+   "date": "2026-12-29T11:00:18+00:00",
+   "tips": [
+    {
+     "name": "Posch",
+     "kind": "buy"
+    },
+    {
+     "name": "Amiri",
+     "kind": "sell"
+    },
+    {
+     "name": "Tietz",
+     "kind": "sell"
+    },
+    {
+     "name": "Füllkrug",
+     "kind": "buy"
+    },
+    {
+     "name": "Friedl",
+     "kind": "buy"
+    },
+    {
+     "name": "Arthur",
+     "kind": "buy"
+    },
+    {
+     "name": "Chuki",
+     "kind": "buy"
+    },
+    {
+     "name": "Asllani",
+     "kind": "buy"
+    },
+    {
+     "name": "Hložek",
+     "kind": "buy"
+    },
+    {
+     "name": "Machida",
+     "kind": "buy"
+    },
+    {
+     "name": "Chaïbi",
+     "kind": "buy"
+    },
+    {
+     "name": "Kosugi",
+     "kind": "buy"
+    },
+    {
+     "name": "Knauff",
+     "kind": "buy"
+    },
+    {
+     "name": "Petkov",
+     "kind": "buy"
+    },
+    {
+     "name": "Onyeka",
+     "kind": "buy"
+    }
+   ]
+  },
+  "h_36nHOrkIk": {
+   "source": "Bredka",
+   "date": "2026-12-29T14:00:22+00:00",
+   "tips": [
+    {
+     "name": "Ayhan",
+     "kind": "buy"
+    },
+    {
+     "name": "Karazor",
+     "kind": "buy"
+    },
+    {
+     "name": "Kleindienst",
+     "kind": "buy"
+    },
+    {
+     "name": "Machida",
+     "kind": "buy"
+    },
+    {
+     "name": "Gnabry",
+     "kind": "buy"
+    },
+    {
+     "name": "Kade",
+     "kind": "buy"
+    },
+    {
+     "name": "Füllkrug",
+     "kind": "buy"
+    },
+    {
+     "name": "Rieder",
+     "kind": "buy"
+    },
+    {
+     "name": "Coufal",
+     "kind": "buy"
+    }
+   ]
+  },
+  "9SVV118mfzI": {
+   "source": "Bredka",
+   "date": "2026-12-28T12:53:26+00:00",
+   "tips": [
+    {
+     "name": "Brackelmann",
+     "kind": "buy"
+    },
+    {
+     "name": "Coufal",
+     "kind": "buy"
+    },
+    {
+     "name": "Kübler",
+     "kind": "buy"
+    },
+    {
+     "name": "Rots",
+     "kind": "buy"
+    },
+    {
+     "name": "Banzuzi",
+     "kind": "buy"
+    },
+    {
+     "name": "Regeer",
+     "kind": "buy"
+    },
+    {
+     "name": "Suzuki",
+     "kind": "buy"
+    }
+   ]
+  },
+  "HH9EaNnC8cE": {
+   "source": "Kickbase Guide",
+   "date": "2026-12-30T11:00:03+00:00",
+   "tips": [
+    {
+     "name": "Brackelmann",
+     "kind": "buy"
+    },
+    {
+     "name": "Matsima",
+     "kind": "buy"
+    },
+    {
+     "name": "Rieder",
+     "kind": "buy"
+    },
+    {
+     "name": "Raum",
+     "kind": "buy"
+    },
+    {
+     "name": "Gruda",
+     "kind": "buy"
+    },
+    {
+     "name": "Kimmich",
+     "kind": "buy"
+    },
+    {
+     "name": "Gnabry",
+     "kind": "buy"
+    },
+    {
+     "name": "Schick",
+     "kind": "buy"
+    },
+    {
+     "name": "García",
+     "kind": "buy"
+    },
+    {
+     "name": "Maza",
+     "kind": "buy"
+    },
+    {
+     "name": "Moreira",
+     "kind": "buy"
+    }
+   ]
+  },
+  "jWsYuYMZN0s": {
+   "source": "Kickbase Guide",
+   "date": "2026-12-28T11:00:06+00:00",
+   "tips": [
+    {
+     "name": "Batz",
+     "kind": "buy"
+    },
+    {
+     "name": "Rönnow",
+     "kind": "buy"
+    },
+    {
+     "name": "Hwang",
+     "kind": "buy"
+    },
+    {
+     "name": "Obermair",
+     "kind": "buy"
+    },
+    {
+     "name": "Vušković",
+     "kind": "buy"
+    },
+    {
+     "name": "Seimen",
+     "kind": "buy"
+    },
+    {
+     "name": "Mittelstädt",
+     "kind": "buy"
+    }
+   ]
+  },
+  "KDfLgZVbF6A": {
+   "source": "Kickbase Guide",
+   "date": "2026-12-27T11:00:36+00:00",
+   "tips": [
+    {
+     "name": "Batz",
+     "kind": "buy"
+    },
+    {
+     "name": "Posch",
+     "kind": "buy"
+    },
+    {
+     "name": "Matsima",
+     "kind": "buy"
+    },
+    {
+     "name": "Gruda",
+     "kind": "buy"
+    },
+    {
+     "name": "El Khannouss",
+     "kind": "buy"
+    },
+    {
+     "name": "Gnabry",
+     "kind": "buy"
+    },
+    {
+     "name": "Regeer",
+     "kind": "buy"
+    },
+    {
+     "name": "Moreira",
+     "kind": "buy"
+    },
+    {
+     "name": "Hložek",
+     "kind": "buy"
+    }
+   ]
+  },
+  "CyPUbNlcM70": {
+   "source": "Kickbase United",
+   "date": "2026-12-27T13:02:31+00:00",
+   "tips": [
+    {
+     "name": "Gnabry",
+     "kind": "buy"
+    },
+    {
+     "name": "Onyeka",
+     "kind": "sell"
+    }
+   ]
   }
  },
  "result": {
   "buys": {
-   "total": 99,
+   "total": 100,
    "measured": 51,
    "good": 29,
    "up": 50,
@@ -2642,10 +3011,10 @@
   },
   "creators": {
    "Bredka": {
-    "total": 33,
-    "measured": 19,
-    "good": 10,
-    "up": 19,
+    "total": 49,
+    "measured": 26,
+    "good": 15,
+    "up": 26,
     "paid": 0,
     "items": [
      {
@@ -2818,22 +3187,221 @@
       "usual": 7,
       "kind": "buy",
       "good": true
+     },
+     {
+      "name": "Ayhan",
+      "date": "2026-12-28",
+      "to": "2026-12-29",
+      "change": 3.3,
+      "usual": 1,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Kleindienst",
+      "date": "2026-12-28",
+      "to": "2026-12-29",
+      "change": 3.2,
+      "usual": 1,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Machida",
+      "date": "2026-12-28",
+      "to": "2026-12-29",
+      "change": 1,
+      "usual": 1,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Gnabry",
+      "date": "2026-12-28",
+      "to": "2026-12-29",
+      "change": 1.6,
+      "usual": 1,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Füllkrug",
+      "date": "2026-12-28",
+      "to": "2026-12-29",
+      "change": 0.4,
+      "usual": 1,
+      "kind": "buy",
+      "good": false
+     },
+     {
+      "name": "Kübler",
+      "date": "2026-12-27",
+      "to": "2026-12-29",
+      "change": 19.9,
+      "usual": 2,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Suzuki",
+      "date": "2026-12-27",
+      "to": "2026-12-29",
+      "change": 1.1,
+      "usual": 2,
+      "kind": "buy",
+      "good": false
      }
     ]
    },
    "Kickbase Guide": {
-    "total": 10,
-    "measured": 0,
-    "good": 0,
-    "up": 0,
+    "total": 52,
+    "measured": 15,
+    "good": 10,
+    "up": 15,
     "paid": 0,
-    "items": []
+    "items": [
+     {
+      "name": "Posch",
+      "date": "2026-12-28",
+      "to": "2026-12-29",
+      "change": 1.4,
+      "usual": 1,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Füllkrug",
+      "date": "2026-12-28",
+      "to": "2026-12-29",
+      "change": 0.4,
+      "usual": 1,
+      "kind": "buy",
+      "good": false
+     },
+     {
+      "name": "Asllani",
+      "date": "2026-12-28",
+      "to": "2026-12-29",
+      "change": 1,
+      "usual": 1,
+      "kind": "buy",
+      "good": false
+     },
+     {
+      "name": "Hložek",
+      "date": "2026-12-28",
+      "to": "2026-12-29",
+      "change": 2,
+      "usual": 1,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Machida",
+      "date": "2026-12-28",
+      "to": "2026-12-29",
+      "change": 1,
+      "usual": 1,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Chaïbi",
+      "date": "2026-12-28",
+      "to": "2026-12-29",
+      "change": 1,
+      "usual": 1,
+      "kind": "buy",
+      "good": false
+     },
+     {
+      "name": "Batz",
+      "date": "2026-12-27",
+      "to": "2026-12-29",
+      "change": 2.9,
+      "usual": 2,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Hwang",
+      "date": "2026-12-27",
+      "to": "2026-12-29",
+      "change": 7.4,
+      "usual": 2,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Vušković",
+      "date": "2026-12-27",
+      "to": "2026-12-29",
+      "change": 3.1,
+      "usual": 2,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Mittelstädt",
+      "date": "2026-12-27",
+      "to": "2026-12-29",
+      "change": 0.7,
+      "usual": 2,
+      "kind": "buy",
+      "good": false
+     },
+     {
+      "name": "Batz",
+      "date": "2026-12-26",
+      "to": "2026-12-29",
+      "change": 4.4,
+      "usual": 3,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Posch",
+      "date": "2026-12-26",
+      "to": "2026-12-29",
+      "change": 4.3,
+      "usual": 3,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Gruda",
+      "date": "2026-12-26",
+      "to": "2026-12-29",
+      "change": 1.6,
+      "usual": 3,
+      "kind": "buy",
+      "good": false
+     },
+     {
+      "name": "Gnabry",
+      "date": "2026-12-27",
+      "to": "2026-12-29",
+      "change": 3.3,
+      "usual": 2,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Hložek",
+      "date": "2026-12-26",
+      "to": "2026-12-29",
+      "change": 6.3,
+      "usual": 3,
+      "kind": "buy",
+      "good": true
+     }
+    ]
    },
    "Kickbase United": {
-    "total": 22,
-    "measured": 8,
-    "good": 5,
-    "up": 8,
+    "total": 28,
+    "measured": 9,
+    "good": 6,
+    "up": 9,
     "paid": 0,
     "items": [
      {
@@ -2907,14 +3475,23 @@
       "usual": 8,
       "kind": "buy",
       "good": false
+     },
+     {
+      "name": "Gnabry",
+      "date": "2026-12-27",
+      "to": "2026-12-29",
+      "change": 3.3,
+      "usual": 2,
+      "kind": "buy",
+      "good": true
      }
     ]
    },
    "KickbaseKing": {
-    "total": 17,
-    "measured": 11,
-    "good": 0,
-    "up": 11,
+    "total": 27,
+    "measured": 16,
+    "good": 2,
+    "up": 16,
     "paid": 0,
     "items": [
      {
@@ -3015,6 +3592,51 @@
       "usual": 4.2,
       "kind": "buy",
       "good": false
+     },
+     {
+      "name": "Gruda",
+      "date": "2026-12-26",
+      "to": "2026-12-29",
+      "change": 1.6,
+      "usual": 3,
+      "kind": "buy",
+      "good": false
+     },
+     {
+      "name": "Díaz",
+      "date": "2026-12-28",
+      "to": "2026-12-29",
+      "change": 0.2,
+      "usual": 1,
+      "kind": "buy",
+      "good": false
+     },
+     {
+      "name": "Schick",
+      "date": "2026-12-28",
+      "to": "2026-12-29",
+      "change": 0.4,
+      "usual": 1,
+      "kind": "buy",
+      "good": false
+     },
+     {
+      "name": "Matsima",
+      "date": "2026-12-28",
+      "to": "2026-12-29",
+      "change": 1.4,
+      "usual": 1,
+      "kind": "buy",
+      "good": true
+     },
+     {
+      "name": "Gnabry",
+      "date": "2026-12-27",
+      "to": "2026-12-29",
+      "change": 3.3,
+      "usual": 2,
+      "kind": "buy",
+      "good": true
      }
     ]
    }
