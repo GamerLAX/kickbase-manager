@@ -1431,16 +1431,16 @@
    "league": "Buli 2027",
    "buys": [
     {
-     "name": "Jeong",
-     "team": "FCU",
-     "mv": 2541996,
-     "bid": 2924000
-    },
-    {
      "name": "Okon-Engstler",
      "team": "KOE",
      "mv": 6665014,
      "bid": 7135000
+    },
+    {
+     "name": "Jeong",
+     "team": "FCU",
+     "mv": 2541996,
+     "bid": 2924000
     },
     {
      "name": "Pavlović",
