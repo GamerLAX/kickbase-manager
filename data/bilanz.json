@@ -1431,16 +1431,16 @@
    "league": "Buli 2027",
    "buys": [
     {
-     "name": "Okon-Engstler",
-     "team": "KOE",
-     "mv": 6665014,
-     "bid": 7135000
-    },
-    {
      "name": "Jeong",
      "team": "FCU",
      "mv": 2541996,
      "bid": 2924000
+    },
+    {
+     "name": "Okon-Engstler",
+     "team": "KOE",
+     "mv": 6665014,
+     "bid": 7135000
     },
     {
      "name": "Pavlović",
@@ -1497,17 +1497,17 @@
      "name": "Rots",
      "team": "TSG",
      "mv": 6347018,
-     "bid": 7336000
+     "bid": 7463000
+    },
+    {
+     "name": "Sirch",
+     "mv": 4245344,
+     "bid": 4788000
     },
     {
      "name": "Moffi",
      "mv": 1023116,
      "bid": 1177000
-    },
-    {
-     "name": "Sirch",
-     "mv": 4245344,
-     "bid": 4703000
     },
     {
      "name": "Sabitzer",
@@ -2444,6 +2444,56 @@
     },
     {
      "name": "Schick",
+     "kind": "buy"
+    }
+   ]
+  },
+  "QJ9A1I6bctA": {
+   "source": "KickbaseKing",
+   "date": "2027-01-01T11:00:18+00:00",
+   "tips": [
+    {
+     "name": "Stage",
+     "kind": "buy"
+    },
+    {
+     "name": "Sirch",
+     "kind": "buy"
+    },
+    {
+     "name": "Karazor",
+     "kind": "buy"
+    },
+    {
+     "name": "Rots",
+     "kind": "buy"
+    },
+    {
+     "name": "Regeer",
+     "kind": "buy"
+    },
+    {
+     "name": "Knauff",
+     "kind": "buy"
+    },
+    {
+     "name": "Gnabry",
+     "kind": "buy"
+    },
+    {
+     "name": "Veerman",
+     "kind": "buy"
+    },
+    {
+     "name": "Moreira",
+     "kind": "buy"
+    },
+    {
+     "name": "Aséko",
+     "kind": "buy"
+    },
+    {
+     "name": "Ouédraogo",
      "kind": "buy"
     }
    ]
@@ -4068,7 +4118,7 @@
     ]
    },
    "KickbaseKing": {
-    "total": 27,
+    "total": 38,
     "measured": 16,
     "good": 2,
     "up": 16,
