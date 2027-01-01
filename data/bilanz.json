@@ -1510,9 +1510,9 @@
      "bid": 1177000
     },
     {
-     "name": "Sabitzer",
-     "mv": 2806590,
-     "bid": 3228000
+     "name": "Haberer",
+     "mv": 4810831,
+     "bid": 5259000
     }
    ],
    "wait": [
@@ -1598,16 +1598,16 @@
    "league": "Sunday League",
    "buys": [
     {
+     "name": "Kleindienst",
+     "team": "BMG",
+     "mv": 9321406,
+     "bid": 10256000
+    },
+    {
      "name": "Friedl",
      "team": "SVW",
      "mv": 17033974,
      "bid": 17807000
-    },
-    {
-     "name": "Kleindienst",
-     "team": "BMG",
-     "mv": 9321406,
-     "bid": 10069000
     },
     {
      "name": "Uno",
@@ -2497,11 +2497,85 @@
      "kind": "buy"
     }
    ]
+  },
+  "qZvdwWGUJtc": {
+   "source": "Bredka",
+   "date": "2027-01-01T13:15:32+00:00",
+   "tips": [
+    {
+     "name": "Kleindienst",
+     "kind": "buy"
+    },
+    {
+     "name": "Batz",
+     "kind": "buy"
+    },
+    {
+     "name": "Rönnow",
+     "kind": "buy"
+    },
+    {
+     "name": "Karius",
+     "kind": "buy"
+    },
+    {
+     "name": "Hwang",
+     "kind": "buy"
+    },
+    {
+     "name": "Karaman",
+     "kind": "buy"
+    },
+    {
+     "name": "Grønbæk",
+     "kind": "buy"
+    },
+    {
+     "name": "Vušković",
+     "kind": "buy"
+    },
+    {
+     "name": "Bornauw",
+     "kind": "buy"
+    },
+    {
+     "name": "Muheim",
+     "kind": "buy"
+    },
+    {
+     "name": "Burke",
+     "kind": "sell"
+    },
+    {
+     "name": "Gosens",
+     "kind": "sell"
+    },
+    {
+     "name": "Castañeda",
+     "kind": "sell"
+    },
+    {
+     "name": "Vieira",
+     "kind": "sell"
+    },
+    {
+     "name": "Jeltsch",
+     "kind": "sell"
+    },
+    {
+     "name": "Zagadou",
+     "kind": "sell"
+    },
+    {
+     "name": "Leweling",
+     "kind": "sell"
+    }
+   ]
   }
  },
  "result": {
   "buys": {
-   "total": 108,
+   "total": 109,
    "measured": 65,
    "good": 37,
    "up": 63,
@@ -3569,7 +3643,7 @@
   },
   "creators": {
    "Bredka": {
-    "total": 49,
+    "total": 66,
     "measured": 26,
     "good": 14,
     "up": 26,
