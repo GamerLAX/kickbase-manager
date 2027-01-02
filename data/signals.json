@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T11:12+00:00",
+ "generated": "2027-01-02T11:57+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -373,6 +373,14 @@
  "players": {
   "Can": {
    "news": [
+    {
+     "source": "kicker Bundesliga News",
+     "title": "\"Würde durchaus helfen\": Can gibt Trainings-Comeback",
+     "url": "https://www.kicker.de/wuerde-durchaus-helfen-can-gibt-trainings-comeback-1285431/video#omrss",
+     "date": "2027-01-02",
+     "kind": "lineup",
+     "quote": "\"Würde durchaus helfen\": Can gibt Trainings-Comeback."
+    },
     {
      "source": "kicker Bundesliga News",
      "title": "Kapitän Can zurück auf dem Platz - Kobel trainiert individuell",
