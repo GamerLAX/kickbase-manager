@@ -1023,5 +1023,69 @@
    "kind": "sell",
    "quote": "Finger weg verkaufen"
   }
+ ],
+ "QgEwRkcIWFE": [
+  {
+   "name": "Knauff",
+   "kind": "buy",
+   "quote": "Ich finde den echt zu günstig, den würde ich mir auf jeden Fall ins Team holen."
+  },
+  {
+   "name": "Gnabry",
+   "kind": "buy",
+   "quote": "Also, den Mann auch auf jeden Fall mitnehmen."
+  }
+ ],
+ "DDXWyyMfZsQ": [
+  {
+   "name": "Bischof",
+   "kind": "sell",
+   "quote": "alles, was bei Bayern nicht safe spielt, würde ich auch nicht mitnehmen"
+  },
+  {
+   "name": "Minjae",
+   "kind": "sell",
+   "quote": "Finger weg von den Jungs"
+  },
+  {
+   "name": "Amiri",
+   "kind": "sell",
+   "quote": "Amiri ist nicht der Mittelklasse Big Boy, auf den ihr gehen solltet"
+  },
+  {
+   "name": "Tietz",
+   "kind": "sell",
+   "quote": "dementsprechend für mich 26 Millionen komplett komplett schlecht bepreist"
+  },
+  {
+   "name": "Ebnoutalib",
+   "kind": "sell",
+   "quote": "also der ist es meiner Ansicht nach überhaupt nicht"
+  },
+  {
+   "name": "Castañeda",
+   "kind": "sell",
+   "quote": "Castaneda hat auch extrem überperformt, was Kickbase Punkte angeht, will ich auch wegbleiben"
+  },
+  {
+   "name": "El Aynaoui",
+   "kind": "sell",
+   "quote": "83 Punkte im Schnitt und geht auf die 20 Millionen zu, crazy."
+  },
+  {
+   "name": "Brown",
+   "kind": "sell",
+   "quote": "Dann haben wir noch einen Neil Brown, ich würde auch von der"
+  },
+  {
+   "name": "Pieper",
+   "kind": "sell",
+   "quote": "ist aber schweineteuer für den 100er Schnitt"
+  },
+  {
+   "name": "Vandevoordt",
+   "kind": "sell",
+   "quote": "ist einfach der teuerste Keeper in der App"
+  }
  ]
 }
