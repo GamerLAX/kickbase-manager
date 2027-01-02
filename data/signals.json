@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T11:57+00:00",
+ "generated": "2027-01-02T14:29+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -371,6 +371,44 @@
   ]
  },
  "players": {
+  "Koch": {
+   "news": [
+    {
+     "source": "kicker Bundesliga News",
+     "title": "\"Wäre ein enormes Handicap\": Die Eintracht startet ohne Kapitän Koch in die Vorbereitung",
+     "url": "https://www.kicker.de/waere-ein-enormes-handicap-die-eintracht-startet-ohne-kapitaen-koch-in-die-vorbereitung-1285468/video#omrss",
+     "date": "2027-01-02",
+     "kind": "neutral",
+     "quote": "\"Wäre ein enormes Handicap\": Die Eintracht startet ohne Kapitän Koch in die Vorbereitung."
+    }
+   ],
+   "creators": [
+    {
+     "source": "Kickbase United",
+     "title": "Kickbase: Auf diese Teams solltet ihr nach der Winterpause setzen! | Spieltag 15–17 | Spiele-Check",
+     "url": "https://www.youtube.com/watch?v=tUAbn5w4xTg",
+     "date": "2026-12-29",
+     "kind": "mention",
+     "quote": "Gerade die Innenverteidigung Brassie, Maluce, wie auch immer oder Koch, wenn der zurückkommt."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bayern, Dortmund, RB, Leverkusen, Augsburg & Freiburg?",
+     "url": "https://www.youtube.com/watch?v=HH9EaNnC8cE",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "Wenn ja, könnte der ein mega Stil sein, weil das ist genau wie mit Chabots mit einem Robin Koch, so diese Art von Spielern, die jetzt gerade aus einer Verletzun"
+    },
+    {
+     "source": "Bredka",
+     "title": "MEIN ERSTES MAL IN EINER CREATOR LIGA! ALLE TEAMS & REGELN🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=7Hm46K5gEd0",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "Bei Maluze muss man halt gucken, ob er spielen wird oder einen Koch, aber ist eigentlich für den ersten Spieltag oder kann für den ersten Spieltag nach der Wint"
+    }
+   ]
+  },
   "Can": {
    "news": [
     {
@@ -391,14 +429,6 @@
     }
    ],
    "creators": [
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
-     "date": "2026-12-29",
-     "kind": "mention",
-     "quote": "Der erste Spieler unter 10 Millionen, den ich sehr, sehr interessant finde, ist Mert Can Ayhan, ja?"
-    },
     {
      "source": "Bredka",
      "title": "MEIN ERSTES MAL IN EINER CREATOR LIGA! ALLE TEAMS & REGELN🚨 | KICKBASE",
@@ -448,310 +478,6 @@
      "date": "2026-12-31",
      "kind": "neutral",
      "quote": "Benedict Hollerbach erleidet zweiten Achillessehnenriss in einem Jahr."
-    }
-   ]
-  },
-  "Ayhan": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "MEIN ERSTES MAL IN EINER CREATOR LIGA! ALLE TEAMS & REGELN🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=7Hm46K5gEd0",
-     "date": "2026-12-30",
-     "kind": "mention",
-     "quote": "Natürlich nicht die fettesten, aber selbst einen Ayhan hat er hier zugelost bekommen."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
-     "date": "2026-12-29",
-     "kind": "buy",
-     "quote": "für unter 10 Millionen gehört er definitiv in meine Top drei."
-    }
-   ]
-  },
-  "Füllkrug": {
-   "creators": [
-    {
-     "source": "Kickbase Punktelieferanten",
-     "title": "KICKBASE RESET: Wen holst du dir JETZT für die Rückrunde?",
-     "url": "https://www.youtube.com/watch?v=B_kxUT9Z198",
-     "date": "2026-12-30",
-     "kind": "mention",
-     "quote": "Außerdem:\n🔥 Füllkrug: Melo sieht die Falle, Mats hält dagegen\n💎 Mats' unterbewertetster Stürmer der Bundesliga\n📈 Drei Go-to-Teams außerhalb der Top 5\n🧩 Günstige"
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bremen, TSG, Frankfurt, Köln, Mainz, Elversberg?",
-     "url": "https://www.youtube.com/watch?v=P2aHFuTm8Ls",
-     "date": "2026-12-29",
-     "kind": "buy",
-     "quote": "Sehr sehr geil oder super finde ich Niklas Füllkrug"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
-     "date": "2026-12-29",
-     "kind": "buy",
-     "quote": "für mich der beste Stürmer, den man sich aktuell eintüten kann."
-    }
-   ]
-  },
-  "Gnabry": {
-   "creators": [
-    {
-     "source": "Kickbase Punktelieferanten",
-     "title": "KICKBASE RESET: Wen holst du dir JETZT für die Rückrunde?",
-     "url": "https://www.youtube.com/watch?v=B_kxUT9Z198",
-     "date": "2026-12-30",
-     "kind": "mention",
-     "quote": "22:12 FOMO und die englische Woche\n24:57 Kaufempfehlungen: die Regeln\n27:34 Melos Elf mit Stanišić, Machida und Moreira\n32:48 Mats' Urteil: Kristof, Machida, Gn"
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "Die BESTEN PREIS LEISTUNGS Raketen - KICKBASE Rückrunden Kaufempfehlungen I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=kKgKHAKkJCA",
-     "date": "2026-12-28",
-     "kind": "buy",
-     "quote": "würde ich euch das auch tatsächlich empfehlen in der Rückrunde"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
-     "date": "2026-12-29",
-     "kind": "buy",
-     "quote": "ein Serge Gnabry für unter 20 Millionen gehört für mich auch zu den Preis-Leistungskrachern."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bayern, Dortmund, RB, Leverkusen, Augsburg & Freiburg?",
-     "url": "https://www.youtube.com/watch?v=HH9EaNnC8cE",
-     "date": "2026-12-30",
-     "kind": "buy",
-     "quote": "Serge Gnabry richtig von mir super, weil er sau günstig ist, den muss man mitnehmen."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Diese Spieler MÜSST ihr für die Rückrunde KAUFEN! 💸 Kickbase Big Boys?!",
-     "url": "https://www.youtube.com/watch?v=KDfLgZVbF6A",
-     "date": "2026-12-27",
-     "kind": "buy",
-     "quote": "Die absolute Nummer 1 Kaufempfehlung."
-    },
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase Reset: Meine Teamauslosung! 🔥 Traumkader oder Fehlstart? Mit diesem Kader auf Platz 1? 🤔",
-     "url": "https://www.youtube.com/watch?v=CyPUbNlcM70",
-     "date": "2026-12-27",
-     "kind": "buy",
-     "quote": "Gnabry natürlich, das ist wohl der beste Spieler, den man im Moment bekommen kann für das Geld."
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "Die BESTEN SPIELER in jeder PREISKLASSE - Kickbase Tipps + Kaufempfehlungen  I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=QJ9A1I6bctA",
-     "date": "2027-01-01",
-     "kind": "buy",
-     "quote": "ich glaube, für den Start ist ein absoluter No-Brainer."
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "Die HEISSESTEN Eisen auf dem ganzen Kickbase Markt 🔥 I Kickbaseking",
-     "url": "https://www.youtube.com/shorts/QgEwRkcIWFE",
-     "date": "2027-01-02",
-     "kind": "buy",
-     "quote": "Also, den Mann auch auf jeden Fall mitnehmen."
-    }
-   ]
-  },
-  "Kade": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
-     "date": "2026-12-29",
-     "kind": "buy",
-     "quote": "Anton Kade ist auch für mich"
-    }
-   ]
-  },
-  "Karazor": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "MEIN ERSTES MAL IN EINER CREATOR LIGA! ALLE TEAMS & REGELN🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=7Hm46K5gEd0",
-     "date": "2026-12-30",
-     "kind": "mention",
-     "quote": "Dementsprechend glaube ich, dadurch, dass Stiller sowieso wegen der gelb-roten ausfällt, dass Nartey zusammen mit Karazor starten wird."
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
-     "date": "2026-12-29",
-     "kind": "buy",
-     "quote": "den sollte man eintüten, ist trotzdem ein guter Spieler"
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "Die BESTEN SPIELER in jeder PREISKLASSE - Kickbase Tipps + Kaufempfehlungen  I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=QJ9A1I6bctA",
-     "date": "2027-01-01",
-     "kind": "buy",
-     "quote": "für den Preis nehmt ihr den gerne mit, macht ihr nichts mit falsch die ersten paar Spieltage"
-    }
-   ]
-  },
-  "Kleindienst": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "MEIN ERSTES MAL IN EINER CREATOR LIGA! ALLE TEAMS & REGELN🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=7Hm46K5gEd0",
-     "date": "2026-12-30",
-     "kind": "mention",
-     "quote": "Der gute Mann hat Kleindienst, Koch und Martel, also das sind wirklich schon zwei, zwei Big Boys, vor allem für den Preis."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
-     "date": "2027-01-02",
-     "kind": "mention",
-     "quote": "Nguvack ist nicht aufgegangen, diese beide weiterhin bei 500k, da habe ich echt ein bisschen Miese gemacht und abgesehen davon habe ich ehrlicherweise nicht son"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
-     "date": "2026-12-29",
-     "kind": "buy",
-     "quote": "Für 8,7 Millionen No-Brainer"
-    },
-    {
-     "source": "Bredka",
-     "title": "KICKBASE KADERCHECK 3🔥 DIESE SPIELER KAUFEN, HALTEN ODER VERKAUFEN!",
-     "url": "https://www.youtube.com/watch?v=qZvdwWGUJtc",
-     "date": "2027-01-01",
-     "kind": "buy",
-     "quote": "wo ich eine Kaufempfehlung ausspreche, das ist zum einen der gute Kleindienst"
-    }
-   ]
-  },
-  "Machida": {
-   "creators": [
-    {
-     "source": "KickbaseKing",
-     "title": "VORSICHT! Diese Spieler NICHT KAUFEN - Kickbase Anti Kaufempfehlungen I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=KHtbB5xpWfY",
-     "date": "2026-12-30",
-     "kind": "mention",
-     "quote": "Ja, schaut euch Machida an, schaut euch Caci an, schaut euch Mazima an, ja, also da gibt's wirklich einige Spieler, die euch den Schnitt bringen können."
-    },
-    {
-     "source": "Kickbase Punktelieferanten",
-     "title": "KICKBASE RESET: Wen holst du dir JETZT für die Rückrunde?",
-     "url": "https://www.youtube.com/watch?v=B_kxUT9Z198",
-     "date": "2026-12-30",
-     "kind": "mention",
-     "quote": "22:12 FOMO und die englische Woche\n24:57 Kaufempfehlungen: die Regeln\n27:34 Melos Elf mit Stanišić, Machida und Moreira\n32:48 Mats' Urteil: Kristof, Machida, Gn"
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bremen, TSG, Frankfurt, Köln, Mainz, Elversberg?",
-     "url": "https://www.youtube.com/watch?v=P2aHFuTm8Ls",
-     "date": "2026-12-29",
-     "kind": "buy",
-     "quote": "Dann finde ich einen Koki Machida weiterhin sehr geil"
-    },
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
-     "date": "2026-12-29",
-     "kind": "buy",
-     "quote": "ist der Mann ein richtig, richtig geiler Spieler."
-    }
-   ]
-  },
-  "Moreira": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
-     "date": "2026-12-29",
-     "kind": "mention",
-     "quote": "Klar kannst du sagen, schick lieber auf einen Moreira, den ich mir eintüten würde, der ist viel günstiger, der kann hat Scheppern."
-    },
-    {
-     "source": "Kickbase Punktelieferanten",
-     "title": "KICKBASE RESET: Wen holst du dir JETZT für die Rückrunde?",
-     "url": "https://www.youtube.com/watch?v=B_kxUT9Z198",
-     "date": "2026-12-30",
-     "kind": "mention",
-     "quote": "22:12 FOMO und die englische Woche\n24:57 Kaufempfehlungen: die Regeln\n27:34 Melos Elf mit Stanišić, Machida und Moreira\n32:48 Mats' Urteil: Kristof, Machida, Gn"
-    },
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase: Die 11 besten Spieler bis zum Saisonende! 🔥 Mit mindestens 1 dieser Topspieler zum Titel",
-     "url": "https://www.youtube.com/watch?v=GL_EqkX-t5A",
-     "date": "2026-12-31",
-     "kind": "mention",
-     "quote": "Er hat Spieler um sich mit Maza, der noch nicht mal hier im Team ist, mit Garcia, mit Gutierrez, mit Moreira, mit Diaby, die ihm alle super zuarbeiten, plus er "
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
-     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
-     "date": "2027-01-02",
-     "kind": "mention",
-     "quote": "Ja, und viel mehr gab's gar nicht, irgendwo war noch ein Joey Fermann, da war ich auch weit von weg, ging für fast 30 Millionen und irgendwo noch ein Alfonso Mo"
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "TOP 3 Kickbase Angreifer für die Rückrunde 📈🚀 I Kickbaseking",
-     "url": "https://www.youtube.com/shorts/9QEf4hL3-UA",
-     "date": "2026-12-29",
-     "kind": "buy",
-     "quote": "Als erstes Afonso Moreira, preisleistungstechnisch einer der spannendsten Angreifer"
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "Die BESTEN PREIS LEISTUNGS Raketen - KICKBASE Rückrunden Kaufempfehlungen I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=kKgKHAKkJCA",
-     "date": "2026-12-28",
-     "kind": "buy",
-     "quote": "Wenn ihr das Geld habt, finde ich den auf jeden Fall spannend."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bayern, Dortmund, RB, Leverkusen, Augsburg & Freiburg?",
-     "url": "https://www.youtube.com/watch?v=HH9EaNnC8cE",
-     "date": "2026-12-30",
-     "kind": "buy",
-     "quote": "weil er Preis-Leistung für mich der geilste Spieler bei Leverkusen ist"
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Diese Spieler MÜSST ihr für die Rückrunde KAUFEN! 💸 Kickbase Big Boys?!",
-     "url": "https://www.youtube.com/watch?v=KDfLgZVbF6A",
-     "date": "2026-12-27",
-     "kind": "buy",
-     "quote": "von daher der ist euer Mann, wenn ihr den mitnehmen könnt, super."
-    },
-    {
-     "source": "KickbaseKing",
-     "title": "Die BESTEN SPIELER in jeder PREISKLASSE - Kickbase Tipps + Kaufempfehlungen  I Kickbaseking",
-     "url": "https://www.youtube.com/watch?v=QJ9A1I6bctA",
-     "date": "2027-01-01",
-     "kind": "buy",
-     "quote": "bester Preis-Leistungs-Angreifer"
     }
    ]
   },
@@ -908,34 +634,6 @@
      "date": "2027-01-02",
      "kind": "buy",
      "quote": "Ich finde den echt zu günstig, den würde ich mir auf jeden Fall ins Team holen."
-    }
-   ]
-  },
-  "Koch": {
-   "creators": [
-    {
-     "source": "Kickbase United",
-     "title": "Kickbase: Auf diese Teams solltet ihr nach der Winterpause setzen! | Spieltag 15–17 | Spiele-Check",
-     "url": "https://www.youtube.com/watch?v=tUAbn5w4xTg",
-     "date": "2026-12-29",
-     "kind": "mention",
-     "quote": "Gerade die Innenverteidigung Brassie, Maluce, wie auch immer oder Koch, wenn der zurückkommt."
-    },
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bayern, Dortmund, RB, Leverkusen, Augsburg & Freiburg?",
-     "url": "https://www.youtube.com/watch?v=HH9EaNnC8cE",
-     "date": "2026-12-30",
-     "kind": "mention",
-     "quote": "Wenn ja, könnte der ein mega Stil sein, weil das ist genau wie mit Chabots mit einem Robin Koch, so diese Art von Spielern, die jetzt gerade aus einer Verletzun"
-    },
-    {
-     "source": "Bredka",
-     "title": "MEIN ERSTES MAL IN EINER CREATOR LIGA! ALLE TEAMS & REGELN🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=7Hm46K5gEd0",
-     "date": "2026-12-30",
-     "kind": "mention",
-     "quote": "Bei Maluze muss man halt gucken, ob er spielen wird oder einen Koch, aber ist eigentlich für den ersten Spieltag oder kann für den ersten Spieltag nach der Wint"
     }
    ]
   },
@@ -1323,6 +1021,74 @@
     }
    ]
   },
+  "Gnabry": {
+   "creators": [
+    {
+     "source": "Kickbase Punktelieferanten",
+     "title": "KICKBASE RESET: Wen holst du dir JETZT für die Rückrunde?",
+     "url": "https://www.youtube.com/watch?v=B_kxUT9Z198",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "22:12 FOMO und die englische Woche\n24:57 Kaufempfehlungen: die Regeln\n27:34 Melos Elf mit Stanišić, Machida und Moreira\n32:48 Mats' Urteil: Kristof, Machida, Gn"
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "Die BESTEN PREIS LEISTUNGS Raketen - KICKBASE Rückrunden Kaufempfehlungen I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=kKgKHAKkJCA",
+     "date": "2026-12-28",
+     "kind": "buy",
+     "quote": "würde ich euch das auch tatsächlich empfehlen in der Rückrunde"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
+     "date": "2026-12-29",
+     "kind": "buy",
+     "quote": "ein Serge Gnabry für unter 20 Millionen gehört für mich auch zu den Preis-Leistungskrachern."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bayern, Dortmund, RB, Leverkusen, Augsburg & Freiburg?",
+     "url": "https://www.youtube.com/watch?v=HH9EaNnC8cE",
+     "date": "2026-12-30",
+     "kind": "buy",
+     "quote": "Serge Gnabry richtig von mir super, weil er sau günstig ist, den muss man mitnehmen."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr für die Rückrunde KAUFEN! 💸 Kickbase Big Boys?!",
+     "url": "https://www.youtube.com/watch?v=KDfLgZVbF6A",
+     "date": "2026-12-27",
+     "kind": "buy",
+     "quote": "Die absolute Nummer 1 Kaufempfehlung."
+    },
+    {
+     "source": "Kickbase United",
+     "title": "Kickbase Reset: Meine Teamauslosung! 🔥 Traumkader oder Fehlstart? Mit diesem Kader auf Platz 1? 🤔",
+     "url": "https://www.youtube.com/watch?v=CyPUbNlcM70",
+     "date": "2026-12-27",
+     "kind": "buy",
+     "quote": "Gnabry natürlich, das ist wohl der beste Spieler, den man im Moment bekommen kann für das Geld."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "Die BESTEN SPIELER in jeder PREISKLASSE - Kickbase Tipps + Kaufempfehlungen  I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=QJ9A1I6bctA",
+     "date": "2027-01-01",
+     "kind": "buy",
+     "quote": "ich glaube, für den Start ist ein absoluter No-Brainer."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "Die HEISSESTEN Eisen auf dem ganzen Kickbase Markt 🔥 I Kickbaseking",
+     "url": "https://www.youtube.com/shorts/QgEwRkcIWFE",
+     "date": "2027-01-02",
+     "kind": "buy",
+     "quote": "Also, den Mann auch auf jeden Fall mitnehmen."
+    }
+   ]
+  },
   "Gregoritsch": {
    "creators": [
     {
@@ -1512,6 +1278,74 @@
      "date": "2026-12-30",
      "kind": "mention",
      "quote": "44:22 Simons Low-Budget-Elf\n47:28 Warum Mats Baumgartner und Medina feiert\n52:31 Mats' Elf mit Kim, Burger und Asllani\n1:00:29 Der unterbewertetste Stürmer der "
+    }
+   ]
+  },
+  "Moreira": {
+   "creators": [
+    {
+     "source": "Kickbase Punktelieferanten",
+     "title": "KICKBASE RESET: Wen holst du dir JETZT für die Rückrunde?",
+     "url": "https://www.youtube.com/watch?v=B_kxUT9Z198",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "22:12 FOMO und die englische Woche\n24:57 Kaufempfehlungen: die Regeln\n27:34 Melos Elf mit Stanišić, Machida und Moreira\n32:48 Mats' Urteil: Kristof, Machida, Gn"
+    },
+    {
+     "source": "Kickbase United",
+     "title": "Kickbase: Die 11 besten Spieler bis zum Saisonende! 🔥 Mit mindestens 1 dieser Topspieler zum Titel",
+     "url": "https://www.youtube.com/watch?v=GL_EqkX-t5A",
+     "date": "2026-12-31",
+     "kind": "mention",
+     "quote": "Er hat Spieler um sich mit Maza, der noch nicht mal hier im Team ist, mit Garcia, mit Gutierrez, mit Moreira, mit Diaby, die ihm alle super zuarbeiten, plus er "
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "mention",
+     "quote": "Ja, und viel mehr gab's gar nicht, irgendwo war noch ein Joey Fermann, da war ich auch weit von weg, ging für fast 30 Millionen und irgendwo noch ein Alfonso Mo"
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "TOP 3 Kickbase Angreifer für die Rückrunde 📈🚀 I Kickbaseking",
+     "url": "https://www.youtube.com/shorts/9QEf4hL3-UA",
+     "date": "2026-12-29",
+     "kind": "buy",
+     "quote": "Als erstes Afonso Moreira, preisleistungstechnisch einer der spannendsten Angreifer"
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "Die BESTEN PREIS LEISTUNGS Raketen - KICKBASE Rückrunden Kaufempfehlungen I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=kKgKHAKkJCA",
+     "date": "2026-12-28",
+     "kind": "buy",
+     "quote": "Wenn ihr das Geld habt, finde ich den auf jeden Fall spannend."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bayern, Dortmund, RB, Leverkusen, Augsburg & Freiburg?",
+     "url": "https://www.youtube.com/watch?v=HH9EaNnC8cE",
+     "date": "2026-12-30",
+     "kind": "buy",
+     "quote": "weil er Preis-Leistung für mich der geilste Spieler bei Leverkusen ist"
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr für die Rückrunde KAUFEN! 💸 Kickbase Big Boys?!",
+     "url": "https://www.youtube.com/watch?v=KDfLgZVbF6A",
+     "date": "2026-12-27",
+     "kind": "buy",
+     "quote": "von daher der ist euer Mann, wenn ihr den mitnehmen könnt, super."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "Die BESTEN SPIELER in jeder PREISKLASSE - Kickbase Tipps + Kaufempfehlungen  I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=QJ9A1I6bctA",
+     "date": "2027-01-01",
+     "kind": "buy",
+     "quote": "bester Preis-Leistungs-Angreifer"
     }
    ]
   },
@@ -1736,6 +1570,62 @@
      "date": "2026-12-30",
      "kind": "mention",
      "quote": "Da hat er sogar noch einen Wolf, den man stellen könnte, Capaldo."
+    }
+   ]
+  },
+  "Machida": {
+   "creators": [
+    {
+     "source": "KickbaseKing",
+     "title": "VORSICHT! Diese Spieler NICHT KAUFEN - Kickbase Anti Kaufempfehlungen I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=KHtbB5xpWfY",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "Ja, schaut euch Machida an, schaut euch Caci an, schaut euch Mazima an, ja, also da gibt's wirklich einige Spieler, die euch den Schnitt bringen können."
+    },
+    {
+     "source": "Kickbase Punktelieferanten",
+     "title": "KICKBASE RESET: Wen holst du dir JETZT für die Rückrunde?",
+     "url": "https://www.youtube.com/watch?v=B_kxUT9Z198",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "22:12 FOMO und die englische Woche\n24:57 Kaufempfehlungen: die Regeln\n27:34 Melos Elf mit Stanišić, Machida und Moreira\n32:48 Mats' Urteil: Kristof, Machida, Gn"
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bremen, TSG, Frankfurt, Köln, Mainz, Elversberg?",
+     "url": "https://www.youtube.com/watch?v=P2aHFuTm8Ls",
+     "date": "2026-12-29",
+     "kind": "buy",
+     "quote": "Dann finde ich einen Koki Machida weiterhin sehr geil"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
+     "date": "2026-12-29",
+     "kind": "buy",
+     "quote": "ist der Mann ein richtig, richtig geiler Spieler."
+    }
+   ]
+  },
+  "Ayhan": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "MEIN ERSTES MAL IN EINER CREATOR LIGA! ALLE TEAMS & REGELN🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=7Hm46K5gEd0",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "Natürlich nicht die fettesten, aber selbst einen Ayhan hat er hier zugelost bekommen."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
+     "date": "2026-12-29",
+     "kind": "buy",
+     "quote": "für unter 10 Millionen gehört er definitiv in meine Top drei."
     }
    ]
   },
@@ -1988,6 +1878,70 @@
      "date": "2027-01-01",
      "kind": "mention",
      "quote": "Genau das gleiche gilt auch für Jeong, auch der bei Liga Insider ohne Option hier mit Fragezeichen kann man sich eventuell auch mal holen, aber schaut euch die "
+    }
+   ]
+  },
+  "Karazor": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "MEIN ERSTES MAL IN EINER CREATOR LIGA! ALLE TEAMS & REGELN🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=7Hm46K5gEd0",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "Dementsprechend glaube ich, dadurch, dass Stiller sowieso wegen der gelb-roten ausfällt, dass Nartey zusammen mit Karazor starten wird."
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
+     "date": "2026-12-29",
+     "kind": "buy",
+     "quote": "den sollte man eintüten, ist trotzdem ein guter Spieler"
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "Die BESTEN SPIELER in jeder PREISKLASSE - Kickbase Tipps + Kaufempfehlungen  I Kickbaseking",
+     "url": "https://www.youtube.com/watch?v=QJ9A1I6bctA",
+     "date": "2027-01-01",
+     "kind": "buy",
+     "quote": "für den Preis nehmt ihr den gerne mit, macht ihr nichts mit falsch die ersten paar Spieltage"
+    }
+   ]
+  },
+  "Kleindienst": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "MEIN ERSTES MAL IN EINER CREATOR LIGA! ALLE TEAMS & REGELN🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=7Hm46K5gEd0",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "Der gute Mann hat Kleindienst, Koch und Martel, also das sind wirklich schon zwei, zwei Big Boys, vor allem für den Preis."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "mention",
+     "quote": "Nguvack ist nicht aufgegangen, diese beide weiterhin bei 500k, da habe ich echt ein bisschen Miese gemacht und abgesehen davon habe ich ehrlicherweise nicht son"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
+     "date": "2026-12-29",
+     "kind": "buy",
+     "quote": "Für 8,7 Millionen No-Brainer"
+    },
+    {
+     "source": "Bredka",
+     "title": "KICKBASE KADERCHECK 3🔥 DIESE SPIELER KAUFEN, HALTEN ODER VERKAUFEN!",
+     "url": "https://www.youtube.com/watch?v=qZvdwWGUJtc",
+     "date": "2027-01-01",
+     "kind": "buy",
+     "quote": "wo ich eine Kaufempfehlung ausspreche, das ist zum einen der gute Kleindienst"
     }
    ]
   },
@@ -2276,6 +2230,34 @@
      "date": "2026-12-29",
      "kind": "buy",
      "quote": "ein Fisnik Asllani und ein Dahim haben natürlich schon ihre stolzen Marktwerte, sind aber trotzdem für mich Spieler, die das absolut gerechtfertigt"
+    }
+   ]
+  },
+  "Füllkrug": {
+   "creators": [
+    {
+     "source": "Kickbase Punktelieferanten",
+     "title": "KICKBASE RESET: Wen holst du dir JETZT für die Rückrunde?",
+     "url": "https://www.youtube.com/watch?v=B_kxUT9Z198",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "Außerdem:\n🔥 Füllkrug: Melo sieht die Falle, Mats hält dagegen\n💎 Mats' unterbewertetster Stürmer der Bundesliga\n📈 Drei Go-to-Teams außerhalb der Top 5\n🧩 Günstige"
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bremen, TSG, Frankfurt, Köln, Mainz, Elversberg?",
+     "url": "https://www.youtube.com/watch?v=P2aHFuTm8Ls",
+     "date": "2026-12-29",
+     "kind": "buy",
+     "quote": "Sehr sehr geil oder super finde ich Niklas Füllkrug"
+    },
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
+     "date": "2026-12-29",
+     "kind": "buy",
+     "quote": "für mich der beste Stürmer, den man sich aktuell eintüten kann."
     }
    ]
   },
@@ -2608,6 +2590,18 @@
      "date": "2026-12-29",
      "kind": "buy",
      "quote": "Ähnliches gilt für Farès Chaibi"
+    }
+   ]
+  },
+  "Kade": {
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
+     "date": "2026-12-29",
+     "kind": "buy",
+     "quote": "Anton Kade ist auch für mich"
     }
    ]
   },
