@@ -2571,6 +2571,66 @@
      "kind": "sell"
     }
    ]
+  },
+  "QgEwRkcIWFE": {
+   "source": "KickbaseKing",
+   "date": "2027-01-02T11:00:30+00:00",
+   "tips": [
+    {
+     "name": "Knauff",
+     "kind": "buy"
+    },
+    {
+     "name": "Gnabry",
+     "kind": "buy"
+    }
+   ]
+  },
+  "DDXWyyMfZsQ": {
+   "source": "Kickbase Guide",
+   "date": "2027-01-02T11:00:15+00:00",
+   "tips": [
+    {
+     "name": "Bischof",
+     "kind": "sell"
+    },
+    {
+     "name": "Minjae",
+     "kind": "sell"
+    },
+    {
+     "name": "Amiri",
+     "kind": "sell"
+    },
+    {
+     "name": "Tietz",
+     "kind": "sell"
+    },
+    {
+     "name": "Ebnoutalib",
+     "kind": "sell"
+    },
+    {
+     "name": "Castañeda",
+     "kind": "sell"
+    },
+    {
+     "name": "El Aynaoui",
+     "kind": "sell"
+    },
+    {
+     "name": "Brown",
+     "kind": "sell"
+    },
+    {
+     "name": "Pieper",
+     "kind": "sell"
+    },
+    {
+     "name": "Vandevoordt",
+     "kind": "sell"
+    }
+   ]
   }
  },
  "result": {
@@ -3886,7 +3946,7 @@
     ]
    },
    "Kickbase Guide": {
-    "total": 52,
+    "total": 62,
     "measured": 23,
     "good": 11,
     "up": 23,
@@ -4192,7 +4252,7 @@
     ]
    },
    "KickbaseKing": {
-    "total": 38,
+    "total": 40,
     "measured": 16,
     "good": 2,
     "up": 16,

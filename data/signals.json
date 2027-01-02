@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T11:03+00:00",
+ "generated": "2027-01-02T11:12+00:00",
  "phase": {
   "type": "pause",
   "pause": "winterpause",
@@ -371,6 +371,58 @@
   ]
  },
  "players": {
+  "Can": {
+   "news": [
+    {
+     "source": "kicker Bundesliga News",
+     "title": "Kapitän Can zurück auf dem Platz - Kobel trainiert individuell",
+     "url": "https://www.kicker.de/kapitaen-can-zurueck-auf-dem-platz-kobel-trainiert-individuell-1285410/artikel#omrss",
+     "date": "2027-01-02",
+     "kind": "injury",
+     "quote": "Kapitän Can zurück auf dem Platz - Kobel trainiert individuell."
+    }
+   ],
+   "creators": [
+    {
+     "source": "Bredka",
+     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
+     "date": "2026-12-29",
+     "kind": "mention",
+     "quote": "Der erste Spieler unter 10 Millionen, den ich sehr, sehr interessant finde, ist Mert Can Ayhan, ja?"
+    },
+    {
+     "source": "Bredka",
+     "title": "MEIN ERSTES MAL IN EINER CREATOR LIGA! ALLE TEAMS & REGELN🚨 | KICKBASE",
+     "url": "https://www.youtube.com/watch?v=7Hm46K5gEd0",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "Der gute Mann hat aus meiner Sicht maximal abgesaft mit dem Can Uzun, also Can Uzun finde ich Preis-Leistung so geil."
+    }
+   ]
+  },
+  "Kobel": {
+   "news": [
+    {
+     "source": "kicker Bundesliga News",
+     "title": "Kapitän Can zurück auf dem Platz - Kobel trainiert individuell",
+     "url": "https://www.kicker.de/kapitaen-can-zurueck-auf-dem-platz-kobel-trainiert-individuell-1285410/artikel#omrss",
+     "date": "2027-01-02",
+     "kind": "neutral",
+     "quote": "Kapitän Can zurück auf dem Platz - Kobel trainiert individuell."
+    }
+   ],
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bayern, Dortmund, RB, Leverkusen, Augsburg & Freiburg?",
+     "url": "https://www.youtube.com/watch?v=HH9EaNnC8cE",
+     "date": "2026-12-30",
+     "kind": "mention",
+     "quote": "Und bei Gregor Kobel muss man abwarten, ob er rechtzeitig fit wird."
+    }
+   ]
+  },
   "Hollerbach": {
    "news": [
     {
@@ -408,26 +460,6 @@
      "date": "2026-12-29",
      "kind": "buy",
      "quote": "für unter 10 Millionen gehört er definitiv in meine Top drei."
-    }
-   ]
-  },
-  "Can": {
-   "creators": [
-    {
-     "source": "Bredka",
-     "title": "DIE AKTUELL BESTEN SPIELER IN JEDER PREISKLASSE!🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=h_36nHOrkIk",
-     "date": "2026-12-29",
-     "kind": "mention",
-     "quote": "Der erste Spieler unter 10 Millionen, den ich sehr, sehr interessant finde, ist Mert Can Ayhan, ja?"
-    },
-    {
-     "source": "Bredka",
-     "title": "MEIN ERSTES MAL IN EINER CREATOR LIGA! ALLE TEAMS & REGELN🚨 | KICKBASE",
-     "url": "https://www.youtube.com/watch?v=7Hm46K5gEd0",
-     "date": "2026-12-30",
-     "kind": "mention",
-     "quote": "Der gute Mann hat aus meiner Sicht maximal abgesaft mit dem Can Uzun, also Can Uzun finde ich Preis-Leistung so geil."
     }
    ]
   },
@@ -516,6 +548,14 @@
      "date": "2027-01-01",
      "kind": "buy",
      "quote": "ich glaube, für den Start ist ein absoluter No-Brainer."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "Die HEISSESTEN Eisen auf dem ganzen Kickbase Markt 🔥 I Kickbaseking",
+     "url": "https://www.youtube.com/shorts/QgEwRkcIWFE",
+     "date": "2027-01-02",
+     "kind": "buy",
+     "quote": "Also, den Mann auch auf jeden Fall mitnehmen."
     }
    ]
   },
@@ -568,6 +608,14 @@
      "date": "2026-12-30",
      "kind": "mention",
      "quote": "Der gute Mann hat Kleindienst, Koch und Martel, also das sind wirklich schon zwei, zwei Big Boys, vor allem für den Preis."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "mention",
+     "quote": "Nguvack ist nicht aufgegangen, diese beide weiterhin bei 500k, da habe ich echt ein bisschen Miese gemacht und abgesehen davon habe ich ehrlicherweise nicht son"
     },
     {
      "source": "Bredka",
@@ -648,6 +696,14 @@
      "date": "2026-12-31",
      "kind": "mention",
      "quote": "Er hat Spieler um sich mit Maza, der noch nicht mal hier im Team ist, mit Garcia, mit Gutierrez, mit Moreira, mit Diaby, die ihm alle super zuarbeiten, plus er "
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "mention",
+     "quote": "Ja, und viel mehr gab's gar nicht, irgendwo war noch ein Joey Fermann, da war ich auch weit von weg, ging für fast 30 Millionen und irgendwo noch ein Alfonso Mo"
     },
     {
      "source": "KickbaseKing",
@@ -836,6 +892,14 @@
      "date": "2027-01-01",
      "kind": "buy",
      "quote": "Ich finde, den kann man sich auf jeden Fall ins Team holen."
+    },
+    {
+     "source": "KickbaseKing",
+     "title": "Die HEISSESTEN Eisen auf dem ganzen Kickbase Markt 🔥 I Kickbaseking",
+     "url": "https://www.youtube.com/shorts/QgEwRkcIWFE",
+     "date": "2027-01-02",
+     "kind": "buy",
+     "quote": "Ich finde den echt zu günstig, den würde ich mir auf jeden Fall ins Team holen."
     }
    ]
   },
@@ -998,6 +1062,14 @@
      "quote": "Mats' Wintermeisterschaft\n04:27 Melos Draft in der Creator-Liga\n11:28 Mats bewertet Melos Kader\n12:18 Rieder oder Schlotterbeck?"
     },
     {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "mention",
+     "quote": "Es gibt auch noch einiges bei uns auf dem Transfermarkt Nübel, Garcia, Maer um schon mal drei zu nennen, aber auch ein Raum, ein Mittelfeld, ein Schlotterbeck, "
+    },
+    {
      "source": "Kickbase United",
      "title": "Kickbase: Die 11 besten Spieler bis zum Saisonende! 🔥 Mit mindestens 1 dieser Topspieler zum Titel",
      "url": "https://www.youtube.com/watch?v=GL_EqkX-t5A",
@@ -1100,6 +1172,14 @@
      "date": "2026-12-30",
      "kind": "mention",
      "quote": "Orbik Rotation mit Neuer at some point, deswegen auch nur super und dann die Brown und Tah Position, das sind für mich so die zwei mit Abstand am kämpftesten, w"
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "sell",
+     "quote": "Dann haben wir noch einen Neil Brown, ich würde auch von der"
     }
    ]
   },
@@ -1158,6 +1238,14 @@
      "quote": "Der hat auch schon ein bisschen äh ein Team zusammengestellt mit einem Diaz, mit einem Min-jae, äh wie er das dann alles hinbekommt mit dem Geld, das da bin ich"
     },
     {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "mention",
+     "quote": "Olise auch crazy teuer weggegangen und zwei Tage vorher war da noch Luis Diaz für 56 Millionen."
+    },
+    {
      "source": "KickbaseKing",
      "title": "TOP 3 Kickbase Angreifer für die Rückrunde 📈🚀 I Kickbaseking",
      "url": "https://www.youtube.com/shorts/9QEf4hL3-UA",
@@ -1200,6 +1288,14 @@
      "date": "2026-12-30",
      "kind": "mention",
      "quote": "Jeder sollte aktuell gleich viel Geld haben, hier auf Markt sind schon richtig geile Spieler am Start, einen Garcia ist da, Kosugi ist sogar am Start, da haben "
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "mention",
+     "quote": "Es gibt auch noch einiges bei uns auf dem Transfermarkt Nübel, Garcia, Maer um schon mal drei zu nennen, aber auch ein Raum, ein Mittelfeld, ein Schlotterbeck, "
     },
     {
      "source": "Kickbase Guide",
@@ -1335,6 +1431,14 @@
     },
     {
      "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "mention",
+     "quote": "Klar, du hast ein paar Ausraster, die gibt's auch in der Bundesliga mit dem Kimmich, mit dem Olise, aber insgesamt sind alle Mannschaften irgendwie relativ ähnl"
+    },
+    {
+     "source": "Kickbase Guide",
      "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bayern, Dortmund, RB, Leverkusen, Augsburg & Freiburg?",
      "url": "https://www.youtube.com/watch?v=HH9EaNnC8cE",
      "date": "2026-12-30",
@@ -1348,18 +1452,6 @@
      "date": "2026-12-31",
      "kind": "buy",
      "quote": "wenn man so einen Spieler bekommt, dann muss man das auf jeden Fall machen."
-    }
-   ]
-  },
-  "Kobel": {
-   "creators": [
-    {
-     "source": "Kickbase Guide",
-     "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bayern, Dortmund, RB, Leverkusen, Augsburg & Freiburg?",
-     "url": "https://www.youtube.com/watch?v=HH9EaNnC8cE",
-     "date": "2026-12-30",
-     "kind": "mention",
-     "quote": "Und bei Gregor Kobel muss man abwarten, ob er rechtzeitig fit wird."
     }
    ]
   },
@@ -1432,6 +1524,14 @@
      "date": "2027-01-01",
      "kind": "mention",
      "quote": "Ja gut, außer es ist Manuel Neuer oder Urlich, ja, aber ich meine Urlich jetzt gerade ist ja auch gesetzt durch die Neuer Verletzung, den kann man sich natürlic"
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "mention",
+     "quote": "Nguvack ist nicht aufgegangen, diese beide weiterhin bei 500k, da habe ich echt ein bisschen Miese gemacht und abgesehen davon habe ich ehrlicherweise nicht son"
     }
    ]
   },
@@ -1464,11 +1564,27 @@
      "date": "2026-12-30",
      "kind": "mention",
      "quote": "Pavlović für 40 Millionen kann man einfach machen, weil er nicht rotiert wird."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "mention",
+     "quote": "Michael Olise für 78 Millionen, das ist crazy, bei Pavlovic wurde ich auch ganz knapp überboten, den hätte ich auch sehr, sehr gerne gehabt, das war, da kann ic"
     }
    ]
   },
   "Raum": {
    "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "mention",
+     "quote": "Es gibt auch noch einiges bei uns auf dem Transfermarkt Nübel, Garcia, Maer um schon mal drei zu nennen, aber auch ein Raum, ein Mittelfeld, ein Schlotterbeck, "
+    },
     {
      "source": "Kickbase Guide",
      "title": "Kickbase Kaufspecials 4.0 💰 Wen kaufen von Bayern, Dortmund, RB, Leverkusen, Augsburg & Freiburg?",
@@ -1540,6 +1656,14 @@
      "date": "2026-12-31",
      "kind": "mention",
      "quote": "Stanisic, hat er sich jetzt auch noch aktuell geholt."
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "mention",
+     "quote": "Und der einzige Spieler, den ich bisher bekommen habe, ist Josef Stanisic und selbst da dachte ich mir auch so, ja, so okay, so 3 Millionen Overpay ist in Ordnu"
     }
    ]
   },
@@ -1696,6 +1820,14 @@
      "date": "2027-01-01",
      "kind": "sell",
      "quote": "wenn ich kann, werde ich ihn definitiv verkaufen, das würde ich euch auch raten"
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "sell",
+     "quote": "Castaneda hat auch extrem überperformt, was Kickbase Punkte angeht, will ich auch wegbleiben"
     }
    ]
   },
@@ -1708,6 +1840,14 @@
      "date": "2026-12-30",
      "kind": "mention",
      "quote": "Ich zeigs schon mal, ich hoffe, ich spoile nicht hier das ein oder andere, ich gehe sowieso jedes Team einmal durch, aber der gute Hein ist für mich so ein geil"
+    },
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "mention",
+     "quote": "Nguvack ist nicht aufgegangen, diese beide weiterhin bei 500k, da habe ich echt ein bisschen Miese gemacht und abgesehen davon habe ich ehrlicherweise nicht son"
     }
    ]
   },
@@ -2371,6 +2511,54 @@
     }
    ]
   },
+  "Bischof": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "sell",
+     "quote": "alles, was bei Bayern nicht safe spielt, würde ich auch nicht mitnehmen"
+    }
+   ]
+  },
+  "Ebnoutalib": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "sell",
+     "quote": "also der ist es meiner Ansicht nach überhaupt nicht"
+    }
+   ]
+  },
+  "Pieper": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "sell",
+     "quote": "ist aber schweineteuer für den 100er Schnitt"
+    }
+   ]
+  },
+  "Vandevoordt": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "sell",
+     "quote": "ist einfach der teuerste Keeper in der App"
+    }
+   ]
+  },
   "Posch": {
    "creators": [
     {
@@ -2500,6 +2688,30 @@
      "date": "2027-01-01",
      "kind": "sell",
      "quote": "Finger weg verkaufen"
+    }
+   ]
+  },
+  "Minjae": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "sell",
+     "quote": "Finger weg von den Jungs"
+    }
+   ]
+  },
+  "El Aynaoui": {
+   "creators": [
+    {
+     "source": "Kickbase Guide",
+     "title": "Diese Spieler MÜSST ihr JETZT VERKAUFEN ❌ Kickbase Guide",
+     "url": "https://www.youtube.com/watch?v=DDXWyyMfZsQ",
+     "date": "2027-01-02",
+     "kind": "sell",
+     "quote": "83 Punkte im Schnitt und geht auf die 20 Millionen zu, crazy."
     }
    ]
   }
